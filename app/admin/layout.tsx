@@ -1,6 +1,6 @@
 import React from 'react';
 import Link from 'next/link';
-import Image from 'next/image';
+import { PcycLogo } from '@/components/brand/pcyc-logo';
 import { redirect } from 'next/navigation';
 import { getCurrentUserProfile } from '@/lib/db/queries/users';
 import { getCurrentUserNotifications, getUnreadNotificationCount } from '@/lib/db/queries/notifications';
@@ -48,7 +48,7 @@ export default async function AdminLayout({
             <AdminMenuButton pendingOrders={metrics.pendingOrdersCount} />
             <Link href="/admin" className="flex items-center gap-3 min-w-0">
               <span className="hidden sm:grid h-10 w-10 shrink-0 place-items-center rounded-2xl bg-[#2c3324] p-1.5">
-                <Image src="/images/logo/pcyc-transparent-logo.png" alt="" width={32} height={32} />
+                <PcycLogo className="h-full w-full" />
               </span>
               <span className="text-lg font-semibold truncate text-[#2c3324] dark:text-[#fefcf1]">
                 PCYC Admin

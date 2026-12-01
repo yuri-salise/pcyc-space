@@ -560,7 +560,7 @@
   top: calc(var(--cy) - var(--d) / 2);
 }
 .film-flood { display: none; }
-.film-logo { z-index: 2; padding: calc(var(--d) * 0.13); background-clip: content-box; }
+.film-logo { z-index: 2; }
 .film-disc {
   position: absolute;
   inset: 0;
@@ -707,3 +707,43 @@
 .scripture { font-family: var(--font-serif); font-weight: 400; letter-spacing: -0.012em; }
 
 .leaflet-container, .leaflet-container .leaflet-control { font-family: inherit; }
+
+/* Logo: each part moves around its own box. The last frame of every step is the official artwork. */
+.pcyc-logo { display: block; overflow: visible; }
+.pcyc-logo g, .pcyc-logo path { transform-box: fill-box; transform-origin: 50% 100%; }
+.logo-letter { animation: logo-set 0.6s cubic-bezier(0.22, 1, 0.36, 1) backwards; }
+.logo-letter-1 { animation-delay: 0.1s; }
+.logo-letter-2 { animation-delay: 0.22s; }
+.logo-letter-3 { animation-delay: 0.34s; }
+.pcyc-logo .logo-body { transform-origin: 4% 100%; animation: logo-rise 0.75s cubic-bezier(0.3, 1.35, 0.5, 1) 0.5s backwards; }
+.logo-head { animation: logo-land 0.7s cubic-bezier(0.3, 1.4, 0.5, 1) 0.85s backwards; }
+@keyframes logo-set { from { opacity: 0; transform: translateY(26%) scaleY(0.6); } }
+@keyframes logo-rise { from { opacity: 0; transform: rotate(-28deg) scale(0.35); } }
+@keyframes logo-land { from { opacity: 0; transform: translateY(-150%) scale(0.6); } }
+.pcyc-logo-alive .logo-sway { transform-origin: 4% 100%; animation: logo-sway 5.2s ease-in-out 1.7s infinite; }
+.pcyc-logo-alive .logo-nod { animation: logo-nod 5.2s ease-in-out 1.7s infinite; }
+@keyframes logo-sway {
+  0%, 100% { transform: rotate(0); }
+  30% { transform: rotate(-3.2deg) translateY(-1.2%); }
+  65% { transform: rotate(2.2deg); }
+}
+@keyframes logo-nod {
+  0%, 100% { transform: translate(0, 0); }
+  30% { transform: translate(-5%, -14%); }
+  50% { transform: translate(0, 2%); }
+  65% { transform: translate(4%, -6%); }
+}
+a:hover > * > .pcyc-logo .logo-leap, .film-logo:hover .logo-leap { animation: logo-leap 0.7s cubic-bezier(0.3, 1.3, 0.5, 1); }
+@keyframes logo-leap {
+  35% { transform: translateY(-11%) rotate(-3deg); }
+  70% { transform: translateY(1%); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .pcyc-logo g, .pcyc-logo path { animation: none !important; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  /* The camera passes between the letters, so they part as it flies in. */
+  .film-logo .logo-spread-p { transform: translateX(calc(var(--fly, 0) * -60%)); }
+  .film-logo .logo-spread-left { transform: translateX(calc(var(--fly, 0) * -34%)); }
+  .film-logo .logo-spread-right { transform: translateX(calc(var(--fly, 0) * 60%)); }
+}

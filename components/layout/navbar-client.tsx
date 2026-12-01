@@ -2,7 +2,7 @@
 
 import React, { useState, useEffect } from 'react';
 import Link from 'next/link';
-import Image from 'next/image';
+import { PcycLogo } from '@/components/brand/pcyc-logo';
 import { usePathname } from 'next/navigation';
 import { Menu, User, LogIn, ShoppingBag } from 'lucide-react';
 import { motion } from 'motion/react';
@@ -62,14 +62,7 @@ export function NavbarClient({
               className="flex items-center gap-3 group focus:outline-none"
             >
               <div className="relative h-10 w-10 sm:h-11 sm:w-11 rounded-2xl overflow-hidden bg-[#2c3324] dark:bg-[#1f271a] p-1.5 flex items-center justify-center shadow-sm border border-transparent dark:border-[#38452f] group-hover:scale-105 transition-transform duration-200">
-                <Image
-                  src="/images/logo/pcyc-transparent-logo.png"
-                  alt="PCYC Logo"
-                  width={36}
-                  height={36}
-                  className="object-contain"
-                  priority
-                />
+                <PcycLogo className="h-full w-full" />
               </div>
               <div className="flex flex-col">
                 <span className="font-semibold text-lg sm:text-xl text-[#2c3324] dark:text-[#fefcf1] leading-tight tracking-tight">

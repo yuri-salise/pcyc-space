@@ -1,6 +1,6 @@
 import React from 'react';
 import Link from 'next/link';
-import Image from 'next/image';
+import { PcycLogo } from '@/components/brand/pcyc-logo';
 import { Heart, Mail, MapPin } from 'lucide-react';
 import { getCachedDisplayedEcclesias } from '@/lib/db/queries/cached';
 
@@ -42,13 +42,7 @@ export async function Footer() {
           <div className="md:col-span-2 space-y-4">
             <div className="flex items-center gap-3">
               <div className="relative h-10 w-10 rounded-xl overflow-hidden bg-white/10 p-1 flex items-center justify-center border border-[#e0a861]/30">
-                <Image
-                  src="/images/logo/pcyc-transparent-logo.png"
-                  alt="PCYC Logo"
-                  width={32}
-                  height={32}
-                  className="object-contain"
-                />
+                <PcycLogo className="h-full w-full" />
               </div>
               <span className="font-semibold text-xl text-[#fefcf1]">
                 PCYC Space

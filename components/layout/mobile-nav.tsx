@@ -2,7 +2,7 @@
 
 import React from 'react';
 import Link from 'next/link';
-import Image from 'next/image';
+import { PcycLogo } from '@/components/brand/pcyc-logo';
 import { usePathname } from 'next/navigation';
 import { X, Calendar, ShoppingBag, Info, User, LogIn, Heart, Shield, LogOut, Settings } from 'lucide-react';
 import { Button } from '@/components/ui/button';
@@ -55,13 +55,7 @@ export function MobileNav({ isOpen, onClose, profile }: MobileNavProps) {
               className="flex items-center gap-2.5 font-semibold text-lg text-[#2c3324] dark:text-[#fefcf1]"
             >
               <div className="relative h-9 w-9 rounded-xl overflow-hidden bg-[#2c3324] dark:bg-[#1f271a] p-1 flex items-center justify-center border border-transparent dark:border-[#38452f]">
-                <Image
-                  src="/images/logo/pcyc-transparent-logo.png"
-                  alt="PCYC Logo"
-                  width={32}
-                  height={32}
-                  className="object-contain"
-                />
+                <PcycLogo className="h-full w-full" />
               </div>
               <span>PCYC Space</span>
             </Link>

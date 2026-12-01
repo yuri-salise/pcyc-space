@@ -1,5 +1,5 @@
-import Image from 'next/image';
 import Link from 'next/link';
+import { PcycLogo } from '@/components/brand/pcyc-logo';
 import { CalendarDots } from '@phosphor-icons/react/dist/ssr';
 import { buttonClass } from '@/components/ui/button';
 import { HeroGlow } from '@/components/ui/hero-glow';
@@ -22,14 +22,7 @@ export function HomeHero() {
         </div>
         <div aria-hidden className="film-flood" />
         <div className="film-logo">
-          <Image
-            src="/images/logo/pcyc-transparent-logo.png"
-            alt="PCYC emblem"
-            fill
-            sizes="(min-width: 1024px) 26vw, 52vw"
-            className="object-contain"
-            priority
-          />
+          <PcycLogo alive label="PCYC emblem" className="h-full w-full" />
         </div>
 
         <div className="film-copy">
