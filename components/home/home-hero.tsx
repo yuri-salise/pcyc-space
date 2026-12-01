@@ -20,6 +20,7 @@ export function HomeHero() {
           <span className="film-ring" />
           <div className="film-disc" />
         </div>
+        <div aria-hidden className="film-flood" />
         <div className="film-logo">
           <Image
             src="/images/logo/pcyc-transparent-logo.png"

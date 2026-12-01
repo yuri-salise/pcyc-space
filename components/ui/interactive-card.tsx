@@ -100,7 +100,7 @@ export function InteractiveCard({
       whileHover={{ y: -4, transition: springs.default }}
       whileTap={{ scale: 0.98, transition: springs.tap.transition }}
       className={cn(
-        'relative overflow-hidden rounded-3xl transition-shadow duration-300 will-change-transform',
+        'relative isolate overflow-hidden rounded-3xl transition-shadow duration-300',
         className
       )}
       {...props}
@@ -108,7 +108,7 @@ export function InteractiveCard({
       {/* Dynamic Cursor Spotlight */}
       {enableSpotlight && (
         <motion.div
-          className="pointer-events-none absolute -inset-px transition-opacity duration-300 z-0"
+          className="pointer-events-none absolute -inset-px transition-opacity duration-300 -z-10"
           style={{
             background: spotlightBackground,
             opacity: isHovered ? 1 : 0,
@@ -127,7 +127,8 @@ export function InteractiveCard({
         />
       )}
 
-      <div className="relative z-10 h-full w-full">{children}</div>
+      {/* Children stay direct, so spacing and flex classes passed in className apply to them. */}
+      {children}
     </motion.div>
   );
 }

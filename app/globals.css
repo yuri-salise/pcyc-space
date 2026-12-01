@@ -452,11 +452,9 @@
   border-radius: 9999px;
   background: radial-gradient(closest-side, var(--light), transparent);
   animation: light-drift 22s ease-in-out infinite alternate;
-  will-change: transform;
 }
-.hero-light span:nth-child(1) { --light: rgba(224, 180, 120, 0.26); width: 52rem; height: 52rem; top: -24rem; right: -12rem; }
-.hero-light span:nth-child(2) { --light: rgba(111, 133, 93, 0.2); width: 44rem; height: 44rem; bottom: -22rem; left: -14rem; animation-duration: 27s; animation-direction: alternate-reverse; }
-.hero-light span:nth-child(3) { --light: rgba(240, 220, 186, 0.2); width: 30rem; height: 30rem; top: 22%; left: 38%; animation-duration: 33s; }
+.hero-light span:nth-child(1) { --light: rgba(224, 180, 120, 0.26); width: 40rem; height: 40rem; top: -18rem; right: -9rem; }
+.hero-light span:nth-child(2) { --light: rgba(111, 133, 93, 0.2); width: 34rem; height: 34rem; bottom: -17rem; left: -11rem; animation-duration: 27s; animation-direction: alternate-reverse; }
 @keyframes light-drift {
   from { transform: translate3d(0, 0, 0) scale(1); }
   to { transform: translate3d(-5rem, 4rem, 0) scale(1.18); }
@@ -473,7 +471,7 @@
 .hero-enter > :nth-child(4) { animation-delay: 230ms; }
 .hero-enter-late > * { animation-delay: 200ms; }
 @keyframes hero-rise {
-  from { opacity: 0; transform: translateY(26px); filter: blur(6px); }
+  from { opacity: 0; transform: translateY(26px); }
 }
 .page-enter { animation: page-in 0.4s cubic-bezier(0.16, 1, 0.3, 1) backwards; }
 @keyframes page-in { from { transform: translateY(10px); } }
@@ -485,7 +483,7 @@
   background-clip: text;
   color: transparent;
   padding-bottom: 0.12em;
-  animation: gold-sweep 7s ease-in-out 1.2s infinite;
+  animation: gold-sweep 4s ease-in-out 0.8s 2 both;
 }
 .hero-forest .gold-sweep { --gold-ink: #e0a861; --gold-shine: #fdf0d8; }
 @keyframes gold-sweep {
@@ -553,14 +551,15 @@
   margin-inline: auto;
   padding: 3rem 1rem calc(min(62vw, 38svh) + 3.5rem);
 }
+.film-stage { --d: min(62vw, 34svh); --cx: 50%; --cy: calc(100% - 2.5rem - var(--d) / 2); }
 .film-disc-wrap, .film-logo {
-  --d: min(62vw, 34svh);
   position: absolute;
   width: var(--d);
   height: var(--d);
-  left: calc(50% - var(--d) / 2);
-  bottom: 2.5rem;
+  left: calc(var(--cx) - var(--d) / 2);
+  top: calc(var(--cy) - var(--d) / 2);
 }
+.film-flood { display: none; }
 .film-logo { z-index: 2; padding: calc(var(--d) * 0.13); background-clip: content-box; }
 .film-disc {
   position: absolute;
@@ -592,12 +591,7 @@
 @media (min-width: 64rem) {
   .film-copy { padding: 3rem 2rem; }
   .film-copy > div { max-width: min(43rem, 50vw); }
-  .film-disc-wrap, .film-logo {
-    --d: min(30vw, 56svh);
-    left: calc(74% - var(--d) / 2);
-    bottom: auto;
-    top: calc(50% - var(--d) / 2);
-  }
+  .film-stage { --d: min(30vw, 56svh); --cx: 74%; --cy: 50%; }
 }
 
 @media (prefers-reduced-motion: no-preference) {
@@ -605,21 +599,32 @@
   .film-stage { position: sticky; top: 0; height: 100svh; min-height: 34rem; margin-top: -4.75rem; padding-top: 4.75rem; }
   .film-hero {
     --zoom: clamp(0, (var(--p, 0) - 0.04) / 0.4, 1);
-    --fly: calc(var(--zoom) * var(--zoom) * var(--zoom));
+    --fly: calc(var(--zoom) * var(--zoom));
   }
   .film-copy {
-    opacity: calc(1 - clamp(0, var(--p, 0) / 0.2, 1));
+    opacity: calc(1 - clamp(0, (var(--p, 0) - 0.06) / 0.16, 1));
     transform: translateY(calc(clamp(0, var(--p, 0) / 0.25, 1) * -4rem)) scale(calc(1 - clamp(0, var(--p, 0) / 0.25, 1) * 0.1));
   }
-  .film-disc-wrap {
-    transform: translate(calc(var(--zoom) * var(--to-x, 0vw)), calc(var(--zoom) * var(--to-y, -24svh))) scale(calc(1 + var(--fly) * 11));
-    will-change: transform;
+  /* One screen-sized layer revealed by a growing circle. Enlarging the disc itself made the
+     GPU hold hundreds of screens of pixels and drop tiles. */
+  .film-flood {
+    --fx: calc(var(--cx) + var(--zoom) * var(--to-x, 0vw));
+    --fy: calc(var(--cy) + var(--zoom) * var(--to-y, -24svh));
+    --rad: calc(var(--d) / 2 + var(--fly) * 78vmax);
+    display: block;
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(
+      circle calc(var(--rad) * 1.7) at calc(var(--fx) - var(--rad) * 0.3) calc(var(--fy) - var(--rad) * 0.45),
+      #414c36, #2c3324 48%, #1d2318
+    );
+    clip-path: circle(var(--rad) at var(--fx) var(--fy));
   }
+  .film-disc-wrap { opacity: calc(1 - clamp(0, (var(--p, 0) - 0.03) / 0.07, 1)); }
   .film-ring { opacity: 0; }
   .film-logo {
-    transform: translate(calc(var(--zoom) * var(--to-x, 0vw)), calc(var(--zoom) * var(--to-y, -24svh))) scale(calc(1 + var(--fly) * 3));
-    opacity: calc(1 - clamp(0, (var(--p, 0) - 0.24) / 0.12, 1));
-    will-change: transform;
+    transform: translate(calc(var(--zoom) * var(--to-x, 0vw)), calc(var(--zoom) * var(--to-y, -24svh))) scale(calc(1 + var(--fly) * 1.4));
+    opacity: calc(1 - clamp(0, (var(--p, 0) - 0.2) / 0.15, 1));
   }
   .film-verse {
     display: grid;
@@ -630,7 +635,7 @@
     text-align: center;
     padding: 6rem max(1.5rem, 11vw);
     pointer-events: none;
-    opacity: clamp(0, (var(--p, 0) - 0.3) / 0.08, 1);
+    opacity: clamp(0, (var(--p, 0) - 0.33) / 0.08, 1);
     transform: scale(calc(1.12 - clamp(0, (var(--p, 0) - 0.3) / 0.6, 1) * 0.12));
   }
   .film-verse .lit-word { opacity: calc(0.34 + 0.66 * clamp(0, ((var(--p, 1) - 0.36) / 0.44 - var(--i)) * 8, 1)); }
@@ -648,7 +653,7 @@
   }
 }
 @media (prefers-reduced-motion: no-preference) and (min-width: 64rem) {
-  .film-disc-wrap, .film-logo { --to-x: -24vw; --to-y: 0svh; }
+  .film-stage { --to-x: -24vw; --to-y: 0svh; }
 }
 @media (prefers-reduced-motion: no-preference) and (min-width: 64rem) and (min-height: 40rem) {
   .film-track { height: 300svh; }
@@ -672,7 +677,6 @@
     width: max-content;
     perspective: 1600px;
     transform: translateX(calc(clamp(0, (var(--p, 0) - 0.06) / 0.88, 1) * -136vw));
-    will-change: transform;
   }
   .film-panel {
     --off: calc(var(--i) - clamp(0, (var(--p, 0) - 0.06) / 0.88, 1) * 2);
@@ -697,6 +701,9 @@
 }
 .eyebrow-on-dark { color: #e0a861; }
 .text-center > .eyebrow { margin-inline: auto; }
+@media (min-width: 40rem) {
+  .sm:text-left > .eyebrow { margin-inline: 0; }
+}
 .scripture { font-family: var(--font-serif); font-weight: 400; letter-spacing: -0.012em; }
 
 .leaflet-container, .leaflet-container .leaflet-control { font-family: inherit; }

@@ -6,7 +6,6 @@ export function HeroGlow({ className }: { className?: string }) {
     <div aria-hidden className={cn('hero-light absolute inset-0 pointer-events-none', className)}>
       <span />
       <span />
-      <span />
     </div>
   );
 }
