@@ -8,12 +8,21 @@ import { revalidatePath } from 'next/cache';
 import { CACHE_TAGS, invalidateCacheTag } from '@/lib/db/queries/cached';
 import { logger } from '@/lib/logger';
 
-export async function updateYouthCountAction(formData: FormData): Promise<void> {
+export interface SettingsActionState {
+  success: boolean;
+  error?: string;
+  message?: string;
+}
+
+export async function updateYouthCountAction(
+  _prevState: SettingsActionState,
+  formData: FormData
+): Promise<SettingsActionState> {
   try {
     const { profile } = await verifyCurrentUserRole(['ADMIN', 'SUPERADMIN']);
     if (!profile) {
       logger.warn('Unauthorized attempt to update youth count setting');
-      return;
+      return { success: false, error: 'Please sign in as an admin.' };
     }
 
     const rawCount = Number(formData.get('count'));
@@ -21,7 +30,7 @@ export async function updateYouthCountAction(formData: FormData): Promise<void> 
 
     if (!parsed.success) {
       logger.warn({ errors: parsed.error.format() }, 'Invalid youth count setting update');
-      return;
+      return { success: false, error: 'Enter a whole number of 1 or more.' };
     }
 
     try {
@@ -44,16 +53,18 @@ export async function updateYouthCountAction(formData: FormData): Promise<void> 
       logger.info({ count: parsed.data.count }, 'Youth & Friends count setting updated');
     } catch (error: any) {
       logger.error({ error: error?.message }, 'Failed to update youth count setting in database');
-      return;
+      return { success: false, error: 'The number was not saved. Please try again.' };
     }
 
     try {
       invalidateCacheTag(CACHE_TAGS.settings, CACHE_TAGS.youthCount);
       revalidatePath('/');
-      revalidatePath('/admin');
+      revalidatePath('/admin/settings');
     } catch (cacheErr: any) {
       logger.warn({ error: cacheErr?.message }, 'Cache revalidation warning');
     }
+
+    return { success: true, message: 'Saved. The home page now shows the new number.' };
   } catch (err: any) {
     if (
       err?.digest === 'DYNAMIC_SERVER_USAGE' ||
@@ -64,6 +75,7 @@ export async function updateYouthCountAction(formData: FormData): Promise<void> 
       throw err;
     }
     logger.error({ error: err?.message || err }, 'Unhandled error in updateYouthCountAction');
+    return { success: false, error: 'The number was not saved. Please try again.' };
   }
 }
 
@@ -109,8 +121,9 @@ export async function updatePaymentSettingsAction(
       settingsToSave.push({ key: 'payment_qr_url', value: qrUrl, description: 'Payment QR Code URL' });
     }
 
-    for (const setting of settingsToSave) {
-      await db
+    await db.transaction(async (tx) => {
+      for (const setting of settingsToSave) {
+      await tx
         .insert(siteSettings)
         .values({
           key: setting.key,
@@ -125,14 +138,15 @@ export async function updatePaymentSettingsAction(
             updatedAt: new Date(),
           },
         });
-    }
+      }
+    });
 
     invalidateCacheTag(CACHE_TAGS.settings);
-    revalidatePath('/admin');
+    revalidatePath('/admin/settings');
     revalidatePath('/merch');
     revalidatePath('/orders');
     
-    return { success: true, message: 'Payment settings updated successfully' };
+    return { success: true, message: 'Saved. Members now see these payment details.' };
   } catch (err: any) {
     logger.error({ error: err?.message || err }, 'Unhandled error in updatePaymentSettingsAction');
     return { success: false, error: 'Unexpected error occurred.' };

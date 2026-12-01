@@ -1,3 +1,4 @@
+import { after } from 'next/server';
 import { db } from '@/lib/db';
 import { notifications, type NotificationType } from '@/lib/db/schema/notifications';
 import { getAdminProfiles } from '@/lib/db/queries/users';
@@ -7,6 +8,16 @@ import { sendEmail } from '@/lib/email/mailer';
 import { createModuleLogger } from '@/lib/logger';
 
 const log = createModuleLogger('notifications:dispatcher');
+
+/** Runs once the response is sent. Outside a request (tests, scripts) it runs straight away. */
+function runAfterResponse(task: () => Promise<unknown>): Promise<unknown> {
+  try {
+    after(task);
+    return Promise.resolve();
+  } catch {
+    return task();
+  }
+}
 
 export interface DispatchNotificationOptions {
   userId: string;
@@ -94,8 +105,9 @@ export async function dispatchNotification({
 
     // 2. User Email Dispatch (if email payload provided)
     if (email && email.to) {
-      const userEmailPromise = sendEmail({
-        to: email.to,
+      const recipient = email.to;
+      const userEmailPromise = runAfterResponse(() => sendEmail({
+        to: recipient,
         subject: email.subject,
         html: email.html,
         text: email.text,
@@ -108,7 +120,7 @@ export async function dispatchNotification({
         })
         .catch((err) => {
           log.error({ to: email.to, subject: email.subject, error: err }, 'User email dispatch error');
-        });
+        }));
 
       tasks.push(userEmailPromise);
     }
@@ -141,11 +153,8 @@ export async function dispatchNotification({
           if (adminAlert?.emailSubject && adminAlert?.emailHtml) {
             const adminEmails = admins.map((a) => a.email).filter(Boolean);
             if (adminEmails.length > 0) {
-              await sendEmail({
-                to: adminEmails,
-                subject: adminAlert.emailSubject,
-                html: adminAlert.emailHtml,
-              });
+              const { emailSubject: subject, emailHtml: html } = adminAlert;
+              await runAfterResponse(() => sendEmail({ to: adminEmails, subject, html }));
             }
           }
         } catch (adminErr: any) {

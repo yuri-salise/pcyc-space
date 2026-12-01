@@ -8,6 +8,7 @@ import { BookOpen, Heart, Users, ShieldCheck, Crown, EnvelopeSimple, ArrowRight 
 import { ScrollReveal, StaggerContainer, StaggerItem } from '@/components/ui/scroll-reveal';
 import { InteractiveCard } from '@/components/ui/interactive-card';
 
+import { VERSES } from '@/lib/scripture';
 import { PageHero } from '@/components/layout/page-hero';
 
 export const metadata = {
@@ -27,6 +28,14 @@ export default async function AboutPage() {
         title="A Brotherhood"
         accent="Built on the Word."
         description="We are a united fellowship of believers across the Philippine archipelago, dedicated to studying God’s Word, living the teachings of Christ, and waiting for the promised Kingdom of God."
+        aside={
+          <figure className="rounded-[2rem] border border-white/15 bg-white/[0.06] p-8 sm:p-10 space-y-4">
+            <blockquote className="font-serif text-2xl sm:text-3xl leading-snug text-[#fefcf1]">
+              &ldquo;{VERSES.lamp.text}&rdquo;
+            </blockquote>
+            <figcaption className="text-sm font-semibold text-[#e0a861]">{VERSES.lamp.ref}, KJV</figcaption>
+          </figure>
+        }
       />
 
       {/* 2. WHO ARE THE CHRISTADELPHIANS & CORE DOCTRINES (Asymmetric 3D Grid) */}

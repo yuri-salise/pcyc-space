@@ -195,7 +195,13 @@ export const getCachedAdminOverviewMetrics = safeCache(
   ['cached-admin-overview-metrics'],
   {
     revalidate: 60,
-    tags: [CACHE_TAGS.adminMetrics],
+    tags: [
+      CACHE_TAGS.adminMetrics,
+      CACHE_TAGS.events,
+      CACHE_TAGS.ecclesias,
+      CACHE_TAGS.products,
+      CACHE_TAGS.users,
+    ],
   }
 );
 

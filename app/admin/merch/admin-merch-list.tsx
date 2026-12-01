@@ -156,10 +156,10 @@ export function AdminMerchList({ products }: AdminMerchListProps) {
           <div className="flex items-center justify-between">
             <div>
               <CardTitle className="text-lg font-serif">
-                Merchandise Inventory ({filteredProducts.length})
+                Shop items ({filteredProducts.length})
               </CardTitle>
               <CardDescription>
-                Catalog and inventory management for apparel, accessories, and study materials.
+                Edit an item to change its price, photos, sizes or stock.
               </CardDescription>
             </div>
           </div>
@@ -225,9 +225,7 @@ export function AdminMerchList({ products }: AdminMerchListProps) {
                             <div className="flex flex-wrap items-center gap-3 text-xs text-[#565d4b] dark:text-[#a3ab98]">
                               <PriceTag price={prod.price} />
                               <span>•</span>
-                              <span>Stock: {prod.stockQuantity} units</span>
-                              <span>•</span>
-                              <span className="text-[#9a6423] dark:text-[#f0be7c] font-mono">/merch/{prod.slug}</span>
+                              <span>{prod.stockQuantity} left</span>
                             </div>
                           </div>
                         </div>
@@ -235,28 +233,31 @@ export function AdminMerchList({ products }: AdminMerchListProps) {
                         <div className="flex items-center gap-2 self-end sm:self-center">
                           <Link
                             href={`/admin/merch/${prod.id}/edit`}
-                            className="p-2 rounded-lg text-[#505748] dark:text-[#a3ab98] hover:bg-white dark:hover:bg-[#1b2117] hover:text-[#2c3324] dark:hover:text-[#fefcf1] border border-transparent hover:border-[#e6dfcb] dark:hover:border-[#323d2b] transition-all"
+                            className="inline-flex items-center gap-1.5 min-h-10 px-3 py-2 rounded-xl text-xs font-semibold cursor-pointer text-[#505748] dark:text-[#a3ab98] hover:bg-white dark:hover:bg-[#1b2117] hover:text-[#2c3324] dark:hover:text-[#fefcf1] border border-transparent hover:border-[#e6dfcb] dark:hover:border-[#323d2b] transition-all"
                             title="Edit Merchandise Item"
                           >
-                            <PencilSimple weight="duotone" className="h-4 w-4" />
+                            <PencilSimple weight="duotone" className="h-4 w-4" aria-hidden />
+                            <span>Edit</span>
                           </Link>
 
                           <Link
                             href={`/merch/${prod.slug}`}
                             target="_blank"
-                            className="p-2 rounded-lg text-[#505748] dark:text-[#a3ab98] hover:bg-white dark:hover:bg-[#1b2117] hover:text-[#2c3324] dark:hover:text-[#fefcf1] border border-transparent hover:border-[#e6dfcb] dark:hover:border-[#323d2b] transition-all"
+                            className="inline-flex items-center gap-1.5 min-h-10 px-3 py-2 rounded-xl text-xs font-semibold cursor-pointer text-[#505748] dark:text-[#a3ab98] hover:bg-white dark:hover:bg-[#1b2117] hover:text-[#2c3324] dark:hover:text-[#fefcf1] border border-transparent hover:border-[#e6dfcb] dark:hover:border-[#323d2b] transition-all"
                             title="Preview product page"
                           >
-                            <ArrowSquareOut weight="bold" className="h-4 w-4" />
+                            <ArrowSquareOut weight="bold" className="h-4 w-4" aria-hidden />
+                            <span>View</span>
                           </Link>
 
                           <button
                             type="button"
                             onClick={() => setDeleteProductTarget(prod)}
-                            className="p-2 rounded-lg text-[#c0392b] dark:text-[#ef5350] hover:bg-red-50 dark:hover:bg-red-950/30 border border-transparent hover:border-red-200 dark:hover:border-red-800 transition-all cursor-pointer"
+                            className="inline-flex items-center gap-1.5 min-h-10 px-3 py-2 rounded-xl text-xs font-semibold cursor-pointer text-[#c0392b] dark:text-[#ef5350] hover:bg-red-50 dark:hover:bg-red-950/30 border border-transparent hover:border-red-200 dark:hover:border-red-800 transition-all cursor-pointer"
                             title="Delete Product"
                           >
-                            <Trash weight="duotone" className="h-4 w-4" />
+                            <Trash weight="duotone" className="h-4 w-4" aria-hidden />
+                            <span>Delete</span>
                           </button>
                         </div>
                       </motion.div>

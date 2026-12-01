@@ -2,6 +2,7 @@
 
 import React, { useState, useRef, useEffect } from 'react';
 import Link from 'next/link';
+import { usePathname } from 'next/navigation';
 import { UserAvatar } from '@/components/molecules/user-avatar';
 import { Badge } from '@/components/ui/badge';
 import { signOutAction } from '@/app/actions/auth';
@@ -24,6 +25,8 @@ export function NavUserMenu({ profile }: NavUserMenuProps) {
       ? 'Sis.'
       : 'Friend';
 
+  const pathname = usePathname();
+
   // Close dropdown on outside click
   useEffect(() => {
     function handleClickOutside(event: MouseEvent) {
@@ -38,7 +41,7 @@ export function NavUserMenu({ profile }: NavUserMenuProps) {
   return (
     <div className="relative flex items-center gap-3" ref={menuRef}>
       {/* Admin Quick Action Pill */}
-      {isAdmin && (
+      {isAdmin && !pathname?.startsWith('/admin') && (
         <Link
           href="/admin"
           className="hidden sm:inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-[#2c3324] text-[#e0a861] text-xs font-semibold hover:bg-[#3d4632] dark:bg-[#1b2117] dark:hover:bg-[#252e1f] transition-colors border border-[#e0a861]/40 shadow-xs"

@@ -39,7 +39,7 @@ export default function AdminLoading() {
             transition={{ ...springs.snappy, delay: 0.15 }}
             className="font-serif font-bold text-[#2c3324] dark:text-[#fefcf1] text-lg tracking-tight"
           >
-            Loading Module...
+            Loading
           </motion.h3>
           <motion.p
             initial={{ opacity: 0 }}
@@ -47,7 +47,7 @@ export default function AdminLoading() {
             transition={{ duration: 0.4, delay: 0.2 }}
             className="text-[13px] text-[#565d4b] dark:text-[#a3ab98]"
           >
-            Synchronizing data with the PCYC command center
+            One moment
           </motion.p>
         </div>
       </motion.div>

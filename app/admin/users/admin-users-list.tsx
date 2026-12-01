@@ -237,7 +237,7 @@ export function AdminUsersList({
                 className="w-full h-8 px-2.5 rounded-lg bg-[#f8f4e3]/70 dark:bg-[#131710] border border-[#e6dfcb] dark:border-[#323d2b] text-xs font-semibold text-[#2c3324] dark:text-[#fefcf1]"
               >
                 <option value="ALL">All Roles</option>
-                <option value="SUPERADMIN">Superadmin</option>
+                <option value="SUPERADMIN">Head admin</option>
                 <option value="ADMIN">Admin</option>
                 <option value="MEMBER">Member</option>
               </select>
@@ -317,7 +317,7 @@ export function AdminUsersList({
                 <th className="py-3 px-4">Member Name</th>
                 <th className="py-3 px-4">Designation</th>
                 <th className="py-3 px-4">Ecclesia</th>
-                <th className="py-3 px-4">Contact & PII</th>
+                <th className="py-3 px-4">Contact</th>
                 <th className="py-3 px-4">Role</th>
                 <th className="py-3 px-4">Status</th>
                 <th className="py-3 px-4 text-right">Actions</th>
@@ -372,7 +372,7 @@ export function AdminUsersList({
                           }
                           size="sm"
                         >
-                          {user.designation}
+                          {user.designation.charAt(0) + user.designation.slice(1).toLowerCase()}
                         </Badge>
                         {user.baptismDate && (
                           <div className="text-[10px] text-[#8a9180] mt-0.5">

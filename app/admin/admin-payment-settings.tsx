@@ -27,10 +27,10 @@ export function AdminPaymentSettings({ initialPlatform, initialAccountName, init
       <CardHeader>
         <div className="flex items-center gap-2 text-[#2c3324] dark:text-[#fefcf1]">
           <CreditCard className="h-5 w-5 text-[#e0a861]" />
-          <CardTitle className="text-lg font-serif">Platform Payment Settings</CardTitle>
+          <CardTitle className="text-lg font-serif">Payment details</CardTitle>
         </div>
         <CardDescription>
-          Configure the manual payment receiver details shown to users during checkout and on the merch store.
+          Where members send money. Check every character: they copy this to pay you.
         </CardDescription>
       </CardHeader>
       
@@ -52,7 +52,7 @@ export function AdminPaymentSettings({ initialPlatform, initialAccountName, init
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
             <div className="space-y-4">
               <Input
-                label="Payment Platform Name"
+                label="Payment app or bank"
                 name="platform"
                 defaultValue={initialPlatform}
                 placeholder="e.g. Maya, BDO, MariBank"
@@ -97,7 +97,7 @@ export function AdminPaymentSettings({ initialPlatform, initialAccountName, init
         <CardFooter className="bg-[#f8f4e3]/40 dark:bg-[#252e1f]/40 border-t border-[#e6dfcb] dark:border-[#323d2b] py-4">
           <Button type="submit" variant="primary" size="md" isLoading={isPending} className="gap-2 ml-auto shadow-xs">
             <Save className="h-4 w-4" />
-            <span>Save Settings</span>
+            <span>Save payment details</span>
           </Button>
         </CardFooter>
       </form>

@@ -14,6 +14,7 @@ import { useDebounce } from '@/lib/hooks/use-debounce';
 import { verifyReceiptAction, adminBulkUpdateOrderStatusAction } from '@/app/actions/orders';
 import { formatDate, formatCurrency } from '@/lib/utils';
 import type { OrderWithDetails } from '@/lib/db/queries/orders';
+import { ORDER_STATUS_LABELS, isWaiting } from '@/lib/order-status';
 import type { OrderStatus } from '@/lib/db/schema/orders';
 import {
   Receipt,
@@ -89,9 +90,7 @@ export function AdminOrdersList({ orders, paymentSettings }: AdminOrdersListProp
 
   // Compute counts
   const totalCount = orders.length;
-  const pendingCount = orders.filter(
-    (o) => o.receipt?.verificationStatus === 'PENDING'
-  ).length;
+  const pendingCount = orders.filter((o) => isWaiting(o.status)).length;
   const approvedCount = orders.filter(
     (o) => o.status === 'PAID' || o.receipt?.verificationStatus === 'APPROVED'
   ).length;
@@ -104,7 +103,7 @@ export function AdminOrdersList({ orders, paymentSettings }: AdminOrdersListProp
     return orders.filter((ord) => {
       const vStatus = ord.receipt?.verificationStatus;
 
-      if (filterTab === 'PENDING' && vStatus !== 'PENDING') return false;
+      if (filterTab === 'PENDING' && !isWaiting(ord.status)) return false;
       if (filterTab === 'APPROVED' && ord.status !== 'PAID' && vStatus !== 'APPROVED') return false;
       if (filterTab === 'REJECTED' && vStatus !== 'REJECTED') return false;
 
@@ -254,7 +253,7 @@ export function AdminOrdersList({ orders, paymentSettings }: AdminOrdersListProp
                 : 'text-[#505748] dark:text-[#a3ab98] hover:text-[#2c3324] dark:hover:text-[#fefcf1] hover:bg-[#e6dfcb]/50 dark:hover:bg-[#323d2b]'
             }`}
           >
-            Pending Verification ({pendingCount})
+            Waiting ({pendingCount})
           </button>
           <button
             type="button"
@@ -284,6 +283,7 @@ export function AdminOrdersList({ orders, paymentSettings }: AdminOrdersListProp
           <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-3.5 w-3.5 text-[#565d4b] dark:text-[#a3ab98]" />
           <input
             type="text"
+            aria-label="Search orders"
             placeholder="Search orders, ref, name..."
             value={searchQuery}
             onChange={(e) => handleSearchChange(e.target.value)}
@@ -321,7 +321,7 @@ export function AdminOrdersList({ orders, paymentSettings }: AdminOrdersListProp
               onClick={() => handleBulkStatusChange('PAID')}
             >
               <Check className="h-3.5 w-3.5 mr-1" />
-              <span>Bulk Accept & Verify</span>
+              <span>Approve payments</span>
             </Button>
 
             <Button
@@ -333,7 +333,7 @@ export function AdminOrdersList({ orders, paymentSettings }: AdminOrdersListProp
               onClick={() => handleBulkStatusChange('SHIPPED')}
             >
               <Truck className="h-3.5 w-3.5 mr-1 text-[#e0a861]" />
-              <span>Bulk In Transit</span>
+              <span>Mark on the way</span>
             </Button>
 
             <Button
@@ -345,7 +345,7 @@ export function AdminOrdersList({ orders, paymentSettings }: AdminOrdersListProp
               onClick={() => handleBulkStatusChange('COMPLETED')}
             >
               <CheckCircle className="h-3.5 w-3.5 mr-1 text-[#81c784]" />
-              <span>Bulk Complete</span>
+              <span>Mark completed</span>
             </Button>
 
             <Button
@@ -357,7 +357,7 @@ export function AdminOrdersList({ orders, paymentSettings }: AdminOrdersListProp
               onClick={() => handleBulkStatusChange('CANCELLED')}
             >
               <XCircle className="h-3.5 w-3.5 mr-1" />
-              <span>Bulk Cancel</span>
+              <span>Cancel orders</span>
             </Button>
           </div>
         </div>
@@ -375,10 +375,10 @@ export function AdminOrdersList({ orders, paymentSettings }: AdminOrdersListProp
         <CardHeader className="pb-3 flex flex-row items-center justify-between gap-4">
           <div>
             <CardTitle className="text-lg">
-              Merchandise Transactions ({filteredOrders.length})
+              Orders ({filteredOrders.length})
             </CardTitle>
             <CardDescription>
-              Live database records of merchandise transactions, {paymentSettings.platform} payment verification, and fulfillment logistics.
+              Check the {paymentSettings.platform} receipt first, then prepare the order.
             </CardDescription>
           </div>
 
@@ -457,7 +457,7 @@ export function AdminOrdersList({ orders, paymentSettings }: AdminOrdersListProp
                             }
                             size="sm"
                           >
-                            {ord.status}
+                            {ORDER_STATUS_LABELS[ord.status]}
                           </Badge>
                         </div>
 
@@ -481,7 +481,7 @@ export function AdminOrdersList({ orders, paymentSettings }: AdminOrdersListProp
                         {/* Recipient */}
                         <div className="space-y-1">
                           <strong className="block text-[#2c3324] dark:text-[#fefcf1] font-semibold">
-                            Recipient Contact:
+                            Who it is for
                           </strong>
                           <div className="text-sm font-serif font-bold text-[#2c3324] dark:text-[#fefcf1]">
                             {logistics.recipientName}
@@ -494,7 +494,7 @@ export function AdminOrdersList({ orders, paymentSettings }: AdminOrdersListProp
                         {/* Fulfillment Mode */}
                         <div className="space-y-1">
                           <strong className="block text-[#2c3324] dark:text-[#fefcf1] font-semibold">
-                            Fulfillment Logistics:
+                            How they will get it
                           </strong>
                           <div className="flex items-center gap-1.5">
                             {logistics.isEventPickup ? (
@@ -595,7 +595,7 @@ export function AdminOrdersList({ orders, paymentSettings }: AdminOrdersListProp
                                 className="gap-1.5 text-xs bg-white dark:bg-[#1b2117]"
                               >
                                 <Eye className="h-3.5 w-3.5 text-[#e0a861]" />
-                                <span>Inspect Receipt</span>
+                                <span>Look at receipt</span>
                               </Button>
                             )}
 

@@ -162,7 +162,7 @@ export function EditEventForm({ event }: EditEventFormProps) {
               <div className="space-y-1">
                 <div className="flex items-center justify-between">
                   <label className="block text-xs font-semibold text-[#2c3324] dark:text-[#fefcf1] uppercase tracking-wider">
-                    URL Permanent Slug <span className="text-[#c0392b]">*</span>
+                    Web address <span className="text-[#c0392b]">*</span>
                   </label>
                   {isManuallyEdited && (
                     <button
@@ -192,7 +192,7 @@ export function EditEventForm({ event }: EditEventFormProps) {
             {/* Scriptural Theme */}
             <div className="space-y-1">
               <Input
-                label="Spiritual Theme / Scriptural Motto (Optional)"
+                label="Theme (optional)"
                 name="theme"
                 defaultValue={event.theme || ''}
                 placeholder="e.g. Anchored in Hope: Laying Hold on Eternal Life (Hebrews 6:19)"
@@ -206,7 +206,7 @@ export function EditEventForm({ event }: EditEventFormProps) {
             {/* Description */}
             <div className="space-y-1">
               <Textarea
-                label="Event Overview & Fellowship Description"
+                label="What the event is about"
                 name="description"
                 defaultValue={event.description}
                 placeholder="Provide details on lessons, accommodations, registration..."

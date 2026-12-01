@@ -54,6 +54,9 @@ function getConfiguredPaymentMethod(platform: string): PaymentMethod {
   }
 }
 
+/** A failure whose message is safe and useful to show the buyer. */
+class OrderUserError extends Error {}
+
 /**
  * Server Action for authenticated Members to place a merchandise order or pre-order.
  * Shift-Left Security: Enforces user authentication, role separation, strict input validation,
@@ -213,7 +216,7 @@ export async function createOrderAction(
             .returning({ id: products.id });
 
           if (!decremented) {
-            throw new Error('Insufficient stock. This item may have sold out while you were ordering.');
+            throw new OrderUserError('Insufficient stock. This item may have sold out while you were ordering.');
           }
         }
 
@@ -223,7 +226,7 @@ export async function createOrderAction(
           const suffix = Math.floor(10000 + Math.random() * 90000);
           const candidateOrderNumber = `PCYC-${year}-${suffix}`;
           try {
-            const [row] = await tx
+            const [row] = await tx.transaction((savepoint) => savepoint
               .insert(orders)
               .values({
                 userId: profile.id,
@@ -233,7 +236,7 @@ export async function createOrderAction(
                 shippingInfo: shippingInfoPayload,
                 notes: data.notes || null,
               })
-              .returning();
+              .returning());
             insertedOrder = row;
             break;
           } catch (e: any) {
@@ -283,6 +286,8 @@ export async function createOrderAction(
               .where(eq(orders.id, insertedOrder.id));
 
             hasReceipt = true;
+          } else {
+            throw new OrderUserError(uploadResult.error || 'Your receipt could not be uploaded. Please try again.');
           }
         }
 
@@ -380,7 +385,10 @@ export async function createOrderAction(
       logger.error({ error: error?.message, userId: profile.id }, 'Failed to place order');
       return {
         success: false,
-        error: 'An unexpected error occurred while placing your order. Please try again.',
+        error:
+          error instanceof OrderUserError
+            ? error.message
+            : 'An unexpected error occurred while placing your order. Please try again.',
       };
     }
   } catch (err: any) {

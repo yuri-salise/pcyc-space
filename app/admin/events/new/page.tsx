@@ -94,11 +94,11 @@ export default function NewEventPage() {
           className="inline-flex items-center gap-1.5 text-xs text-[#505748] dark:text-[#a3ab98] hover:text-[#2c3324] dark:hover:text-[#fefcf1] font-semibold transition-colors"
         >
           <ArrowLeft className="h-4 w-4" />
-          <span>Back to Events Management</span>
+          <span>Back to events</span>
         </Link>
 
         <span className="text-xs px-3 py-1 rounded-full font-bold uppercase tracking-wider bg-[#e0a861]/15 text-[#9a6423] dark:text-[#f0be7c] border border-[#e0a861]/30">
-          PCYC Event CMS
+          Event
         </span>
       </div>
 
@@ -112,10 +112,10 @@ export default function NewEventPage() {
               </div>
               <div>
                 <CardTitle className="font-serif text-2xl sm:text-3xl font-bold text-[#2c3324] dark:text-[#fefcf1]">
-                  Create New PCYC Gathering
+                  Add an event
                 </CardTitle>
                 <CardDescription className="text-xs sm:text-sm text-[#565d4b] dark:text-[#a3ab98] mt-1">
-                  Fill in event information, schedules, packing guidelines, and ticketing details below.
+                  Fill in what you know. You can save it hidden and finish later.
                 </CardDescription>
               </div>
             </div>
@@ -163,7 +163,7 @@ export default function NewEventPage() {
                 <div className="space-y-1">
                   <div className="flex items-center justify-between">
                     <label className="block text-xs font-semibold text-[#2c3324] dark:text-[#fefcf1] uppercase tracking-wider">
-                      URL Permanent Slug <span className="text-[#c0392b]">*</span>
+                      Web address <span className="text-[#c0392b]">*</span>
                     </label>
                     {isManuallyEdited && (
                       <button
@@ -193,7 +193,7 @@ export default function NewEventPage() {
               {/* Scriptural Theme */}
               <div className="space-y-1">
                 <Input
-                  label="Spiritual Theme / Scriptural Motto (Optional)"
+                  label="Theme (optional)"
                   name="theme"
                   key={state?.payload?.theme || 'theme'}
                   defaultValue={state?.payload?.theme || ''}
@@ -208,11 +208,11 @@ export default function NewEventPage() {
               {/* Description */}
               <div className="space-y-1">
                 <Textarea
-                  label="Event Overview & Fellowship Description"
+                  label="What the event is about"
                   name="description"
                   key={state?.payload?.description || 'desc'}
                   defaultValue={state?.payload?.description || ''}
-                  placeholder="Provide an inspiring summary of the camp, lesson focus, guest speakers, accommodation arrangements, and travel logistics..."
+                  placeholder="Provide an inspiring summary of the camp, lesson focus, guest speakers, accommodation arrangements, and travel details..."
                   required
                   rows={4}
                   error={state?.fieldErrors?.description?.[0]}
