@@ -20,7 +20,7 @@ export default async function EventsPage() {
   const next = events.find((event) => event.status !== 'CANCELLED' && new Date(event.endDate) >= now);
 
   return (
-    <div className="flex flex-col w-full overflow-hidden">
+    <div className="flex flex-col w-full overflow-x-clip">
 
 
       <PageHero

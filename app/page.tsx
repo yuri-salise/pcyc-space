@@ -19,7 +19,10 @@ import { EventGrid } from '@/components/domain/events/event-grid';
 import { ProductGrid } from '@/components/domain/merch/product-grid';
 import { ScrollReveal, StaggerContainer, StaggerItem } from '@/components/ui/scroll-reveal';
 import { InteractiveCard } from '@/components/ui/interactive-card';
-import { HeroEmblemShowcase } from '@/components/home/hero-emblem-showcase';
+import { HomeHero } from '@/components/home/home-hero';
+import { PillarsFilm } from '@/components/home/pillars-film';
+import { ScrollProgress } from '@/components/scroll/scroll-progress';
+import { LitWords } from '@/components/scroll/lit-words';
 import { VerseRibbon } from '@/components/home/verse-ribbon';
 import {
   getCachedPublishedEvents,
@@ -28,7 +31,6 @@ import {
   getCachedYouthAndFriendsCount,
 } from '@/lib/db/queries/cached';
 
-import { PageHero } from '@/components/layout/page-hero';
 import { ScriptureRotator } from '@/components/ui/scripture-rotator';
 import { AnimatedCounter } from '@/components/ui/animated-counter';
 
@@ -50,25 +52,8 @@ export default async function HomePage() {
   const featuredProducts = allProducts.slice(0, 4);
 
   return (
-    <div className="flex flex-col w-full overflow-hidden">
-      <PageHero
-        eyebrow="Philippine Christadelphian Youth Circle"
-        title="United in Faith."
-        accent="Growing in Christ."
-        description="The digital home of the Philippine Christadelphian Youth Circle. Connecting brothers, sisters, and friends across nationwide ecclesias for Bible camps, fellowship, and faith."
-        actions={
-          <>
-            <Link href="/events" className={buttonClass({ variant: 'secondary', size: 'lg' })}>
-              <Calendar weight="bold" className="h-5 w-5" />
-              Explore Youth Camps
-            </Link>
-            <Link href="/about" className={buttonClass({ variant: 'outline', size: 'lg' })}>
-              About Our Faith
-            </Link>
-          </>
-        }
-        aside={<HeroEmblemShowcase />}
-      />
+    <div className="flex flex-col w-full overflow-x-clip">
+      <HomeHero />
 
       <VerseRibbon />
 
@@ -115,83 +100,13 @@ export default async function HomePage() {
         </div>
       </section>
 
-      {/* 2. PILLARS / MISSION SECTION (Asymmetric 3D Bento Grid) */}
-      <section className="py-28 bg-cream-surface relative">
+      <PillarsFilm />
+
+      <section className="py-24 bg-cream-surface">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <ScrollReveal className="space-y-4 mb-14 text-center sm:text-left">
-            <span className="text-xs font-bold uppercase tracking-widest text-[#9a6423] dark:text-[#f0be7c] px-3 py-1 rounded-full bg-[#e0a861]/15 border border-[#e0a861]/30">
-              Our Core Foundations
-            </span>
-            <h2 className="font-serif text-4xl sm:text-5xl font-semibold text-[#2c3324] dark:text-[#fefcf1] max-w-2xl leading-tight">
-              What We Stand For
-            </h2>
+          <ScrollReveal>
+            <ScriptureRotator />
           </ScrollReveal>
-
-          <StaggerContainer className="grid grid-cols-1 lg:grid-cols-12 gap-6">
-            {/* Pillar 1 (Hero Cell) */}
-            <StaggerItem className="lg:col-span-8">
-              <InteractiveCard className="h-full rounded-3xl border border-[#e6dfcb] dark:border-[#323d2b] bg-white dark:bg-[#131710] p-8 sm:p-10 flex flex-col justify-between shadow-sm hover:shadow-2xl hover:border-[#e0a861]/60 transition-all duration-300">
-                <div className="flex items-center justify-between gap-4 mb-8">
-                  <div className="h-14 w-14 rounded-2xl bg-[#fbf1e2] dark:bg-[#252e1f] text-[#e0a861] flex items-center justify-center shadow-xs">
-                    <BookOpen weight="duotone" className="h-7 w-7 text-[#9a6423] dark:text-[#f0be7c]" />
-                  </div>
-                  <span className="text-xs font-bold text-[#9a6423] dark:text-[#f0be7c] uppercase tracking-wider bg-[#fbf1e2] dark:bg-[#252e1f] px-3 py-1 rounded-full border border-[#e0a861]/30">
-                    Pillar 01
-                  </span>
-                </div>
-                <div>
-                  <h3 className="font-serif text-3xl font-semibold text-[#2c3324] dark:text-[#fefcf1] mb-4">
-                    Faithful Bible Study
-                  </h3>
-                  <p className="text-lg text-[#5a634e] dark:text-[#a3ab98] leading-relaxed max-w-xl">
-                    We believe the Holy Scriptures are the inspired Word of God. Our camps
-                    and monthly circles focus on deep, practical study of Biblical truth and
-                    the Gospel of the Kingdom.
-                  </p>
-                </div>
-              </InteractiveCard>
-            </StaggerItem>
-
-            <div className="lg:col-span-4 flex flex-col gap-6">
-              {/* Pillar 2 */}
-              <StaggerItem className="flex-1">
-                <InteractiveCard className="h-full rounded-3xl border border-[#e6dfcb] dark:border-[#323d2b] bg-[#e0a861]/10 dark:bg-[#e0a861]/5 p-8 flex flex-col justify-between shadow-sm hover:shadow-2xl hover:border-[#e0a861]/60 transition-all duration-300">
-                  <div className="h-12 w-12 rounded-xl bg-white/60 dark:bg-[#252e1f] text-[#e0a861] flex items-center justify-center mb-6 shadow-xs">
-                    <Users weight="duotone" className="h-6 w-6 text-[#9a6423] dark:text-[#f0be7c]" />
-                  </div>
-                  <div>
-                    <h3 className="font-serif text-xl font-semibold text-[#2c3324] dark:text-[#fefcf1] mb-2">
-                      Island-Wide Fellowship
-                    </h3>
-                    <p className="text-sm text-[#5a634e] dark:text-[#a3ab98] leading-relaxed">
-                      Uniting young believers across Luzon, Visayas, and Mindanao for mutual encouragement and spiritual growth.
-                    </p>
-                  </div>
-                </InteractiveCard>
-              </StaggerItem>
-
-              {/* Pillar 3 */}
-              <StaggerItem className="flex-1">
-                <InteractiveCard className="h-full rounded-3xl border border-[#e6dfcb] dark:border-[#323d2b] bg-white dark:bg-[#131710] p-8 flex flex-col justify-between shadow-sm hover:shadow-2xl hover:border-[#e0a861]/60 transition-all duration-300">
-                  <div className="h-12 w-12 rounded-xl bg-[#fbf1e2] dark:bg-[#252e1f] text-[#e0a861] flex items-center justify-center mb-6 shadow-xs">
-                    <Sparkle weight="duotone" className="h-6 w-6 text-[#9a6423] dark:text-[#f0be7c]" />
-                  </div>
-                  <div>
-                    <h3 className="font-serif text-xl font-semibold text-[#2c3324] dark:text-[#fefcf1] mb-2">
-                      Ministry & Service
-                    </h3>
-                    <p className="text-sm text-[#5a634e] dark:text-[#a3ab98] leading-relaxed">
-                      Empowering the next generation to serve in local ecclesias and preach the Gospel of the Kingdom.
-                    </p>
-                  </div>
-                </InteractiveCard>
-              </StaggerItem>
-            </div>
-
-            <StaggerItem className="lg:col-span-12">
-              <ScriptureRotator />
-            </StaggerItem>
-          </StaggerContainer>
         </div>
       </section>
 
@@ -265,14 +180,15 @@ export default async function HomePage() {
       {/* 5. SCRIPTURAL CALL TO ACTION (Atmospheric Glowing Portal) */}
       <section className="bg-[#2c3324] text-[#fefcf1] py-28 relative overflow-hidden">
         <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,_var(--tw-gradient-stops))] from-[#e0a861]/20 via-transparent to-transparent pointer-events-none" />
-        <ScrollReveal className="relative max-w-4xl mx-auto px-4 text-center space-y-8">
+        <ScrollProgress className="film-pullback" offset={['start end', 'center center']}>
+        <div className="film-pullback-box relative max-w-4xl mx-auto px-4 text-center space-y-8">
           <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-[#e0a861]/15 border border-[#e0a861]/30 text-xs font-bold text-[#e0a861]">
             <Heart weight="fill" className="h-4 w-4" />
             <span>Open to All Youth & Seekers of Truth</span>
           </div>
 
           <h2 className="font-serif text-4xl sm:text-5xl lg:text-6xl font-semibold text-[#fefcf1] leading-tight">
-            Are you a Christadelphian youth or looking to study the Bible?
+            <LitWords text="Are you a Christadelphian youth or looking to study the Bible?" />
           </h2>
           <p className="text-lg sm:text-xl text-[#f8f4e3]/80 max-w-2xl mx-auto font-light leading-relaxed">
             Whether you are baptized, unbaptized, or exploring the Scriptures as a friend,
@@ -295,9 +211,9 @@ export default async function HomePage() {
               </Button>
             </Link>
           </div>
-        </ScrollReveal>
+        </div>
+        </ScrollProgress>
       </section>
     </div>
   );
 }
-

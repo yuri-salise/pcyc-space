@@ -1,4 +1,5 @@
 import React from 'react';
+import { ScrollProgress } from '@/components/scroll/scroll-progress';
 import { HeroGlow } from '@/components/ui/hero-glow';
 import { cn } from '@/lib/utils';
 
@@ -16,11 +17,12 @@ interface PageHeroProps {
 export function PageHero({ eyebrow, title, accent, description, actions, aside, tone = 'cream' }: PageHeroProps) {
   const forest = tone === 'forest';
   return (
+    <ScrollProgress offset={['start start', 'end start']}>
     <section className={cn('relative overflow-hidden', forest ? 'hero-forest' : 'bg-cream')}>
       <HeroGlow />
       <div
         className={cn(
-          'relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 sm:py-24 lg:py-28 grid gap-12 items-center',
+          'hero-leave relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 sm:py-24 lg:py-28 grid gap-12 items-center',
           aside && 'lg:grid-cols-[1.15fr_1fr]'
         )}
       >
@@ -50,5 +52,6 @@ export function PageHero({ eyebrow, title, accent, description, actions, aside, 
         {aside && <div className="hero-enter hero-enter-late w-full">{aside}</div>}
       </div>
     </section>
+    </ScrollProgress>
   );
 }

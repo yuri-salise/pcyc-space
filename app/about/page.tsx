@@ -21,7 +21,7 @@ export default async function AboutPage() {
   const displayedEcclesias = await getCachedDisplayedEcclesias();
 
   return (
-    <div className="flex flex-col w-full overflow-hidden">
+    <div className="flex flex-col w-full overflow-x-clip">
       <PageHero
         tone="forest"
         eyebrow="Our identity, heritage and mission"

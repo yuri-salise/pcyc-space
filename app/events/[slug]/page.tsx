@@ -51,7 +51,7 @@ export default async function EventDetailPage({ params }: EventDetailPageProps) 
     : null;
 
   return (
-    <div className="flex flex-col w-full overflow-hidden">
+    <div className="flex flex-col w-full overflow-x-clip">
       {/* Top Breadcrumb Header */}
       <div className="bg-[#1b2117] text-[#fefcf1] py-4 border-b border-[#2c3324]">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
