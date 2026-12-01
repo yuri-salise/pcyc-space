@@ -138,7 +138,7 @@ export function AdminMerchList({ products }: AdminMerchListProps) {
         <div className="relative w-full sm:w-64">
           <MagnifyingGlass
             weight="bold"
-            className="absolute left-3 top-1/2 -translate-y-1/2 h-3.5 w-3.5 text-[#707666] dark:text-[#a3ab98]"
+            className="absolute left-3 top-1/2 -translate-y-1/2 h-3.5 w-3.5 text-[#565d4b] dark:text-[#a3ab98]"
           />
           <input
             type="text"
@@ -171,7 +171,7 @@ export function AdminMerchList({ products }: AdminMerchListProps) {
               <p className="text-sm font-semibold text-[#2c3324] dark:text-[#fefcf1]">
                 {searchQuery ? 'No matching products found' : 'No items in this category'}
               </p>
-              <p className="text-xs text-[#707666] dark:text-[#a3ab98]">
+              <p className="text-xs text-[#565d4b] dark:text-[#a3ab98]">
                 {searchQuery ? 'Try adjusting your search terms.' : 'Add a new product to populate your catalog.'}
               </p>
             </div>
@@ -222,7 +222,7 @@ export function AdminMerchList({ products }: AdminMerchListProps) {
                               </Badge>
                             </div>
 
-                            <div className="flex flex-wrap items-center gap-3 text-xs text-[#707666] dark:text-[#a3ab98]">
+                            <div className="flex flex-wrap items-center gap-3 text-xs text-[#565d4b] dark:text-[#a3ab98]">
                               <PriceTag price={prod.price} />
                               <span>•</span>
                               <span>Stock: {prod.stockQuantity} units</span>
@@ -307,7 +307,7 @@ export function AdminMerchList({ products }: AdminMerchListProps) {
                     <h3 className="font-serif font-bold text-xl text-[#2c3324] dark:text-[#fefcf1]">
                       Remove Merchandise Item?
                     </h3>
-                    <p className="text-xs text-[#707666] dark:text-[#a3ab98]">
+                    <p className="text-xs text-[#565d4b] dark:text-[#a3ab98]">
                       Deletes unused items or archives items with orders
                     </p>
                   </div>
@@ -316,7 +316,7 @@ export function AdminMerchList({ products }: AdminMerchListProps) {
                   type="button"
                   disabled={isDeleting}
                   onClick={() => setDeleteProductTarget(null)}
-                  className="text-[#707666] dark:text-[#a3ab98] hover:text-[#2c3324] dark:hover:text-[#fefcf1] p-1.5 rounded-xl hover:bg-black/5 dark:hover:bg-white/5 transition-colors disabled:opacity-50"
+                  className="text-[#565d4b] dark:text-[#a3ab98] hover:text-[#2c3324] dark:hover:text-[#fefcf1] p-1.5 rounded-xl hover:bg-black/5 dark:hover:bg-white/5 transition-colors disabled:opacity-50"
                 >
                   <X weight="bold" className="h-5 w-5" />
                 </button>

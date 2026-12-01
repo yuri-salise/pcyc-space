@@ -38,7 +38,7 @@ export function SizeSelector({ initialSizes = ['XS', 'S', 'M', 'L', 'XL', '2XL']
           <label className="text-xs font-bold text-[#2c3324] dark:text-[#fefcf1] uppercase tracking-wider block">
             Available Manufactured Sizes
           </label>
-          <span className="text-[11px] text-[#707666] dark:text-[#a3ab98]">
+          <span className="text-[11px] text-[#565d4b] dark:text-[#a3ab98]">
             Select all sizes currently open for member ordering
           </span>
         </div>
@@ -50,7 +50,7 @@ export function SizeSelector({ initialSizes = ['XS', 'S', 'M', 'L', 'XL', '2XL']
           >
             All Apparel
           </button>
-          <span className="text-[11px] text-[#707666] dark:text-[#a3ab98]">|</span>
+          <span className="text-[11px] text-[#565d4b] dark:text-[#a3ab98]">|</span>
           <button
             type="button"
             onClick={selectOneSizeOnly}
@@ -87,7 +87,7 @@ export function SizeSelector({ initialSizes = ['XS', 'S', 'M', 'L', 'XL', '2XL']
         })}
       </div>
 
-      <p className="text-[11px] text-[#707666] dark:text-[#a3ab98] pt-1">
+      <p className="text-[11px] text-[#565d4b] dark:text-[#a3ab98] pt-1">
         Active in store: <strong className="text-[#2c3324] dark:text-[#fefcf1]">{selectedSizes.join(', ')}</strong>
       </p>
     </div>

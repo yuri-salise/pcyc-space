@@ -126,7 +126,7 @@ export function PrintAttendeesView({ event, attendees }: PrintAttendeesViewProps
             <div className="flex items-center gap-2">
               <Link
                 href={`/admin/events/${event.id}/attendees`}
-                className="text-xs text-[#707666] dark:text-[#a3ab98] hover:text-[#2c3324] dark:hover:text-[#fefcf1] inline-flex items-center gap-1 font-medium"
+                className="text-xs text-[#565d4b] dark:text-[#a3ab98] hover:text-[#2c3324] dark:hover:text-[#fefcf1] inline-flex items-center gap-1 font-medium"
               >
                 <ArrowLeft className="h-3.5 w-3.5" />
                 <span>Back to Attendees List</span>
@@ -135,7 +135,7 @@ export function PrintAttendeesView({ event, attendees }: PrintAttendeesViewProps
             <h1 className="font-serif text-xl font-bold text-[#2c3324] dark:text-[#fefcf1]">
               Printable Event Attendee & Signature Sheet
             </h1>
-            <p className="text-xs text-[#707666] dark:text-[#a3ab98]">
+            <p className="text-xs text-[#565d4b] dark:text-[#a3ab98]">
               Multi-page print roster for on-site registration desk validation and physical signature signing.
             </p>
           </div>
@@ -220,7 +220,7 @@ export function PrintAttendeesView({ event, attendees }: PrintAttendeesViewProps
 
             {/* Name/Email Search */}
             <div className="relative w-full sm:w-56">
-              <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-3.5 w-3.5 text-[#707666] dark:text-[#a3ab98]" />
+              <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-3.5 w-3.5 text-[#565d4b] dark:text-[#a3ab98]" />
               <input
                 type="text"
                 placeholder="Search name, ref..."
@@ -251,7 +251,7 @@ export function PrintAttendeesView({ event, attendees }: PrintAttendeesViewProps
                 </p>
               )}
             </div>
-            <div className="text-right text-xs text-[#707666] dark:text-[#a3ab98] print:text-black font-mono">
+            <div className="text-right text-xs text-[#565d4b] dark:text-[#a3ab98] print:text-black font-mono">
               <span className="block font-bold text-[#2c3324] dark:text-[#fefcf1] print:text-black">REGISTRATION DESK MANIFEST</span>
               <span>Generated: {new Date().toLocaleDateString('en-PH', { dateStyle: 'medium' })}</span>
               {selectedEcclesia !== 'ALL' && (
@@ -306,7 +306,7 @@ export function PrintAttendeesView({ event, attendees }: PrintAttendeesViewProps
 
         {/* Table of Attendees */}
         {filteredAttendees.length === 0 ? (
-          <div className="text-center py-12 text-xs text-[#707666] dark:text-[#a3ab98]">
+          <div className="text-center py-12 text-xs text-[#565d4b] dark:text-[#a3ab98]">
             No attendees found matching the selected filter criteria.
           </div>
         ) : (
@@ -339,7 +339,7 @@ export function PrintAttendeesView({ event, attendees }: PrintAttendeesViewProps
                     }
                   >
                     {/* Index Number */}
-                    <td className="py-2.5 px-1.5 text-center font-mono text-[#707666] dark:text-[#a3ab98] print:text-black align-middle border-r border-gray-100 print:border-gray-300">
+                    <td className="py-2.5 px-1.5 text-center font-mono text-[#565d4b] dark:text-[#a3ab98] print:text-black align-middle border-r border-gray-100 print:border-gray-300">
                       {idx + 1}
                     </td>
 
@@ -353,7 +353,7 @@ export function PrintAttendeesView({ event, attendees }: PrintAttendeesViewProps
                       <strong className="text-[#2c3324] dark:text-[#fefcf1] print:text-black block text-[11px] font-bold">
                         {profile.firstName} {profile.lastName}
                       </strong>
-                      <span className="text-[9px] text-[#707666] dark:text-[#a3ab98] print:text-gray-600 font-semibold uppercase">
+                      <span className="text-[9px] text-[#565d4b] dark:text-[#a3ab98] print:text-gray-600 font-semibold uppercase">
                         {profile.designation}
                       </span>
                     </td>
@@ -363,7 +363,7 @@ export function PrintAttendeesView({ event, attendees }: PrintAttendeesViewProps
                       <div className="font-medium text-[11px] text-[#2c3324] dark:text-[#fefcf1] print:text-black">
                         {profile.ecclesia || 'Philippine Ecclesia'}
                       </div>
-                      <div className="text-[9px] text-[#707666] dark:text-[#a3ab98] print:text-gray-600 font-mono">
+                      <div className="text-[9px] text-[#565d4b] dark:text-[#a3ab98] print:text-gray-600 font-mono">
                         {profile.phoneNumber || profile.email}
                       </div>
                     </td>
@@ -409,7 +409,7 @@ export function PrintAttendeesView({ event, attendees }: PrintAttendeesViewProps
                     </td>
 
                     {/* Notes & Special Diet */}
-                    <td className="py-2.5 px-2 align-middle text-[9px] text-[#707666] dark:text-[#a3ab98] print:text-gray-700 max-w-[140px] truncate">
+                    <td className="py-2.5 px-2 align-middle text-[9px] text-[#565d4b] dark:text-[#a3ab98] print:text-gray-700 max-w-[140px] truncate">
                       {reg.specialRequirements || '—'}
                     </td>
                   </tr>
@@ -420,7 +420,7 @@ export function PrintAttendeesView({ event, attendees }: PrintAttendeesViewProps
         )}
 
         {/* Printable Footer / Sign-off */}
-        <div className="avoid-break pt-6 border-t-2 border-[#2c3324] dark:border-[#e0a861] print:border-black flex flex-col sm:flex-row items-start sm:items-center justify-between gap-6 text-xs text-[#707666] dark:text-[#a3ab98] print:text-black">
+        <div className="avoid-break pt-6 border-t-2 border-[#2c3324] dark:border-[#e0a861] print:border-black flex flex-col sm:flex-row items-start sm:items-center justify-between gap-6 text-xs text-[#565d4b] dark:text-[#a3ab98] print:text-black">
           <div className="space-y-1">
             <span className="font-bold text-[#2c3324] dark:text-[#fefcf1] print:text-black">
               PCYC Event Registration & Finance Team

@@ -27,7 +27,7 @@ export default async function AdminOrdersPage() {
           <h1 className="font-serif text-2xl sm:text-3xl font-bold text-[#2c3324] dark:text-[#fefcf1]">
             Orders & Payment Receipts Queue
           </h1>
-          <p className="text-xs sm:text-sm text-[#707666] dark:text-[#a3ab98]">
+          <p className="text-xs sm:text-sm text-[#565d4b] dark:text-[#a3ab98]">
             Verify payment receipt references submitted by brethren for merchandise orders.
           </p>
         </div>

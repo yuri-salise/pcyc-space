@@ -171,7 +171,7 @@ export function AttendeesClientView({ attendees, paymentPlatform }: AttendeesCli
 
         <div className="flex items-center gap-2">
           <div className="relative flex-1 sm:w-60">
-            <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-3.5 w-3.5 text-[#707666] dark:text-[#a3ab98]" />
+            <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-3.5 w-3.5 text-[#565d4b] dark:text-[#a3ab98]" />
             <input
               type="text"
               placeholder="Search attendees..."
@@ -207,7 +207,7 @@ export function AttendeesClientView({ attendees, paymentPlatform }: AttendeesCli
               <p className="text-sm font-semibold text-[#2c3324] dark:text-[#fefcf1]">
                 {searchQuery ? 'No attendees match your search' : 'No attendees in this category'}
               </p>
-              <p className="text-xs text-[#707666] dark:text-[#a3ab98]">
+              <p className="text-xs text-[#565d4b] dark:text-[#a3ab98]">
                 {searchQuery ? 'Try clearing or modifying your search keyword.' : 'Registrations will appear here.'}
               </p>
             </div>
@@ -254,7 +254,7 @@ export function AttendeesClientView({ attendees, paymentPlatform }: AttendeesCli
                           </Badge>
                         </div>
 
-                        <div className="flex flex-wrap items-center gap-3 text-xs text-[#707666] dark:text-[#a3ab98]">
+                        <div className="flex flex-wrap items-center gap-3 text-xs text-[#565d4b] dark:text-[#a3ab98]">
                           <span>{profile.email}</span>
                           {profile.phoneNumber && (
                             <>
@@ -291,7 +291,7 @@ export function AttendeesClientView({ attendees, paymentPlatform }: AttendeesCli
                           </div>
 
                           {reg.referenceNumber && (
-                            <div className="text-[11px] text-[#707666] dark:text-[#a3ab98]">
+                            <div className="text-[11px] text-[#565d4b] dark:text-[#a3ab98]">
                               Ref #: <strong className="font-mono text-[#2c3324] dark:text-[#fefcf1]">{reg.referenceNumber}</strong>
                             </div>
                           )}

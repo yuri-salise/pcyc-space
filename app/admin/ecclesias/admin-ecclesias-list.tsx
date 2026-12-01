@@ -122,7 +122,7 @@ export function AdminEcclesiasList({ ecclesias }: AdminEcclesiasListProps) {
         <div className="relative w-full sm:w-64">
           <MagnifyingGlass
             weight="bold"
-            className="absolute left-3 top-1/2 -translate-y-1/2 h-3.5 w-3.5 text-[#707666] dark:text-[#a3ab98]"
+            className="absolute left-3 top-1/2 -translate-y-1/2 h-3.5 w-3.5 text-[#565d4b] dark:text-[#a3ab98]"
           />
           <input
             type="text"
@@ -155,7 +155,7 @@ export function AdminEcclesiasList({ ecclesias }: AdminEcclesiasListProps) {
               <p className="text-sm font-semibold text-[#2c3324] dark:text-[#fefcf1]">
                 {searchQuery ? 'No matching ecclesias found' : 'No ecclesias in this category'}
               </p>
-              <p className="text-xs text-[#707666] dark:text-[#a3ab98]">
+              <p className="text-xs text-[#565d4b] dark:text-[#a3ab98]">
                 {searchQuery ? 'Try adjusting your search terms.' : 'Add a new ecclesia to the directory.'}
               </p>
             </div>
@@ -277,7 +277,7 @@ export function AdminEcclesiasList({ ecclesias }: AdminEcclesiasListProps) {
                     <h3 className="font-serif font-bold text-xl text-[#2c3324] dark:text-[#fefcf1]">
                       Delete Ecclesia Listing?
                     </h3>
-                    <p className="text-xs text-[#707666] dark:text-[#a3ab98]">
+                    <p className="text-xs text-[#565d4b] dark:text-[#a3ab98]">
                       Permanent directory action
                     </p>
                   </div>
@@ -286,7 +286,7 @@ export function AdminEcclesiasList({ ecclesias }: AdminEcclesiasListProps) {
                   type="button"
                   disabled={isDeleting}
                   onClick={() => setDeleteEcclesiaTarget(null)}
-                  className="text-[#707666] dark:text-[#a3ab98] hover:text-[#2c3324] dark:hover:text-[#fefcf1] p-1.5 rounded-xl hover:bg-black/5 dark:hover:bg-white/5 transition-colors disabled:opacity-50"
+                  className="text-[#565d4b] dark:text-[#a3ab98] hover:text-[#2c3324] dark:hover:text-[#fefcf1] p-1.5 rounded-xl hover:bg-black/5 dark:hover:bg-white/5 transition-colors disabled:opacity-50"
                 >
                   <X weight="bold" className="h-5 w-5" />
                 </button>

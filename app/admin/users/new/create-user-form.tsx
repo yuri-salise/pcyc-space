@@ -68,7 +68,7 @@ export function CreateUserForm({ ecclesiasList, isSuperAdmin }: CreateUserFormPr
         <form action={formAction} className="space-y-6">
           {/* Identity Section */}
           <div className="space-y-4">
-            <h3 className="text-sm font-bold uppercase tracking-wider text-[#707666] dark:text-[#a3ab98] border-b border-[#e6dfcb] dark:border-[#323d2b] pb-1">
+            <h3 className="text-sm font-bold uppercase tracking-wider text-[#565d4b] dark:text-[#a3ab98] border-b border-[#e6dfcb] dark:border-[#323d2b] pb-1">
               Personal Information
             </h3>
 
@@ -121,7 +121,7 @@ export function CreateUserForm({ ecclesiasList, isSuperAdmin }: CreateUserFormPr
 
           {/* Fellowship & Faith Section */}
           <div className="space-y-4">
-            <h3 className="text-sm font-bold uppercase tracking-wider text-[#707666] dark:text-[#a3ab98] border-b border-[#e6dfcb] dark:border-[#323d2b] pb-1">
+            <h3 className="text-sm font-bold uppercase tracking-wider text-[#565d4b] dark:text-[#a3ab98] border-b border-[#e6dfcb] dark:border-[#323d2b] pb-1">
               Ecclesial Fellowship & Baptism
             </h3>
 
@@ -178,7 +178,7 @@ export function CreateUserForm({ ecclesiasList, isSuperAdmin }: CreateUserFormPr
 
           {/* Contact & Credentials Section */}
           <div className="space-y-4">
-            <h3 className="text-sm font-bold uppercase tracking-wider text-[#707666] dark:text-[#a3ab98] border-b border-[#e6dfcb] dark:border-[#323d2b] pb-1">
+            <h3 className="text-sm font-bold uppercase tracking-wider text-[#565d4b] dark:text-[#a3ab98] border-b border-[#e6dfcb] dark:border-[#323d2b] pb-1">
               Account Credentials & Security
             </h3>
 

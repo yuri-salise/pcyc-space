@@ -108,7 +108,7 @@ export function AdminOrderDetailsModal({ order, isOpen, onClose }: AdminOrderDet
               <div key={item.id} className="py-3 flex justify-between items-center">
                 <div className="flex flex-col">
                   <span className="font-semibold text-[#2c3324] dark:text-[#fefcf1]">{item.product?.name || 'Unknown Product'}</span>
-                  <span className="text-xs text-[#707666] dark:text-[#a3ab98]">Size: {item.selectedSize || 'One Size'} • Qty: {item.quantity}</span>
+                  <span className="text-xs text-[#565d4b] dark:text-[#a3ab98]">Size: {item.selectedSize || 'One Size'} • Qty: {item.quantity}</span>
                 </div>
                 <div className="font-mono font-medium text-[#2c3324] dark:text-[#fefcf1]">
                   {formatCurrency(Number(item.unitPrice) * item.quantity)}

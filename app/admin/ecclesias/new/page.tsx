@@ -19,7 +19,7 @@ export default function NewEcclesiaPage() {
       <div>
         <Link
           href="/admin/ecclesias"
-          className="inline-flex items-center gap-1.5 text-xs text-[#707666] dark:text-[#a3ab98] hover:text-[#2c3324] dark:hover:text-[#fefcf1] transition-colors"
+          className="inline-flex items-center gap-1.5 text-xs text-[#565d4b] dark:text-[#a3ab98] hover:text-[#2c3324] dark:hover:text-[#fefcf1] transition-colors"
         >
           <ArrowLeft className="h-4 w-4" />
           <span>Back to Ecclesia Directory</span>
@@ -110,7 +110,7 @@ export default function NewEcclesiaPage() {
             <div className="p-4 rounded-xl bg-[#f8f4e3] dark:bg-[#252e1f] border border-[#e6dfcb] dark:border-[#323d2b] flex items-center justify-between">
               <div>
                 <strong className="block text-xs text-[#2c3324] dark:text-[#fefcf1]">Display in Directory</strong>
-                <span className="text-[11px] text-[#707666] dark:text-[#a3ab98]">
+                <span className="text-[11px] text-[#565d4b] dark:text-[#a3ab98]">
                   Visible in Home page metrics, About directory, and Member registration.
                 </span>
               </div>

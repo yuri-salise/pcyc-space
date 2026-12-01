@@ -171,7 +171,7 @@ export default async function EventDetailPage({ params }: EventDetailPageProps) 
                     <strong className="block font-serif text-lg text-[#2c3324] dark:text-[#fefcf1]">
                       Schedule & Dates
                     </strong>
-                    <span className="text-xs sm:text-sm text-[#707666] dark:text-[#a3ab98] block leading-relaxed">
+                    <span className="text-xs sm:text-sm text-[#565d4b] dark:text-[#a3ab98] block leading-relaxed">
                       {formatEventSchedule(event.startDate, event.endDate)}
                     </span>
                   </InteractiveCard>
@@ -186,7 +186,7 @@ export default async function EventDetailPage({ params }: EventDetailPageProps) 
                     <strong className="block font-serif text-lg text-[#2c3324] dark:text-[#fefcf1]">
                       Location & Venue
                     </strong>
-                    <span className="text-xs sm:text-sm text-[#707666] dark:text-[#a3ab98] block leading-relaxed">
+                    <span className="text-xs sm:text-sm text-[#565d4b] dark:text-[#a3ab98] block leading-relaxed">
                       {event.location}
                     </span>
                   </InteractiveCard>
@@ -201,7 +201,7 @@ export default async function EventDetailPage({ params }: EventDetailPageProps) 
                     <strong className="block font-serif text-lg text-[#2c3324] dark:text-[#fefcf1]">
                       Attendee Capacity
                     </strong>
-                    <span className="text-xs sm:text-sm text-[#707666] dark:text-[#a3ab98] block leading-relaxed">
+                    <span className="text-xs sm:text-sm text-[#565d4b] dark:text-[#a3ab98] block leading-relaxed">
                       {event.maxAttendees ? `Limited to ${event.maxAttendees} attendees` : 'Open capacity for youth & friends'}
                     </span>
                   </InteractiveCard>

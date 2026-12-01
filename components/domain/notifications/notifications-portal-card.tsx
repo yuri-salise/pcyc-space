@@ -88,7 +88,7 @@ export function NotificationsPortalCard({
       case 'ACCOUNT':
         return <Sparkles className="h-4 w-4 text-[#e0a861]" />;
       default:
-        return <AlertCircle className="h-4 w-4 text-[#707666] dark:text-[#a3ab98]" />;
+        return <AlertCircle className="h-4 w-4 text-[#565d4b] dark:text-[#a3ab98]" />;
     }
   };
 
@@ -105,7 +105,7 @@ export function NotificationsPortalCard({
             <h3 className="font-serif text-lg font-bold text-[#2c3324] dark:text-[#fefcf1]">
               Activity & Notifications
             </h3>
-            <p className="text-xs text-[#707666] dark:text-[#a3ab98]">
+            <p className="text-xs text-[#565d4b] dark:text-[#a3ab98]">
               Updates on your event tickets, merch orders, and payment reviews
             </p>
           </div>
@@ -126,7 +126,7 @@ export function NotificationsPortalCard({
 
       {/* Filter Tabs */}
       <div className="flex items-center gap-1.5 px-6 py-3 border-b border-[#e6dfcb] dark:border-[#323d2b] overflow-x-auto text-xs bg-white dark:bg-[#1b2117]">
-        <span className="flex items-center gap-1 font-semibold text-[#707666] dark:text-[#a3ab98] mr-2 shrink-0">
+        <span className="flex items-center gap-1 font-semibold text-[#565d4b] dark:text-[#a3ab98] mr-2 shrink-0">
           <Filter className="h-3 w-3" /> Filter:
         </span>
         {[
@@ -155,13 +155,13 @@ export function NotificationsPortalCard({
       <div className="divide-y divide-[#e6dfcb] dark:divide-[#323d2b]">
         {filteredNotifications.length === 0 ? (
           <div className="p-12 text-center">
-            <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-2xl bg-[#f8f4e3] dark:bg-[#20271c] text-[#707666] dark:text-[#a3ab98] mb-3">
+            <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-2xl bg-[#f8f4e3] dark:bg-[#20271c] text-[#565d4b] dark:text-[#a3ab98] mb-3">
               <Bell className="h-6 w-6" />
             </div>
             <p className="text-sm font-semibold text-[#2c3324] dark:text-[#fefcf1]">
               No notifications found
             </p>
-            <p className="text-xs text-[#707666] dark:text-[#a3ab98] mt-1">
+            <p className="text-xs text-[#565d4b] dark:text-[#a3ab98] mt-1">
               You are all caught up on your PCYC Space updates!
             </p>
           </div>
@@ -196,7 +196,7 @@ export function NotificationsPortalCard({
                 </p>
 
                 <div className="flex flex-wrap items-center gap-4 mt-2.5 text-xs">
-                  <span className="text-[11px] text-[#707666] dark:text-[#8a9180]">
+                  <span className="text-[11px] text-[#565d4b] dark:text-[#8a9180]">
                     {formatTimeAgo(item.createdAt)}
                   </span>
 
@@ -216,7 +216,7 @@ export function NotificationsPortalCard({
                       type="button"
                       onClick={() => handleMarkAsRead(item.id)}
                       disabled={isPending}
-                      className="text-[11px] text-[#707666] dark:text-[#a3ab98] hover:text-[#2c3324] dark:hover:text-[#fefcf1] underline"
+                      className="text-[11px] text-[#565d4b] dark:text-[#a3ab98] hover:text-[#2c3324] dark:hover:text-[#fefcf1] underline"
                     >
                       Mark as read
                     </button>
@@ -230,7 +230,7 @@ export function NotificationsPortalCard({
                 onClick={() => handleDelete(item.id, !item.isRead)}
                 disabled={isPending}
                 aria-label="Delete notification"
-                className="p-1.5 text-[#707666] dark:text-[#a3ab98] hover:text-[#c0392b] dark:hover:text-[#ef5350] rounded-lg hover:bg-[#f8f4e3] dark:hover:bg-[#252e1f] transition-colors shrink-0"
+                className="p-1.5 text-[#565d4b] dark:text-[#a3ab98] hover:text-[#c0392b] dark:hover:text-[#ef5350] rounded-lg hover:bg-[#f8f4e3] dark:hover:bg-[#252e1f] transition-colors shrink-0"
               >
                 <Trash2 className="h-4 w-4" />
               </button>

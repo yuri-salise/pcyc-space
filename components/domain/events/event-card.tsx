@@ -92,7 +92,7 @@ export function EventCard({ event, showStatusBadge = true }: EventCardProps) {
           {event.description}
         </p>
 
-        <div className="space-y-2 pt-1 text-xs text-[#707666] dark:text-[#a3ab98]">
+        <div className="space-y-2 pt-1 text-xs text-[#565d4b] dark:text-[#a3ab98]">
           <div className="flex items-center gap-2">
             <MapPin weight="duotone" className="h-3.5 w-3.5 text-[#e0a861] shrink-0" />
             <span className="truncate">{event.location}</span>

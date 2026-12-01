@@ -15,7 +15,7 @@ export function AppearanceSettingsForm() {
           <h4 className="font-serif font-bold text-sm text-[#2c3324] dark:text-[#fefcf1]">
             Theme & Visual Preferences
           </h4>
-          <p className="text-xs text-[#707666] dark:text-[#a3ab98] leading-relaxed">
+          <p className="text-xs text-[#565d4b] dark:text-[#a3ab98] leading-relaxed">
             Customize the visual appearance of the PCYC Space across all devices. Your selection will be remembered automatically for your browser session.
           </p>
         </div>
@@ -30,7 +30,7 @@ export function AppearanceSettingsForm() {
 
       <div className="p-4 rounded-2xl bg-white dark:bg-[#1b2117] border border-[#e6dfcb] dark:border-[#323d2b] flex items-center gap-3">
         <Sparkles className="h-5 w-5 text-[#e0a861] shrink-0" />
-        <p className="text-xs text-[#707666] dark:text-[#a3ab98]">
+        <p className="text-xs text-[#565d4b] dark:text-[#a3ab98]">
           <strong className="text-[#2c3324] dark:text-[#fefcf1]">Instant Switch:</strong> You can also use the quick Sun/Moon toggle in the navigation bar at any time to swiftly switch between light and dark modes.
         </p>
       </div>

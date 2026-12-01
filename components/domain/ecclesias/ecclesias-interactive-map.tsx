@@ -19,7 +19,7 @@ const EcclesiasMapView = dynamic(
           <h4 className="font-serif font-bold text-lg text-[#2c3324] dark:text-[#fefcf1]">
             Loading Philippine Ecclesias Map...
           </h4>
-          <p className="text-xs text-[#707666] dark:text-[#a3ab98]">
+          <p className="text-xs text-[#565d4b] dark:text-[#a3ab98]">
             Plotting gathering coordinates across Luzon, Visayas, and Mindanao
           </p>
         </div>

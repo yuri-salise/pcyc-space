@@ -36,7 +36,7 @@ export const PasswordInput = React.forwardRef<HTMLInputElement, PasswordInputPro
             id={inputId}
             ref={ref}
             className={cn(
-              'flex h-11 w-full rounded-xl border border-[#e6dfcb] bg-[#fefcf1]/70 pl-3.5 pr-11 py-2 text-sm text-[#2c3324] placeholder:text-[#8a9180] transition-colors focus:border-[#e0a861] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#e0a861]/20 disabled:cursor-not-allowed disabled:opacity-50',
+              'flex h-11 w-full rounded-xl border border-[#e6dfcb] bg-[#fefcf1]/70 pl-3.5 pr-11 py-2 text-sm text-[#2c3324] placeholder:text-[#6b7261] transition-colors focus:border-[#e0a861] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#e0a861]/20 disabled:cursor-not-allowed disabled:opacity-50',
               error && 'border-[#c0392b] focus:border-[#c0392b] focus:ring-[#c0392b]/20 bg-[#fdf2f2]',
               className
             )}
@@ -45,7 +45,7 @@ export const PasswordInput = React.forwardRef<HTMLInputElement, PasswordInputPro
           <button
             type="button"
             onClick={togglePasswordVisibility}
-            className="absolute right-3 p-1 text-[#707666] hover:text-[#2c3324] transition-colors focus:outline-none"
+            className="absolute right-3 p-1 text-[#565d4b] hover:text-[#2c3324] transition-colors focus:outline-none"
             title={showPassword ? 'Hide password' : 'Show password'}
             aria-label={showPassword ? 'Hide password' : 'Show password'}
             tabIndex={-1}
@@ -59,7 +59,7 @@ export const PasswordInput = React.forwardRef<HTMLInputElement, PasswordInputPro
         </div>
         {error && <p className="text-xs font-medium text-[#c0392b]">{error}</p>}
         {!error && helperText && (
-          <p className="text-xs text-[#707666]">{helperText}</p>
+          <p className="text-xs text-[#565d4b]">{helperText}</p>
         )}
       </div>
     );

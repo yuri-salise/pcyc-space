@@ -58,7 +58,7 @@ export default async function EventAttendeesPage({ params }: EventAttendeesPageP
           <h1 className="font-serif text-2xl sm:text-3xl font-bold text-[#2c3324] dark:text-[#fefcf1]">
             {event.title} &mdash; Registered Attendees
           </h1>
-          <div className="flex flex-wrap items-center gap-3 text-xs text-[#707666] dark:text-[#a3ab98]">
+          <div className="flex flex-wrap items-center gap-3 text-xs text-[#565d4b] dark:text-[#a3ab98]">
             <span className="flex items-center gap-1">
               <Calendar className="h-3.5 w-3.5 text-[#e0a861]" />
               <span>{formatEventSchedule(event.startDate, event.endDate)}</span>

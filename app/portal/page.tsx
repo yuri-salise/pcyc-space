@@ -76,7 +76,7 @@ export default async function PortalPage() {
                     {profile.designation}
                   </Badge>
                 </div>
-                <div className="flex items-center gap-3 text-xs text-[#707666] dark:text-[#a3ab98]">
+                <div className="flex items-center gap-3 text-xs text-[#565d4b] dark:text-[#a3ab98]">
                   <span className="flex items-center gap-1">
                     <MapPin className="h-3.5 w-3.5 text-[#e0a861]" />
                     <span>{profile.ecclesia || 'Philippine Ecclesias'}</span>
@@ -110,7 +110,7 @@ export default async function PortalPage() {
               <CardHeader className="flex flex-row items-center justify-between pb-4">
                 <div>
                   <CardTitle className="text-xl text-[#2c3324] dark:text-[#fefcf1]">My Gathering Registrations</CardTitle>
-                  <CardDescription className="text-[#707666] dark:text-[#a3ab98]">Upcoming youth conferences and fellowship camps.</CardDescription>
+                  <CardDescription className="text-[#565d4b] dark:text-[#a3ab98]">Upcoming youth conferences and fellowship camps.</CardDescription>
                 </div>
                 <Calendar className="h-5 w-5 text-[#e0a861]" />
               </CardHeader>
@@ -142,7 +142,7 @@ export default async function PortalPage() {
                               >
                                 {event.title}
                               </Link>
-                              <p className="text-xs text-[#707666] dark:text-[#a3ab98] flex items-center gap-1.5 mt-0.5">
+                              <p className="text-xs text-[#565d4b] dark:text-[#a3ab98] flex items-center gap-1.5 mt-0.5">
                                 <Clock className="h-3.5 w-3.5 text-[#e0a861]" />
                                 <span>{formatEventSchedule(event.startDate, event.endDate)}</span>
                               </p>
@@ -170,12 +170,12 @@ export default async function PortalPage() {
                           </div>
 
                           <div className="pt-2 border-t border-[#e6dfcb]/60 dark:border-[#323d2b] flex items-center justify-between text-xs">
-                            <span className="text-[#707666] dark:text-[#a3ab98] flex items-center gap-1">
+                            <span className="text-[#565d4b] dark:text-[#a3ab98] flex items-center gap-1">
                               <MapPin className="h-3.5 w-3.5 text-[#e0a861]" />
                               <span>{event.location}</span>
                             </span>
                             <div className="flex items-center gap-2">
-                              <span className="text-[#707666] dark:text-[#a3ab98]">Registration Fee:</span>
+                              <span className="text-[#565d4b] dark:text-[#a3ab98]">Registration Fee:</span>
                               <span className="font-bold text-[#2c3324] dark:text-[#fefcf1]">
                                 {Number(reg.amountPaid || 0) === 0 ? 'Free' : formatPHP(Number(reg.amountPaid))}
                               </span>
@@ -194,7 +194,7 @@ export default async function PortalPage() {
               <CardHeader className="flex flex-row items-center justify-between pb-4">
                 <div>
                   <CardTitle className="text-xl text-[#2c3324] dark:text-[#fefcf1]">Merch Orders & Receipts</CardTitle>
-                  <CardDescription className="text-[#707666] dark:text-[#a3ab98]">Status of your fundraising apparel orders.</CardDescription>
+                  <CardDescription className="text-[#565d4b] dark:text-[#a3ab98]">Status of your fundraising apparel orders.</CardDescription>
                 </div>
                 <ShoppingBag className="h-5 w-5 text-[#e0a861]" />
               </CardHeader>

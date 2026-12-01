@@ -36,7 +36,7 @@ export default async function AdminNewUserPage() {
             <UserPlus className="h-7 w-7 text-[#e0a861]" />
             <span>Provision Member Account</span>
           </h1>
-          <p className="text-sm text-[#707666] dark:text-[#a3ab98] mt-1">
+          <p className="text-sm text-[#565d4b] dark:text-[#a3ab98] mt-1">
             Create an official membership account with Ecclesia affiliation and role designation.
           </p>
         </div>

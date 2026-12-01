@@ -64,7 +64,7 @@ function LoginForm() {
           <CardTitle className="font-serif text-2xl text-[#2c3324] dark:text-[#fefcf1]">
             Sign In
           </CardTitle>
-          <CardDescription className="text-xs text-[#707666] dark:text-[#a3ab98]">
+          <CardDescription className="text-xs text-[#565d4b] dark:text-[#a3ab98]">
             Enter your credentials to access your PCYC account.
           </CardDescription>
         </CardHeader>
@@ -141,7 +141,7 @@ function LoginForm() {
             )}
           </Button>
 
-          <div className="text-center text-xs text-[#707666] dark:text-[#a3ab98] pt-1">
+          <div className="text-center text-xs text-[#565d4b] dark:text-[#a3ab98] pt-1">
             Don&apos;t have an account yet?{' '}
             <Link
               href="/register"
@@ -182,7 +182,7 @@ export default function LoginPage() {
             <h1 className="font-serif text-3xl font-bold text-[#2c3324] dark:text-[#fefcf1]">
               Welcome to PCYC Space
             </h1>
-            <p className="text-xs sm:text-sm text-[#707666] dark:text-[#a3ab98]">
+            <p className="text-xs sm:text-sm text-[#565d4b] dark:text-[#a3ab98]">
               Sign in to manage event registrations, orders, and ecclesia profile.
             </p>
           </div>

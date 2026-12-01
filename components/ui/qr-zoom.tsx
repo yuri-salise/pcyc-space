@@ -52,7 +52,7 @@ export function QrZoom({ src, platform, thumbClass = 'h-32 w-32' }: QrZoomProps)
             className="w-full rounded-2xl object-contain border border-[#e6dfcb] bg-white p-4 shadow-sm"
           />
         </div>
-        <p className="mt-3 text-center text-xs text-[#707666] dark:text-[#a3ab98]">
+        <p className="mt-3 text-center text-xs text-[#565d4b] dark:text-[#a3ab98]">
           Tap outside or press <kbd className="font-mono px-1 py-0.5 rounded bg-[#e6dfcb] dark:bg-[#323d2b] text-[#2c3324] dark:text-[#fefcf1]">Esc</kbd> to close.
         </p>
       </Modal>

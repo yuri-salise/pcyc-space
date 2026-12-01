@@ -91,7 +91,7 @@ export default async function AdminUserDetailPage({
                 {targetUser.status}
               </Badge>
             </div>
-            <p className="text-xs text-[#707666] dark:text-[#a3ab98] mt-1 font-mono">
+            <p className="text-xs text-[#565d4b] dark:text-[#a3ab98] mt-1 font-mono">
               Account ID: {targetUser.id} &bull; Member since{' '}
               {new Date(targetUser.createdAt).toLocaleDateString()}
             </p>
@@ -118,7 +118,7 @@ export default async function AdminUserDetailPage({
             </CardHeader>
             <CardContent>
               {registrationsList.length === 0 ? (
-                <p className="text-xs text-[#707666] dark:text-[#a3ab98]">
+                <p className="text-xs text-[#565d4b] dark:text-[#a3ab98]">
                   No camp registrations found for this user.
                 </p>
               ) : (
@@ -130,7 +130,7 @@ export default async function AdminUserDetailPage({
                     >
                       <div>
                         <p className="font-bold text-[#2c3324] dark:text-[#fefcf1]">{event.title}</p>
-                        <p className="text-[11px] text-[#707666] dark:text-[#a3ab98] mt-0.5">
+                        <p className="text-[11px] text-[#565d4b] dark:text-[#a3ab98] mt-0.5">
                           {event.location} &bull; {formatDateOnly(event.startDate)}
                         </p>
                       </div>
@@ -161,7 +161,7 @@ export default async function AdminUserDetailPage({
             </CardHeader>
             <CardContent>
               {ordersList.length === 0 ? (
-                <p className="text-xs text-[#707666] dark:text-[#a3ab98]">
+                <p className="text-xs text-[#565d4b] dark:text-[#a3ab98]">
                   No merchandise orders placed by this user.
                 </p>
               ) : (
@@ -175,7 +175,7 @@ export default async function AdminUserDetailPage({
                         <p className="font-bold text-[#2c3324] dark:text-[#fefcf1]">
                           Order #{order.orderNumber}
                         </p>
-                        <p className="text-[11px] text-[#707666] dark:text-[#a3ab98] mt-0.5">
+                        <p className="text-[11px] text-[#565d4b] dark:text-[#a3ab98] mt-0.5">
                           {order.items.length} item(s) &bull; Total: ₱{Number(order.totalAmount).toFixed(2)}
                         </p>
                       </div>
@@ -213,7 +213,7 @@ export default async function AdminUserDetailPage({
             </CardHeader>
             <CardContent>
               {auditHistory.length === 0 ? (
-                <p className="text-xs text-[#707666] dark:text-[#a3ab98]">
+                <p className="text-xs text-[#565d4b] dark:text-[#a3ab98]">
                   No audit trail recorded yet.
                 </p>
               ) : (
@@ -224,7 +224,7 @@ export default async function AdminUserDetailPage({
                       <p className="font-bold text-[#2c3324] dark:text-[#fefcf1]">
                         {log.action.replace(/_/g, ' ')}
                       </p>
-                      <p className="text-[11px] text-[#707666] dark:text-[#a3ab98]">
+                      <p className="text-[11px] text-[#565d4b] dark:text-[#a3ab98]">
                         By: <span className="font-mono">{maskEmail(log.actorEmail)}</span>
                       </p>
                       <p className="text-[10px] text-[#8a9180]">

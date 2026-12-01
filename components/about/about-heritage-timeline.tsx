@@ -5,6 +5,7 @@ import { motion, AnimatePresence } from 'motion/react';
 import { BookBookmark, Compass, Sparkle, Heart, Flame, ArrowRight } from '@phosphor-icons/react';
 import { InteractiveCard } from '@/components/ui/interactive-card';
 import { springs } from '@/lib/motion';
+import { VERSES } from '@/lib/scripture';
 
 const MILESTONES = [
   {
@@ -13,6 +14,7 @@ const MILESTONES = [
     title: 'Apostolic Pattern & Roots',
     period: 'Foundational Truth',
     highlight: 'Rooted in the Inspired Word',
+    verse: VERSES.stedfast,
     summary:
       'Patterned after the first-century ecclesias with no paid clergy or human creed. Christadelphians in the Philippines assemble around the Bible as the sole authority of faith and life.',
     details: [
@@ -27,6 +29,7 @@ const MILESTONES = [
     title: 'Birth of PCYC Fellowship',
     period: 'Connecting the Islands',
     highlight: 'Luzon, Visayas, & Mindanao',
+    verse: VERSES.unity,
     summary:
       'Recognizing the unique spiritual and moral challenges facing young believers in universities and modern workplaces, youth leaders founded PCYC to bridge island distances.',
     details: [
@@ -41,6 +44,7 @@ const MILESTONES = [
     title: 'Annual Youth Camps',
     period: 'National Gatherings',
     highlight: 'Days in the Word & Prayer',
+    verse: VERSES.provoke,
     summary:
       'Immersive annual camps held in scenic Philippine retreat venues, giving young brothers, sisters, and searching friends days of uninterrupted Bible study, heartfelt worship, and lifelong friendship.',
     details: [
@@ -55,6 +59,7 @@ const MILESTONES = [
     title: 'Empowering Next-Gen Faith',
     period: 'Present & Kingdom Hope',
     highlight: 'Living for Christ Today',
+    verse: VERSES.youth,
     summary:
       'PCYC continues to equip young disciples to lead in their local ecclesias, preach the Gospel of the Kingdom, and live with conviction while awaiting the return of the Lord Jesus Christ.',
     details: [
@@ -83,6 +88,7 @@ export function AboutHeritageTimeline() {
               key={item.step}
               type="button"
               onClick={() => setActiveStep(idx)}
+              aria-pressed={isSelected}
               className={`relative p-4 rounded-2xl text-left transition-all duration-300 cursor-pointer border ${
                 isSelected
                   ? 'bg-white dark:bg-[#131710] border-[#e0a861] shadow-lg ring-2 ring-[#e0a861]/20'
@@ -101,7 +107,7 @@ export function AboutHeritageTimeline() {
                   className={`text-xs font-bold font-mono px-2 py-0.5 rounded-md ${
                     isSelected
                       ? 'bg-[#e0a861] text-[#2c3324]'
-                      : 'bg-black/5 dark:bg-white/10 text-[#707666] dark:text-[#a3ab98]'
+                      : 'bg-black/5 dark:bg-white/10 text-[#565d4b] dark:text-[#a3ab98]'
                   }`}
                 >
                   {item.step}
@@ -109,7 +115,7 @@ export function AboutHeritageTimeline() {
                 <StepIcon
                   weight="duotone"
                   className={`h-5 w-5 ${
-                    isSelected ? 'text-[#9a6423] dark:text-[#f0be7c]' : 'text-[#707666] dark:text-[#a3ab98]'
+                    isSelected ? 'text-[#9a6423] dark:text-[#f0be7c]' : 'text-[#565d4b] dark:text-[#a3ab98]'
                   }`}
                 />
               </div>
@@ -184,9 +190,9 @@ export function AboutHeritageTimeline() {
                       {activeMilestone.highlight}
                     </span>
                     <p className="font-serif text-xl sm:text-2xl font-bold leading-snug text-[#fefcf1]">
-                      &ldquo;Serving the Lord with one mind, striving together for the faith of the gospel.&rdquo;
+                      &ldquo;{activeMilestone.verse.text}&rdquo;
                     </p>
-                    <span className="text-xs text-[#f8f4e3]/70 font-serif italic block">Philippians 1:27</span>
+                    <span className="text-xs text-[#f8f4e3]/70 font-serif italic block">{activeMilestone.verse.ref}, KJV</span>
                   </div>
                 </div>
               </div>

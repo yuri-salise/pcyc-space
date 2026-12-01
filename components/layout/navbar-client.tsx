@@ -32,7 +32,7 @@ export function NavbarClient({
     const handleScroll = () => {
       setIsScrolled(window.scrollY > 10);
     };
-    window.addEventListener('scroll', handleScroll);
+    window.addEventListener('scroll', handleScroll, { passive: true });
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
 
@@ -48,7 +48,7 @@ export function NavbarClient({
       <header
         className={`sticky top-0 z-40 w-full transition-all duration-300 ${
           isScrolled
-            ? 'bg-[var(--background)]/90 backdrop-blur-md border-b border-[var(--border)] shadow-xs py-3'
+            ? 'glass-bar border-b border-[var(--border)] py-3'
             : 'bg-[var(--background)] py-4'
         }`}
       >
@@ -73,14 +73,14 @@ export function NavbarClient({
                 <span className="font-serif font-bold text-lg sm:text-xl text-[#2c3324] dark:text-[#fefcf1] leading-tight tracking-tight">
                   PCYC Space
                 </span>
-                <span className="text-[10px] sm:text-[11px] font-medium text-[#707666] dark:text-[#a3ab98] tracking-wider uppercase">
+                <span className="text-[10px] sm:text-[11px] font-medium text-[#565d4b] dark:text-[#a3ab98] tracking-wider uppercase">
                   Philippine Christadelphians
                 </span>
               </div>
             </Link>
 
             {/* Desktop Navigation Links */}
-            <nav className="hidden md:flex items-center gap-1 bg-[#f8f4e3] dark:bg-[#1b2117] px-3 py-1.5 rounded-2xl border border-[#e6dfcb] dark:border-[#323d2b]">
+            <nav className="hidden md:flex items-center gap-1 neu-inset px-1.5 py-1.5 rounded-2xl">
               {navLinks.map((link) => {
                 const isActive =
                   pathname === link.href ||
@@ -90,6 +90,7 @@ export function NavbarClient({
                   <Link
                     key={link.href}
                     href={link.href}
+                    aria-current={isActive ? 'page' : undefined}
                     className={`px-4 py-1.5 rounded-xl text-sm font-medium transition-all ${
                       isActive
                         ? 'bg-white dark:bg-[#252e1f] text-[#2c3324] dark:text-[#fefcf1] shadow-xs font-semibold'

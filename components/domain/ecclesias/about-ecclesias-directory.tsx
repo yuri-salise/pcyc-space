@@ -191,7 +191,7 @@ export function AboutEcclesiasDirectory({ ecclesias }: AboutEcclesiasDirectoryPr
         <div className="relative w-full md:w-80">
           <MagnifyingGlass
             weight="bold"
-            className="absolute left-3.5 top-1/2 -translate-y-1/2 h-4 w-4 text-[#707666] dark:text-[#a3ab98]"
+            className="absolute left-3.5 top-1/2 -translate-y-1/2 h-4 w-4 text-[#565d4b] dark:text-[#a3ab98]"
           />
           <input
             type="text"
@@ -204,7 +204,7 @@ export function AboutEcclesiasDirectory({ ecclesias }: AboutEcclesiasDirectoryPr
             <button
               type="button"
               onClick={() => setSearchQuery('')}
-              className="absolute right-3 top-1/2 -translate-y-1/2 p-1 text-[#707666] dark:text-[#a3ab98] hover:text-[#2c3324] dark:hover:text-[#fefcf1] rounded-full hover:bg-black/5 dark:hover:bg-white/5 transition-colors"
+              className="absolute right-3 top-1/2 -translate-y-1/2 p-1 text-[#565d4b] dark:text-[#a3ab98] hover:text-[#2c3324] dark:hover:text-[#fefcf1] rounded-full hover:bg-black/5 dark:hover:bg-white/5 transition-colors"
               title="Clear Search"
             >
               <X weight="bold" className="h-3.5 w-3.5" />
@@ -226,7 +226,7 @@ export function AboutEcclesiasDirectory({ ecclesias }: AboutEcclesiasDirectoryPr
           <h3 className="font-serif font-bold text-2xl text-[#2c3324] dark:text-[#fefcf1]">
             No Ecclesias Found
           </h3>
-          <p className="text-sm text-[#707666] dark:text-[#a3ab98] max-w-md mx-auto leading-relaxed">
+          <p className="text-sm text-[#565d4b] dark:text-[#a3ab98] max-w-md mx-auto leading-relaxed">
             {searchQuery
               ? `No ecclesias match "${searchQuery}". Please check the spelling or select a different island region.`
               : 'There are currently no published ecclesias listed in this category.'}
@@ -258,7 +258,7 @@ export function AboutEcclesiasDirectory({ ecclesias }: AboutEcclesiasDirectoryPr
                   <h3 className="font-serif text-3xl font-bold text-[#2c3324] dark:text-[#fefcf1]">
                     {region.title}
                   </h3>
-                  <p className="text-sm text-[#707666] dark:text-[#a3ab98] max-w-2xl">{region.description}</p>
+                  <p className="text-sm text-[#565d4b] dark:text-[#a3ab98] max-w-2xl">{region.description}</p>
                 </div>
                 <div className="shrink-0">
                   <Badge variant={region.badgeVariant} size="md" className="rounded-full">
@@ -270,7 +270,7 @@ export function AboutEcclesiasDirectory({ ecclesias }: AboutEcclesiasDirectoryPr
               {/* Ecclesias Grid */}
               {list.length === 0 ? (
                 <div className="p-10 rounded-3xl bg-white/60 dark:bg-[#1b2117]/60 border border-dashed border-[#e6dfcb] dark:border-[#323d2b] text-center space-y-2">
-                  <p className="text-sm text-[#707666] dark:text-[#a3ab98]">
+                  <p className="text-sm text-[#565d4b] dark:text-[#a3ab98]">
                     No verified ecclesias are listed in {region.key} yet. New meeting circles will be published as verified.
                   </p>
                 </div>
@@ -292,7 +292,7 @@ export function AboutEcclesiasDirectory({ ecclesias }: AboutEcclesiasDirectoryPr
                               <span className="inline-flex items-center px-2.5 py-1 rounded-xl text-[10px] font-bold uppercase tracking-wider bg-[#f8f4e3] dark:bg-[#252e1f] text-[#9a6423] dark:text-[#f0be7c] border border-[#e6dfcb] dark:border-[#323d2b]">
                                 {ecc.city || ecc.region}
                               </span>
-                              <span className="text-[11px] text-[#707666] dark:text-[#a3ab98] font-semibold">
+                              <span className="text-[11px] text-[#565d4b] dark:text-[#a3ab98] font-semibold">
                                 {ecc.region}
                               </span>
                             </div>
@@ -321,8 +321,8 @@ export function AboutEcclesiasDirectory({ ecclesias }: AboutEcclesiasDirectoryPr
                               {/* Contact Person */}
                               {ecc.contactPerson && (
                                 <div className="flex items-start gap-3 pt-3 border-t border-[#f4efe0] dark:border-[#323d2b]">
-                                  <UserCheck weight="duotone" className="h-4 w-4 text-[#707666] dark:text-[#a3ab98] shrink-0 mt-0.5" />
-                                  <span className="text-xs text-[#707666] dark:text-[#a3ab98]">
+                                  <UserCheck weight="duotone" className="h-4 w-4 text-[#565d4b] dark:text-[#a3ab98] shrink-0 mt-0.5" />
+                                  <span className="text-xs text-[#565d4b] dark:text-[#a3ab98]">
                                     Coordinator:{' '}
                                     <strong className="text-[#2c3324] dark:text-[#fefcf1] font-semibold">
                                       {ecc.contactPerson}
@@ -338,7 +338,7 @@ export function AboutEcclesiasDirectory({ ecclesias }: AboutEcclesiasDirectoryPr
                             <button
                               type="button"
                               onClick={() => handleCopy(ecc.id, `${ecc.name}, ${ecc.address}`)}
-                              className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#707666] dark:text-[#a3ab98] hover:text-[#2c3324] dark:hover:text-[#fefcf1] transition-colors p-1.5 rounded-lg hover:bg-black/5 dark:hover:bg-white/5"
+                              className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#565d4b] dark:text-[#a3ab98] hover:text-[#2c3324] dark:hover:text-[#fefcf1] transition-colors p-1.5 rounded-lg hover:bg-black/5 dark:hover:bg-white/5"
                               title="Copy Address"
                             >
                               {copiedId === ecc.id ? (

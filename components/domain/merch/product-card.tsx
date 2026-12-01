@@ -64,7 +64,7 @@ export function ProductCard({ product, rating }: ProductCardProps) {
           {product.name}
         </CardTitle>
         {rating && rating.totalReviews > 0 && (
-          <div className="flex items-center gap-1 text-[11px] text-[#707666] dark:text-[#a3ab98]">
+          <div className="flex items-center gap-1 text-[11px] text-[#565d4b] dark:text-[#a3ab98]">
             <Star className="h-3.5 w-3.5 fill-[#e0a861] text-[#e0a861]" />
             <span className="font-bold text-[#2c3324] dark:text-[#fefcf1]">
               {rating.averageRating.toFixed(1)}
@@ -75,7 +75,7 @@ export function ProductCard({ product, rating }: ProductCardProps) {
       </CardHeader>
 
       <CardContent className="space-y-3 flex-1 pb-4">
-        <p className="text-xs text-[#707666] dark:text-[#a3ab98] line-clamp-2 leading-relaxed">
+        <p className="text-xs text-[#565d4b] dark:text-[#a3ab98] line-clamp-2 leading-relaxed">
           {product.description}
         </p>
 

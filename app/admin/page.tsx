@@ -41,7 +41,7 @@ export default async function AdminDashboardPage() {
           <h1 className="font-serif text-3xl font-bold text-[#2c3324] dark:text-[#fefcf1]">
             Administration Overview
           </h1>
-          <p className="text-sm text-[#707666] dark:text-[#a3ab98]">
+          <p className="text-sm text-[#565d4b] dark:text-[#a3ab98]">
             Command center for managing members, live events, merchandise inventory, and platform metrics.
           </p>
         </div>
@@ -79,7 +79,7 @@ export default async function AdminDashboardPage() {
         <Link href="/admin/users" className="block transition-transform hover:-translate-y-0.5">
           <Card className="hover:border-[#e0a861]/60 transition-colors h-full">
             <CardHeader className="flex flex-row items-center justify-between pb-2">
-              <span className="text-xs font-semibold text-[#707666] dark:text-[#a3ab98] uppercase tracking-wider">
+              <span className="text-xs font-semibold text-[#565d4b] dark:text-[#a3ab98] uppercase tracking-wider">
                 Directory
               </span>
               <Users className="h-4 w-4 text-[#2e7d32]" />
@@ -88,7 +88,7 @@ export default async function AdminDashboardPage() {
               <div className="font-serif font-bold text-3xl text-[#2c3324] dark:text-[#fefcf1]">
                 {metrics.totalMembers}
               </div>
-              <p className="text-[11px] text-[#707666] dark:text-[#a3ab98] mt-1">
+              <p className="text-[11px] text-[#565d4b] dark:text-[#a3ab98] mt-1">
                 {metrics.totalAdmins} Admins &bull; Manage Users &rarr;
               </p>
             </CardContent>
@@ -98,7 +98,7 @@ export default async function AdminDashboardPage() {
         <Link href="/admin/orders" className="block transition-transform hover:-translate-y-0.5">
           <Card className="hover:border-[#e0a861]/60 transition-colors h-full">
             <CardHeader className="flex flex-row items-center justify-between pb-2">
-              <span className="text-xs font-semibold text-[#707666] dark:text-[#a3ab98] uppercase tracking-wider">
+              <span className="text-xs font-semibold text-[#565d4b] dark:text-[#a3ab98] uppercase tracking-wider">
                 Pending Receipts
               </span>
               <Receipt className="h-4 w-4 text-[#ca914a]" />
@@ -107,7 +107,7 @@ export default async function AdminDashboardPage() {
               <div className="font-serif font-bold text-3xl text-[#9a6423] dark:text-[#f0be7c]">
                 {metrics.pendingOrdersCount}
               </div>
-              <p className="text-[11px] text-[#707666] dark:text-[#a3ab98] mt-1">{paymentSettings.platform} receipts queue</p>
+              <p className="text-[11px] text-[#565d4b] dark:text-[#a3ab98] mt-1">{paymentSettings.platform} receipts queue</p>
             </CardContent>
           </Card>
         </Link>
@@ -115,7 +115,7 @@ export default async function AdminDashboardPage() {
         <Link href="/admin/events" className="block transition-transform hover:-translate-y-0.5">
           <Card className="hover:border-[#e0a861]/60 transition-colors h-full">
             <CardHeader className="flex flex-row items-center justify-between pb-2">
-              <span className="text-xs font-semibold text-[#707666] dark:text-[#a3ab98] uppercase tracking-wider">
+              <span className="text-xs font-semibold text-[#565d4b] dark:text-[#a3ab98] uppercase tracking-wider">
                 Events & Camps
               </span>
               <Calendar className="h-4 w-4 text-[#e0a861]" />
@@ -124,7 +124,7 @@ export default async function AdminDashboardPage() {
               <div className="font-serif font-bold text-3xl text-[#2c3324] dark:text-[#fefcf1]">
                 {metrics.totalEvents}
               </div>
-              <p className="text-[11px] text-[#707666] dark:text-[#a3ab98] mt-1">Live camps in database</p>
+              <p className="text-[11px] text-[#565d4b] dark:text-[#a3ab98] mt-1">Live camps in database</p>
             </CardContent>
           </Card>
         </Link>
@@ -132,7 +132,7 @@ export default async function AdminDashboardPage() {
         <Link href="/admin/merch" className="block transition-transform hover:-translate-y-0.5">
           <Card className="hover:border-[#e0a861]/60 transition-colors h-full">
             <CardHeader className="flex flex-row items-center justify-between pb-2">
-              <span className="text-xs font-semibold text-[#707666] dark:text-[#a3ab98] uppercase tracking-wider">
+              <span className="text-xs font-semibold text-[#565d4b] dark:text-[#a3ab98] uppercase tracking-wider">
                 Merchandise
               </span>
               <ShoppingBag className="h-4 w-4 text-[#e0a861]" />
@@ -141,7 +141,7 @@ export default async function AdminDashboardPage() {
               <div className="font-serif font-bold text-3xl text-[#2c3324] dark:text-[#fefcf1]">
                 {metrics.totalProducts}
               </div>
-              <p className="text-[11px] text-[#707666] dark:text-[#a3ab98] mt-1">Active store catalog items</p>
+              <p className="text-[11px] text-[#565d4b] dark:text-[#a3ab98] mt-1">Active store catalog items</p>
             </CardContent>
           </Card>
         </Link>
@@ -149,7 +149,7 @@ export default async function AdminDashboardPage() {
         <Link href="/admin/ecclesias" className="block transition-transform hover:-translate-y-0.5">
           <Card className="hover:border-[#e0a861]/60 transition-colors h-full">
             <CardHeader className="flex flex-row items-center justify-between pb-2">
-              <span className="text-xs font-semibold text-[#707666] dark:text-[#a3ab98] uppercase tracking-wider">
+              <span className="text-xs font-semibold text-[#565d4b] dark:text-[#a3ab98] uppercase tracking-wider">
                 Ecclesias
               </span>
               <Church className="h-4 w-4 text-[#e0a861]" />
@@ -158,7 +158,7 @@ export default async function AdminDashboardPage() {
               <div className="font-serif font-bold text-3xl text-[#2c3324] dark:text-[#fefcf1]">
                 {metrics.totalEcclesias}
               </div>
-              <p className="text-[11px] text-[#707666] dark:text-[#a3ab98] mt-1">Active fellowships in PH</p>
+              <p className="text-[11px] text-[#565d4b] dark:text-[#a3ab98] mt-1">Active fellowships in PH</p>
             </CardContent>
           </Card>
         </Link>
@@ -218,7 +218,7 @@ export default async function AdminDashboardPage() {
           </CardHeader>
           <CardContent>
             {ecclesiasList.length === 0 ? (
-              <p className="text-xs text-[#707666] dark:text-[#a3ab98]">No ecclesias registered yet.</p>
+              <p className="text-xs text-[#565d4b] dark:text-[#a3ab98]">No ecclesias registered yet.</p>
             ) : (
               <div className="space-y-3">
                 {ecclesiasList.slice(0, 4).map((ecc) => (
@@ -228,7 +228,7 @@ export default async function AdminDashboardPage() {
                   >
                     <div className="min-w-0">
                       <p className="text-sm font-bold text-[#2c3324] dark:text-[#fefcf1] truncate">{ecc.name}</p>
-                      <p className="text-[11px] text-[#707666] dark:text-[#a3ab98] truncate">{ecc.city}, {ecc.region}</p>
+                      <p className="text-[11px] text-[#565d4b] dark:text-[#a3ab98] truncate">{ecc.city}, {ecc.region}</p>
                     </div>
                     <Badge variant={ecc.region === 'Luzon' ? 'gold' : ecc.region === 'Visayas' ? 'cream' : 'forest'} size="sm">
                       {ecc.region}
@@ -253,7 +253,7 @@ export default async function AdminDashboardPage() {
           </CardHeader>
           <CardContent>
             {eventsList.length === 0 ? (
-              <p className="text-xs text-[#707666] dark:text-[#a3ab98]">No events created yet.</p>
+              <p className="text-xs text-[#565d4b] dark:text-[#a3ab98]">No events created yet.</p>
             ) : (
               <div className="space-y-3">
                 {eventsList.slice(0, 4).map((evt) => (
@@ -263,7 +263,7 @@ export default async function AdminDashboardPage() {
                   >
                     <div className="min-w-0">
                       <p className="text-sm font-bold text-[#2c3324] dark:text-[#fefcf1] truncate">{evt.title}</p>
-                      <p className="text-[11px] text-[#707666] dark:text-[#a3ab98] truncate">{evt.location}</p>
+                      <p className="text-[11px] text-[#565d4b] dark:text-[#a3ab98] truncate">{evt.location}</p>
                     </div>
                     <Badge variant={evt.isPublished ? 'success' : 'cream'} size="sm">
                       {evt.isPublished ? 'Published' : 'Draft'}

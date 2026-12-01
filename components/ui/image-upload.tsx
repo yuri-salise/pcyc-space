@@ -195,7 +195,7 @@ export const ImageUpload: React.FC<ImageUploadProps> = ({
                 <span className="truncate">{fileDetails?.name || 'Attached Image'}</span>
               </div>
               {fileDetails && (
-                <p className="text-[11px] text-[#707666] dark:text-[#a3ab98]">
+                <p className="text-[11px] text-[#565d4b] dark:text-[#a3ab98]">
                   Optimized size: {fileDetails.size}
                 </p>
               )}
@@ -249,9 +249,9 @@ export const ImageUpload: React.FC<ImageUploadProps> = ({
 
           <div className="mt-3 space-y-1">
             <p className="text-xs font-semibold text-[#2c3324] dark:text-[#fefcf1]">
-              Click to browse from your device <span className="text-[#707666] dark:text-[#a3ab98] font-normal">or drag & drop</span>
+              Click to browse from your device <span className="text-[#565d4b] dark:text-[#a3ab98] font-normal">or drag & drop</span>
             </p>
-            <p className="text-[11px] text-[#707666] dark:text-[#a3ab98]">{helperText}</p>
+            <p className="text-[11px] text-[#565d4b] dark:text-[#a3ab98]">{helperText}</p>
           </div>
         </div>
       )}

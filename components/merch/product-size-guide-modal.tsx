@@ -44,7 +44,7 @@ export function ProductSizeGuideModal() {
                   <h3 className="font-serif font-bold text-xl text-[#2c3324] dark:text-[#fefcf1]">
                     Apparel Size Chart
                   </h3>
-                  <p className="text-xs text-[#707666] dark:text-[#a3ab98]">
+                  <p className="text-xs text-[#565d4b] dark:text-[#a3ab98]">
                     Standard unisex comfort fit dimensions
                   </p>
                 </div>
@@ -53,7 +53,7 @@ export function ProductSizeGuideModal() {
               <button
                 type="button"
                 onClick={() => setIsOpen(false)}
-                className="p-1.5 rounded-full hover:bg-black/5 dark:hover:bg-white/5 text-[#707666] transition-colors"
+                className="p-1.5 rounded-full hover:bg-black/5 dark:hover:bg-white/5 text-[#565d4b] transition-colors"
               >
                 <X weight="bold" className="h-4 w-4" />
               </button>
@@ -61,12 +61,12 @@ export function ProductSizeGuideModal() {
 
             {/* Unit Switcher */}
             <div className="flex items-center justify-end gap-1 text-xs">
-              <span className="text-[#707666] mr-2">Unit:</span>
+              <span className="text-[#565d4b] mr-2">Unit:</span>
               <button
                 type="button"
                 onClick={() => setUnit('cm')}
                 className={`px-3 py-1 rounded-lg font-bold transition-all ${
-                  unit === 'cm' ? 'bg-[#2c3324] text-[#fefcf1]' : 'bg-black/5 text-[#707666]'
+                  unit === 'cm' ? 'bg-[#2c3324] text-[#fefcf1]' : 'bg-black/5 text-[#565d4b]'
                 }`}
               >
                 CM
@@ -75,7 +75,7 @@ export function ProductSizeGuideModal() {
                 type="button"
                 onClick={() => setUnit('in')}
                 className={`px-3 py-1 rounded-lg font-bold transition-all ${
-                  unit === 'in' ? 'bg-[#2c3324] text-[#fefcf1]' : 'bg-black/5 text-[#707666]'
+                  unit === 'in' ? 'bg-[#2c3324] text-[#fefcf1]' : 'bg-black/5 text-[#565d4b]'
                 }`}
               >
                 Inches
@@ -105,7 +105,7 @@ export function ProductSizeGuideModal() {
             </div>
 
             {/* Tip */}
-            <div className="p-3.5 rounded-xl bg-[#f8f4e3] dark:bg-[#131710] border border-[#e6dfcb] dark:border-[#323d2b] flex items-start gap-2.5 text-xs text-[#707666] dark:text-[#a3ab98]">
+            <div className="p-3.5 rounded-xl bg-[#f8f4e3] dark:bg-[#131710] border border-[#e6dfcb] dark:border-[#323d2b] flex items-start gap-2.5 text-xs text-[#565d4b] dark:text-[#a3ab98]">
               <Info weight="duotone" className="h-4 w-4 text-[#e0a861] shrink-0 mt-0.5" />
               <span>For an oversized aesthetic, we recommend ordering one size larger than your usual fit.</span>
             </div>

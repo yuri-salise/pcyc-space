@@ -113,7 +113,7 @@ export function EditEventForm({ event }: EditEventFormProps) {
               <CardTitle className="font-serif text-2xl sm:text-3xl font-bold text-[#2c3324] dark:text-[#fefcf1]">
                 Edit Gathering: {event.title}
               </CardTitle>
-              <CardDescription className="text-xs sm:text-sm text-[#707666] dark:text-[#a3ab98] mt-1">
+              <CardDescription className="text-xs sm:text-sm text-[#565d4b] dark:text-[#a3ab98] mt-1">
                 Update schedules, itinerary sessions, delegate packing lists, venue, and admissions.
               </CardDescription>
             </div>
@@ -154,7 +154,7 @@ export function EditEventForm({ event }: EditEventFormProps) {
                   required
                   error={state?.fieldErrors?.title?.[0]}
                 />
-                <p className="text-[11px] text-[#707666] dark:text-[#a3ab98]">
+                <p className="text-[11px] text-[#565d4b] dark:text-[#a3ab98]">
                   Public gathering title shown across the website.
                 </p>
               </div>
@@ -183,7 +183,7 @@ export function EditEventForm({ event }: EditEventFormProps) {
                   required
                   error={state?.fieldErrors?.slug?.[0]}
                 />
-                <p className="text-[11px] text-[#707666] dark:text-[#a3ab98] truncate">
+                <p className="text-[11px] text-[#565d4b] dark:text-[#a3ab98] truncate">
                   Preview: <span className="font-mono text-[#9a6423] dark:text-[#f0be7c]">/events/{slug}</span>
                 </p>
               </div>
@@ -198,7 +198,7 @@ export function EditEventForm({ event }: EditEventFormProps) {
                 placeholder="e.g. Anchored in Hope: Laying Hold on Eternal Life (Hebrews 6:19)"
                 error={state?.fieldErrors?.theme?.[0]}
               />
-              <p className="text-[11px] text-[#707666] dark:text-[#a3ab98]">
+              <p className="text-[11px] text-[#565d4b] dark:text-[#a3ab98]">
                 Scripture theme displayed with quote marks on the hero banner.
               </p>
             </div>
@@ -214,7 +214,7 @@ export function EditEventForm({ event }: EditEventFormProps) {
                 rows={4}
                 error={state?.fieldErrors?.description?.[0]}
               />
-              <p className="text-[11px] text-[#707666] dark:text-[#a3ab98]">
+              <p className="text-[11px] text-[#565d4b] dark:text-[#a3ab98]">
                 Full event description displayed in the &quot;About This Gathering&quot; section.
               </p>
             </div>
@@ -243,7 +243,7 @@ export function EditEventForm({ event }: EditEventFormProps) {
                 </div>
                 <div className="text-xs space-y-0.5">
                   <strong className="block text-[#2c3324] dark:text-[#fefcf1] font-bold">Current Active Banner</strong>
-                  <p className="text-[#707666] dark:text-[#a3ab98]">
+                  <p className="text-[#565d4b] dark:text-[#a3ab98]">
                     To change this photo, choose a new image file below. If omitted, the current banner will be preserved.
                   </p>
                 </div>
@@ -336,7 +336,7 @@ export function EditEventForm({ event }: EditEventFormProps) {
                     onChange={(e) => setRegistrationDeadline(e.target.value)}
                     error={state?.fieldErrors?.registrationDeadline?.[0]}
                   />
-                  <p className="text-[11px] text-[#707666] dark:text-[#a3ab98] pt-1">
+                  <p className="text-[11px] text-[#565d4b] dark:text-[#a3ab98] pt-1">
                     Last day delegates can sign up on PCYC Space. Leave blank if registration remains open until the gathering begins.
                   </p>
                 </div>
@@ -365,7 +365,7 @@ export function EditEventForm({ event }: EditEventFormProps) {
                   required
                   error={state?.fieldErrors?.location?.[0]}
                 />
-                <p className="text-[11px] text-[#707666] dark:text-[#a3ab98]">
+                <p className="text-[11px] text-[#565d4b] dark:text-[#a3ab98]">
                   Venue address or campsite location.
                 </p>
               </div>
@@ -383,7 +383,7 @@ export function EditEventForm({ event }: EditEventFormProps) {
                   required
                   error={state?.fieldErrors?.registrationFee?.[0]}
                 />
-                <p className="text-[11px] text-[#707666] dark:text-[#a3ab98]">
+                <p className="text-[11px] text-[#565d4b] dark:text-[#a3ab98]">
                   {Number(fee) === 0 ? (
                     <span className="text-[#2e7d32] dark:text-[#66bb6a] font-bold">✓ Free Fellowship Event</span>
                   ) : (
@@ -402,7 +402,7 @@ export function EditEventForm({ event }: EditEventFormProps) {
                   placeholder="e.g. 150 (leave blank for unlimited)"
                   error={state?.fieldErrors?.maxAttendees?.[0]}
                 />
-                <p className="text-[11px] text-[#707666] dark:text-[#a3ab98]">
+                <p className="text-[11px] text-[#565d4b] dark:text-[#a3ab98]">
                   Caps registrations once capacity is reached.
                 </p>
               </div>
@@ -457,7 +457,7 @@ export function EditEventForm({ event }: EditEventFormProps) {
                   <strong className="block text-xs font-bold text-[#2c3324] dark:text-[#fefcf1]">
                     Published on Website
                   </strong>
-                  <span className="text-[11px] text-[#707666] dark:text-[#a3ab98] block">
+                  <span className="text-[11px] text-[#565d4b] dark:text-[#a3ab98] block">
                     When active, event is visible to public visitors.
                   </span>
                 </div>

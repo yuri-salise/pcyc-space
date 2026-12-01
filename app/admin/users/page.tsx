@@ -59,7 +59,7 @@ export default async function AdminUsersPage({
               Privacy Shield Active
             </span>
           </div>
-          <p className="text-sm text-[#707666] dark:text-[#a3ab98] mt-1">
+          <p className="text-sm text-[#565d4b] dark:text-[#a3ab98] mt-1">
             Manage church membership, role designations, Ecclesia affiliations, and account security.
           </p>
         </div>

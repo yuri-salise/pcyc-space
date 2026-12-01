@@ -67,7 +67,7 @@ export function MobileNav({ isOpen, onClose, profile }: MobileNavProps) {
             </Link>
             <button
               onClick={onClose}
-              className="rounded-xl p-2 text-[#707666] dark:text-[#a3ab98] hover:bg-[#2c3324]/10 dark:hover:bg-white/10 hover:text-[#2c3324] dark:hover:text-[#fefcf1]"
+              className="rounded-xl p-2 text-[#565d4b] dark:text-[#a3ab98] hover:bg-[#2c3324]/10 dark:hover:bg-white/10 hover:text-[#2c3324] dark:hover:text-[#fefcf1]"
               aria-label="Close menu"
             >
               <X className="h-5 w-5" />
@@ -87,7 +87,7 @@ export function MobileNav({ isOpen, onClose, profile }: MobileNavProps) {
                 <p className="text-xs font-bold text-[#2c3324] dark:text-[#fefcf1] truncate">
                   {prefix} {profile.firstName} {profile.lastName}
                 </p>
-                <p className="text-[10px] text-[#707666] dark:text-[#a3ab98] truncate">
+                <p className="text-[10px] text-[#565d4b] dark:text-[#a3ab98] truncate">
                   {profile.ecclesia || 'PCYC Member'}
                 </p>
               </div>
@@ -115,7 +115,7 @@ export function MobileNav({ isOpen, onClose, profile }: MobileNavProps) {
                 >
                   <Icon
                     className={`h-4 w-4 ${
-                      isActive ? 'text-[#ca914a] dark:text-[#e0a861]' : 'text-[#707666] dark:text-[#a3ab98]'
+                      isActive ? 'text-[#ca914a] dark:text-[#e0a861]' : 'text-[#565d4b] dark:text-[#a3ab98]'
                     }`}
                   />
                   <span>{link.label}</span>

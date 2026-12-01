@@ -4,7 +4,7 @@ import { EventsFaq } from '@/components/events/events-faq';
 import { getCachedPublishedEvents } from '@/lib/db/queries/cached';
 import { WarningCircle, Clock, CalendarCheck, Sparkle, MapPin, Compass, BookOpen } from '@phosphor-icons/react/dist/ssr';
 import { ScrollReveal } from '@/components/ui/scroll-reveal';
-import { HeroGlow } from '@/components/ui/hero-glow';
+import { PageHero } from '@/components/layout/page-hero';
 
 export const metadata = {
   title: 'PCYC Events & Youth Gatherings',
@@ -19,45 +19,13 @@ export default async function EventsPage() {
     <div className="flex flex-col w-full overflow-hidden">
 
 
-      {/* Bold Invitation Header */}
-      <section className="bg-[#2c3324] text-[#fefcf1] py-28 sm:py-36 border-b border-[#3d4632] relative overflow-hidden">
-        <HeroGlow />
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
-            <ScrollReveal className="lg:col-span-8 space-y-6">
-              <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#e0a861]/20 border border-[#e0a861]/40 text-xs font-bold text-[#e0a861]">
-                <CalendarCheck weight="fill" className="h-3.5 w-3.5" />
-                <span>Annual Youth Camps & Study Gatherings</span>
-              </div>
-              <h1 className="font-serif text-5xl sm:text-6xl lg:text-7xl font-bold leading-[1.08] tracking-tight">
-                Gather with <br />
-                <span className="text-[#e0a861] italic shimmer-text">the Brotherhood.</span>
-              </h1>
-              <p className="text-lg sm:text-xl text-[#f8f4e3]/85 leading-relaxed max-w-xl font-light">
-                Discover upcoming nationwide camps, regional study weekends, and local ecclesia youth circles across Luzon, Visayas, and Mindanao.
-              </p>
-            </ScrollReveal>
-
-            {/* Quick Filter Tag Cloud */}
-            <ScrollReveal delay={0.2} className="lg:col-span-4 flex flex-wrap gap-2.5 lg:justify-end">
-              {[
-                { label: 'National Bible Camps', icon: Sparkle },
-                { label: 'Regional Study Days', icon: BookOpen },
-                { label: 'Ecclesia Youth Circles', icon: Compass },
-                { label: 'Online Zoom Studies', icon: MapPin },
-              ].map((tag, idx) => (
-                <div
-                  key={idx}
-                  className="px-4 py-2.5 rounded-2xl bg-white/10 dark:bg-black/30 border border-white/15 backdrop-blur-md text-xs font-semibold text-[#fefcf1] flex items-center gap-2 shadow-xs"
-                >
-                  <Sparkle weight="fill" className="h-3.5 w-3.5 text-[#e0a861]" />
-                  <span>{tag.label}</span>
-                </div>
-              ))}
-            </ScrollReveal>
-          </div>
-        </div>
-      </section>
+      <PageHero
+        tone="forest"
+        eyebrow="Youth camps and study gatherings"
+        title="Gather with"
+        accent="the Brotherhood."
+        description="Discover upcoming nationwide camps, regional study weekends, and local ecclesia youth circles across Luzon, Visayas, and Mindanao."
+      />
 
       {/* Event Grid Section */}
       <section className="py-28 bg-cream">

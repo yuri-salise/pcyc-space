@@ -118,7 +118,7 @@ export function PrintRosterView({ orders }: PrintRosterViewProps) {
             <div className="flex items-center gap-2">
               <Link
                 href="/admin/orders"
-                className="text-xs text-[#707666] dark:text-[#a3ab98] hover:text-[#2c3324] dark:hover:text-[#fefcf1] inline-flex items-center gap-1"
+                className="text-xs text-[#565d4b] dark:text-[#a3ab98] hover:text-[#2c3324] dark:hover:text-[#fefcf1] inline-flex items-center gap-1"
               >
                 <ArrowLeft className="h-3.5 w-3.5" />
                 <span>Back to Orders</span>
@@ -127,7 +127,7 @@ export function PrintRosterView({ orders }: PrintRosterViewProps) {
             <h1 className="font-serif text-xl font-bold text-[#2c3324] dark:text-[#fefcf1]">
               Official Merchandise Claiming & Distribution Roster
             </h1>
-            <p className="text-xs text-[#707666] dark:text-[#a3ab98]">
+            <p className="text-xs text-[#565d4b] dark:text-[#a3ab98]">
               Multi-page print layout for on-site registration desk claim verification and physical signature signing.
             </p>
           </div>
@@ -207,7 +207,7 @@ export function PrintRosterView({ orders }: PrintRosterViewProps) {
               Generated: <strong>{new Date().toLocaleDateString('en-PH', { dateStyle: 'medium' })}</strong> &bull; Total Orders: <strong>{filteredOrders.length}</strong> &bull; Total Units: <strong>{totalItemCount}</strong> &bull; Total Value: <strong>{formatCurrency(totalCollected)}</strong>
             </p>
           </div>
-          <div className="text-right text-xs text-[#707666] dark:text-[#a3ab98] print:text-black font-mono">
+          <div className="text-right text-xs text-[#565d4b] dark:text-[#a3ab98] print:text-black font-mono">
             <span className="block font-bold">OFFICIAL DESK ROSTER</span>
             <span>GCASH VERIFIED</span>
           </div>
@@ -215,7 +215,7 @@ export function PrintRosterView({ orders }: PrintRosterViewProps) {
 
         {/* Table of Orders */}
         {filteredOrders.length === 0 ? (
-          <div className="text-center py-12 text-xs text-[#707666] dark:text-[#a3ab98]">
+          <div className="text-center py-12 text-xs text-[#565d4b] dark:text-[#a3ab98]">
             No orders match the selected filter criteria.
           </div>
         ) : (
@@ -254,7 +254,7 @@ export function PrintRosterView({ orders }: PrintRosterViewProps) {
                     }
                   >
                     {/* Index Number */}
-                    <td className="py-2.5 px-1.5 text-center font-mono text-[#707666] dark:text-[#a3ab98] print:text-black align-middle border-r border-gray-100 print:border-gray-300">
+                    <td className="py-2.5 px-1.5 text-center font-mono text-[#565d4b] dark:text-[#a3ab98] print:text-black align-middle border-r border-gray-100 print:border-gray-300">
                       {idx + 1}
                     </td>
 
@@ -281,7 +281,7 @@ export function PrintRosterView({ orders }: PrintRosterViewProps) {
                       <div className="font-medium text-[11px] text-[#2c3324] dark:text-[#fefcf1] print:text-black">
                         {userProfile?.ecclesia || 'Philippine Ecclesia'}
                       </div>
-                      <div className="text-[10px] text-[#707666] dark:text-[#a3ab98] print:text-gray-600 font-mono">
+                      <div className="text-[10px] text-[#565d4b] dark:text-[#a3ab98] print:text-gray-600 font-mono">
                         {shipping?.contactNumber || userProfile?.phoneNumber || 'N/A'}
                       </div>
                     </td>
@@ -292,7 +292,7 @@ export function PrintRosterView({ orders }: PrintRosterViewProps) {
                         {itemsText || '1x Merch Item'}
                       </div>
                       {shipping?.notes && (
-                        <div className="text-[9px] text-[#707666] dark:text-[#a3ab98] print:text-gray-600 italic">
+                        <div className="text-[9px] text-[#565d4b] dark:text-[#a3ab98] print:text-gray-600 italic">
                           Note: {shipping.notes}
                         </div>
                       )}
@@ -322,7 +322,7 @@ export function PrintRosterView({ orders }: PrintRosterViewProps) {
         )}
 
         {/* Sign-off Block for Event Registration Staff */}
-        <div className="avoid-break pt-6 border-t-2 border-[#2c3324] dark:border-[#e0a861] print:border-black flex flex-col sm:flex-row items-start sm:items-center justify-between gap-6 text-xs text-[#707666] dark:text-[#a3ab98] print:text-black">
+        <div className="avoid-break pt-6 border-t-2 border-[#2c3324] dark:border-[#e0a861] print:border-black flex flex-col sm:flex-row items-start sm:items-center justify-between gap-6 text-xs text-[#565d4b] dark:text-[#a3ab98] print:text-black">
           <div className="space-y-1">
             <span className="font-bold text-[#2c3324] dark:text-[#fefcf1] print:text-black">
               PCYC Merchandise & Registration Desk Team

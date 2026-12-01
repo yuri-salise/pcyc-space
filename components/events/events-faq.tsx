@@ -16,7 +16,7 @@ export function EventsFaq() {
         <h2 className="font-serif text-3xl sm:text-4xl font-bold text-[#2c3324] dark:text-[#fefcf1]">
           Frequently Asked Questions
         </h2>
-        <p className="text-sm sm:text-base text-[#707666] dark:text-[#a3ab98] max-w-xl mx-auto">
+        <p className="text-sm sm:text-base text-[#565d4b] dark:text-[#a3ab98] max-w-xl mx-auto">
           Everything you need to know about attending our annual youth camps, regional study weekends, and ecclesia circles.
         </p>
       </ScrollReveal>

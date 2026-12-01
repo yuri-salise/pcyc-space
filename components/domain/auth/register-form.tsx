@@ -38,7 +38,7 @@ export function RegisterForm({ ecclesias }: RegisterFormProps) {
         <CardTitle className="font-serif text-2xl text-[#2c3324] dark:text-[#fefcf1]">
           Personal & Ecclesial Details
         </CardTitle>
-        <CardDescription className="text-xs text-[#707666] dark:text-[#a3ab98]">
+        <CardDescription className="text-xs text-[#565d4b] dark:text-[#a3ab98]">
           Please provide accurate information for verification with your local ecclesia.
         </CardDescription>
       </CardHeader>
@@ -226,7 +226,7 @@ export function RegisterForm({ ecclesias }: RegisterFormProps) {
             )}
           </Button>
 
-          <p className="text-center text-xs text-[#707666] dark:text-[#a3ab98]">
+          <p className="text-center text-xs text-[#565d4b] dark:text-[#a3ab98]">
             Already registered?{' '}
             <Link
               href="/login"

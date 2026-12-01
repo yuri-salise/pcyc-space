@@ -45,7 +45,7 @@ export default function AdminLoading() {
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             transition={{ duration: 0.4, delay: 0.2 }}
-            className="text-[13px] text-[#707666] dark:text-[#a3ab98]"
+            className="text-[13px] text-[#565d4b] dark:text-[#a3ab98]"
           >
             Synchronizing data with the PCYC command center
           </motion.p>

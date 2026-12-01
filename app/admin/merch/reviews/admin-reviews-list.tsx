@@ -125,7 +125,7 @@ export function AdminReviewsList({ initialReviews }: AdminReviewsListProps) {
         <div className="overflow-x-auto">
           <table className="w-full text-left border-collapse text-xs sm:text-sm">
             <thead>
-              <tr className="bg-[#f8f4e3] dark:bg-[#161c12] border-b border-[#e6dfcb] dark:border-[#323d2b] text-[#707666] dark:text-[#a3ab98] font-semibold">
+              <tr className="bg-[#f8f4e3] dark:bg-[#161c12] border-b border-[#e6dfcb] dark:border-[#323d2b] text-[#565d4b] dark:text-[#a3ab98] font-semibold">
                 <th className="py-3 px-4">Product</th>
                 <th className="py-3 px-4">Reviewer</th>
                 <th className="py-3 px-4">Rating & Feedback</th>
@@ -137,7 +137,7 @@ export function AdminReviewsList({ initialReviews }: AdminReviewsListProps) {
             <tbody className="divide-y divide-[#e6dfcb]/60 dark:divide-[#323d2b]/60">
               {filteredReviews.length === 0 ? (
                 <tr>
-                  <td colSpan={6} className="text-center py-12 text-[#707666] dark:text-[#a3ab98]">
+                  <td colSpan={6} className="text-center py-12 text-[#565d4b] dark:text-[#a3ab98]">
                     No customer reviews found matching your search.
                   </td>
                 </tr>
@@ -208,7 +208,7 @@ export function AdminReviewsList({ initialReviews }: AdminReviewsListProps) {
                       </td>
 
                       {/* Date */}
-                      <td className="py-3.5 px-4 text-xs text-[#707666] dark:text-[#a3ab98] whitespace-nowrap">
+                      <td className="py-3.5 px-4 text-xs text-[#565d4b] dark:text-[#a3ab98] whitespace-nowrap">
                         {new Date(rev.createdAt).toLocaleDateString()}
                       </td>
 

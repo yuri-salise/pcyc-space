@@ -65,7 +65,7 @@ export function Pagination({
     >
       {/* Count summary */}
       {showCount && totalItems !== undefined && (
-        <div className="text-[#707666] dark:text-[#a3ab98]">
+        <div className="text-[#565d4b] dark:text-[#a3ab98]">
           {startItem && endItem ? (
             <span>
               Showing <strong className="text-[#2c3324] dark:text-[#fefcf1] font-semibold">{startItem}</strong> to{' '}

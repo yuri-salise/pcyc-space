@@ -56,7 +56,7 @@ export const Select = React.forwardRef<HTMLSelectElement, SelectProps>(
                 ))
               : children}
           </select>
-          <div className="pointer-events-none absolute inset-y-0 right-0 flex items-center px-3 text-[#707666] dark:text-[#a3ab98]">
+          <div className="pointer-events-none absolute inset-y-0 right-0 flex items-center px-3 text-[#565d4b] dark:text-[#a3ab98]">
             <svg
               className="h-4 w-4"
               xmlns="http://www.w3.org/2000/svg"
@@ -73,7 +73,7 @@ export const Select = React.forwardRef<HTMLSelectElement, SelectProps>(
         </div>
         {error && <p className="text-xs font-medium text-[#c0392b] dark:text-[#ef5350]">{error}</p>}
         {!error && helperText && (
-          <p className="text-xs text-[#707666] dark:text-[#a3ab98]">{helperText}</p>
+          <p className="text-xs text-[#565d4b] dark:text-[#a3ab98]">{helperText}</p>
         )}
       </div>
     );

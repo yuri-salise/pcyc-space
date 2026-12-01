@@ -95,21 +95,21 @@ export function ProductOrderForm({
         <CardContent className="p-6 sm:p-8 space-y-6">
           <div className="p-4 rounded-xl bg-[#f8f4e3] dark:bg-[#1b2117] border border-[#e6dfcb] dark:border-[#323d2b] space-y-3">
             <div className="flex justify-between items-center text-sm border-b border-[#e6dfcb] dark:border-[#323d2b] pb-2">
-              <span className="text-[#707666] dark:text-[#a3ab98]">Item</span>
+              <span className="text-[#565d4b] dark:text-[#a3ab98]">Item</span>
               <strong className="text-[#2c3324] dark:text-[#fefcf1]">{product.name}</strong>
             </div>
             {hasSizes && (
               <div className="flex justify-between items-center text-sm border-b border-[#e6dfcb] dark:border-[#323d2b] pb-2">
-                <span className="text-[#707666] dark:text-[#a3ab98]">Selected Size</span>
+                <span className="text-[#565d4b] dark:text-[#a3ab98]">Selected Size</span>
                 <Badge variant="gold" size="sm">{selectedSize}</Badge>
               </div>
             )}
             <div className="flex justify-between items-center text-sm border-b border-[#e6dfcb] dark:border-[#323d2b] pb-2">
-              <span className="text-[#707666] dark:text-[#a3ab98]">Quantity</span>
+              <span className="text-[#565d4b] dark:text-[#a3ab98]">Quantity</span>
               <span className="font-bold text-[#2c3324] dark:text-[#fefcf1]">{quantity} pc(s)</span>
             </div>
             <div className="flex justify-between items-center text-sm border-b border-[#e6dfcb] dark:border-[#323d2b] pb-2">
-              <span className="text-[#707666] dark:text-[#a3ab98]">Fulfillment</span>
+              <span className="text-[#565d4b] dark:text-[#a3ab98]">Fulfillment</span>
               <span className="font-medium text-[#2c3324] dark:text-[#fefcf1]">
                 {fulfillmentType === 'EVENT_PICKUP' ? '🎪 Event Pickup (Upcoming Camp)' : '🚚 Courier Delivery'}
               </span>
@@ -136,7 +136,7 @@ export function ProductOrderForm({
             <div className="p-3 rounded-xl bg-white dark:bg-[#1b2117] border border-[#d3dec2] font-mono text-center text-sm font-bold text-[#2c3324] dark:text-[#fefcf1]">
               {paymentSettings.accountNumber} ({paymentSettings.accountName})
             </div>
-            <p className="text-[11px] text-[#707666] dark:text-[#a3ab98]">
+            <p className="text-[11px] text-[#565d4b] dark:text-[#a3ab98]">
               Upload your receipt in the Member Portal to fast-track verification.
             </p>
           </div>
@@ -255,7 +255,7 @@ export function ProductOrderForm({
               </div>
 
               <div className="text-right">
-                <span className="text-[11px] text-[#707666] dark:text-[#a3ab98] block">Item Subtotal:</span>
+                <span className="text-[11px] text-[#565d4b] dark:text-[#a3ab98] block">Item Subtotal:</span>
                 <span className="font-serif font-bold text-base text-[#9a6423] dark:text-[#f0be7c]">
                   {formatCurrency(itemSubtotal)}
                 </span>
@@ -287,7 +287,7 @@ export function ProductOrderForm({
                   <Calendar className="h-4 w-4 text-[#e0a861]" />
                   <span>Event Pickup (Free)</span>
                 </div>
-                <p className="text-[11px] text-[#707666] dark:text-[#a3ab98] mt-1">
+                <p className="text-[11px] text-[#565d4b] dark:text-[#a3ab98] mt-1">
                   Claim at upcoming PCYC Youth Camp registration desk. Payment optional upon pickup.
                 </p>
               </button>
@@ -305,7 +305,7 @@ export function ProductOrderForm({
                   <Truck className="h-4 w-4 text-[#e0a861]" />
                   <span>Door Delivery (+₱120)</span>
                 </div>
-                <p className="text-[11px] text-[#707666] dark:text-[#a3ab98] mt-1">
+                <p className="text-[11px] text-[#565d4b] dark:text-[#a3ab98] mt-1">
                   Shipped directly to your home address. Online payment is required upfront.
                 </p>
               </button>
@@ -383,11 +383,11 @@ export function ProductOrderForm({
 
                 <div className="p-3.5 rounded-xl bg-white dark:bg-[#1b2117] border border-[#e6dfcb] dark:border-[#323d2b] space-y-2 text-xs">
                   <div className="flex items-center justify-between">
-                    <span className="text-[#707666] dark:text-[#a3ab98]">Official {paymentSettings.platform}:</span>
+                    <span className="text-[#565d4b] dark:text-[#a3ab98]">Official {paymentSettings.platform}:</span>
                     <span className="font-mono font-bold text-sm text-[#2c3324] dark:text-[#fefcf1]">{paymentSettings.accountNumber} ({paymentSettings.accountName})</span>
                   </div>
                   <div className="flex items-center justify-between border-t border-[#f0f4eb] dark:border-[#323d2b] pt-2">
-                    <span className="text-[#707666] dark:text-[#a3ab98]">Total Amount to Send:</span>
+                    <span className="text-[#565d4b] dark:text-[#a3ab98]">Total Amount to Send:</span>
                     <strong className="text-sm text-[#9a6423] dark:text-[#f0be7c] font-serif">{formatCurrency(totalAmount)}</strong>
                   </div>
                 </div>
@@ -455,7 +455,7 @@ export function ProductOrderForm({
                     <div className="text-xs text-[#505748] dark:text-[#a3ab98] space-y-1">
                       <p className="font-bold text-[#2c3324] dark:text-[#fefcf1]">PCYC Official {paymentSettings.platform}:</p>
                       <p className="font-mono text-sm font-bold text-[#9a6423] dark:text-[#f0be7c]">{paymentSettings.accountNumber} ({paymentSettings.accountName})</p>
-                      <p className="text-[11px] text-[#707666] dark:text-[#a3ab98]">
+                      <p className="text-[11px] text-[#565d4b] dark:text-[#a3ab98]">
                         Amount to send: <strong>{formatCurrency(totalAmount)}</strong>
                       </p>
                     </div>
@@ -523,7 +523,7 @@ export function ProductOrderForm({
             <span>Confirm & Place Order ({formatCurrency(totalAmount)})</span>
           </Button>
 
-          <p className="text-center text-[11px] text-[#707666] dark:text-[#a3ab98]">
+          <p className="text-center text-[11px] text-[#565d4b] dark:text-[#a3ab98]">
             By placing this order, you support PCYC youth fellowship and camp subsidies.
           </p>
         </CardFooter>

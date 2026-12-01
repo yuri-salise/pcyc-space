@@ -26,7 +26,7 @@ export async function Footer() {
           <div className="flex items-center gap-3">
             <span className="h-2 w-2 rounded-full bg-[#e0a861] animate-pulse" />
             <p className="text-sm font-serif italic text-[#f8f4e3]/90">
-              &ldquo;Remember now thy Creator in the days of thy youth...&rdquo;
+              &ldquo;Remember now thy Creator in the days of thy youth&rdquo;
             </p>
           </div>
           <span className="text-xs tracking-wider uppercase text-[#e0a861] font-semibold">

@@ -90,7 +90,7 @@ export default function NewMerchProductPage() {
                 <CardTitle className="font-serif text-2xl sm:text-3xl font-bold text-[#2c3324] dark:text-[#fefcf1]">
                   Add New Merchandise Item
                 </CardTitle>
-                <CardDescription className="text-xs sm:text-sm text-[#707666] dark:text-[#a3ab98] mt-1">
+                <CardDescription className="text-xs sm:text-sm text-[#565d4b] dark:text-[#a3ab98] mt-1">
                   List official apparel, stickers, drinkware, or tote bags to support PCYC camp travel subsidies.
                 </CardDescription>
               </div>
@@ -129,7 +129,7 @@ export default function NewMerchProductPage() {
                     required
                     error={state?.fieldErrors?.name?.[0]}
                   />
-                  <p className="text-[11px] text-[#707666] dark:text-[#a3ab98]">
+                  <p className="text-[11px] text-[#565d4b] dark:text-[#a3ab98]">
                     Displayed on the storefront and receipt invoices.
                   </p>
                 </div>
@@ -158,7 +158,7 @@ export default function NewMerchProductPage() {
                     required
                     error={state?.fieldErrors?.slug?.[0]}
                   />
-                  <p className="text-[11px] text-[#707666] dark:text-[#a3ab98] truncate">
+                  <p className="text-[11px] text-[#565d4b] dark:text-[#a3ab98] truncate">
                     Link: <span className="font-mono text-[#9a6423] dark:text-[#f0be7c]">/merch/{slug || '...'}</span>
                   </p>
                 </div>
@@ -178,7 +178,7 @@ export default function NewMerchProductPage() {
                       { value: 'Drinkware', label: '🥤 Drinkware & Flasks' },
                     ]}
                   />
-                  <p className="text-[11px] text-[#707666] dark:text-[#a3ab98]">
+                  <p className="text-[11px] text-[#565d4b] dark:text-[#a3ab98]">
                     Organizes products into catalog filters.
                   </p>
                 </div>
@@ -195,7 +195,7 @@ export default function NewMerchProductPage() {
                     required
                     error={state?.fieldErrors?.price?.[0]}
                   />
-                  <p className="text-[11px] text-[#707666] dark:text-[#a3ab98]">
+                  <p className="text-[11px] text-[#565d4b] dark:text-[#a3ab98]">
                     Unit price paid through the configured payment method (100% proceeds fund youth ministry).
                   </p>
                 </div>
@@ -239,7 +239,7 @@ export default function NewMerchProductPage() {
                   rows={5}
                   error={state?.fieldErrors?.description?.[0]}
                 />
-                <p className="text-[11px] text-[#707666] dark:text-[#a3ab98]">
+                <p className="text-[11px] text-[#565d4b] dark:text-[#a3ab98]">
                   Markdown is supported: use <strong>- bullet</strong> for lists, <strong>**bold**</strong> for emphasis.
                 </p>
               </div>
@@ -277,7 +277,7 @@ export default function NewMerchProductPage() {
                   required
                   error={state?.fieldErrors?.stockQuantity?.[0]}
                 />
-                <p className="text-[11px] text-[#707666] dark:text-[#a3ab98]">
+                <p className="text-[11px] text-[#565d4b] dark:text-[#a3ab98]">
                   Available inventory units. (If Pre-Order is enabled, members can still place orders when stock is 0).
                 </p>
               </div>
@@ -288,7 +288,7 @@ export default function NewMerchProductPage() {
                     <strong className="block text-xs font-bold text-[#2c3324] dark:text-[#fefcf1]">
                       Display in Public Store
                     </strong>
-                    <span className="text-[11px] text-[#707666] dark:text-[#a3ab98] block">
+                    <span className="text-[11px] text-[#565d4b] dark:text-[#a3ab98] block">
                       When ON, product is visible in the online catalog.
                     </span>
                   </div>
@@ -305,7 +305,7 @@ export default function NewMerchProductPage() {
                     <strong className="block text-xs font-bold text-[#2c3324] dark:text-[#fefcf1]">
                       Pre-Order Batch Mode
                     </strong>
-                    <span className="text-[11px] text-[#707666] dark:text-[#a3ab98] block">
+                    <span className="text-[11px] text-[#565d4b] dark:text-[#a3ab98] block">
                       Item is made-to-order for upcoming camp.
                     </span>
                   </div>

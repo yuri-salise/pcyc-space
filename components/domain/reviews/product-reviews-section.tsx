@@ -92,7 +92,7 @@ export function ProductReviewsSection({
             ))}
           </div>
 
-          <p className="text-xs font-semibold text-[#707666] dark:text-[#a3ab98]">
+          <p className="text-xs font-semibold text-[#565d4b] dark:text-[#a3ab98]">
             {totalReviews > 0
               ? `Based on ${totalReviews} verified ${totalReviews === 1 ? 'review' : 'reviews'}`
               : 'No reviews yet for this product'}
@@ -126,7 +126,7 @@ export function ProductReviewsSection({
                   />
                 </div>
 
-                <span className="w-12 text-left font-mono text-[11px] text-[#707666] dark:text-[#a3ab98]">
+                <span className="w-12 text-left font-mono text-[11px] text-[#565d4b] dark:text-[#a3ab98]">
                   {count} ({percentage}%)
                 </span>
               </button>
@@ -160,7 +160,7 @@ export function ProductReviewsSection({
 
         {filteredReviews.length === 0 ? (
           <Card className="bg-[#f8f4e3]/50 dark:bg-[#1b2117]/50 border-dashed border-[#e6dfcb] dark:border-[#323d2b] p-8 text-center">
-            <p className="text-xs text-[#707666] dark:text-[#a3ab98]">
+            <p className="text-xs text-[#565d4b] dark:text-[#a3ab98]">
               {totalReviews === 0
                 ? 'No reviews yet. Brethren who order and receive this item will be able to share their thoughts!'
                 : 'No reviews found matching the selected star filter.'}
@@ -200,7 +200,7 @@ export function ProductReviewsSection({
                               <span>Verified Buyer</span>
                             </span>
                           </div>
-                          <p className="text-[10px] text-[#707666] dark:text-[#a3ab98]">
+                          <p className="text-[10px] text-[#565d4b] dark:text-[#a3ab98]">
                             {rev.user.ecclesia || 'Philippine Ecclesias'} &bull;{' '}
                             {new Date(rev.createdAt).toLocaleDateString()}
                           </p>

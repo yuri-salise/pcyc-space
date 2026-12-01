@@ -150,7 +150,7 @@ export function OrderCard({ order, userReviews = {}, paymentSettings }: OrderCar
         <div className="p-4 sm:p-5 bg-[#f8f4e3] dark:bg-[#161c12] border-b border-[#e6dfcb] dark:border-[#323d2b] flex flex-col sm:flex-row sm:items-center justify-between gap-3">
           <div className="flex flex-wrap items-center gap-3">
             <div>
-              <span className="text-[11px] font-bold uppercase tracking-wider text-[#707666] dark:text-[#a3ab98] block">
+              <span className="text-[11px] font-bold uppercase tracking-wider text-[#565d4b] dark:text-[#a3ab98] block">
                 Order Number
               </span>
               <span className="font-mono font-bold text-sm sm:text-base text-[#2c3324] dark:text-[#fefcf1]">
@@ -159,7 +159,7 @@ export function OrderCard({ order, userReviews = {}, paymentSettings }: OrderCar
             </div>
             <div className="h-6 w-px bg-[#e6dfcb] dark:bg-[#323d2b] hidden sm:block" />
             <div>
-              <span className="text-[11px] font-bold uppercase tracking-wider text-[#707666] dark:text-[#a3ab98] block">
+              <span className="text-[11px] font-bold uppercase tracking-wider text-[#565d4b] dark:text-[#a3ab98] block">
                 Order Date
               </span>
               <span className="text-xs sm:text-sm text-[#505748] dark:text-[#a3ab98]">
@@ -172,7 +172,7 @@ export function OrderCard({ order, userReviews = {}, paymentSettings }: OrderCar
             </div>
             <div className="h-6 w-px bg-[#e6dfcb] dark:bg-[#323d2b] hidden sm:block" />
             <div>
-              <span className="text-[11px] font-bold uppercase tracking-wider text-[#707666] dark:text-[#a3ab98] block">
+              <span className="text-[11px] font-bold uppercase tracking-wider text-[#565d4b] dark:text-[#a3ab98] block">
                 Total Amount
               </span>
               <span className="font-bold text-sm sm:text-base text-[#9a6423] dark:text-[#e0a861]">
@@ -204,7 +204,7 @@ export function OrderCard({ order, userReviews = {}, paymentSettings }: OrderCar
                     className={`h-7 w-7 rounded-full flex items-center justify-center text-xs font-bold transition-colors ${
                       stepIndex >= 0
                         ? 'bg-[#2c3324] text-[#e0a861] dark:bg-[#e0a861] dark:text-[#131710] ring-4 ring-white dark:ring-[#1b2117]'
-                        : 'bg-[#e6dfcb] text-[#707666]'
+                        : 'bg-[#e6dfcb] text-[#565d4b]'
                     }`}
                   >
                     1
@@ -222,7 +222,7 @@ export function OrderCard({ order, userReviews = {}, paymentSettings }: OrderCar
                         ? 'bg-[#2c3324] text-[#e0a861] dark:bg-[#e0a861] dark:text-[#131710] ring-4 ring-white dark:ring-[#1b2117]'
                         : stepIndex === 0.5
                         ? 'bg-[#e0a861] text-white ring-4 ring-white dark:ring-[#1b2117] animate-pulse'
-                        : 'bg-[#e6dfcb] text-[#707666] dark:bg-[#323d2b] ring-4 ring-white dark:ring-[#1b2117]'
+                        : 'bg-[#e6dfcb] text-[#565d4b] dark:bg-[#323d2b] ring-4 ring-white dark:ring-[#1b2117]'
                     }`}
                   >
                     2
@@ -238,7 +238,7 @@ export function OrderCard({ order, userReviews = {}, paymentSettings }: OrderCar
                     className={`h-7 w-7 rounded-full flex items-center justify-center text-xs font-bold transition-colors ${
                       stepIndex >= 2
                         ? 'bg-[#2c3324] text-[#e0a861] dark:bg-[#e0a861] dark:text-[#131710] ring-4 ring-white dark:ring-[#1b2117]'
-                        : 'bg-[#e6dfcb] text-[#707666] dark:bg-[#323d2b] ring-4 ring-white dark:ring-[#1b2117]'
+                        : 'bg-[#e6dfcb] text-[#565d4b] dark:bg-[#323d2b] ring-4 ring-white dark:ring-[#1b2117]'
                     }`}
                   >
                     3
@@ -254,7 +254,7 @@ export function OrderCard({ order, userReviews = {}, paymentSettings }: OrderCar
                     className={`h-7 w-7 rounded-full flex items-center justify-center text-xs font-bold transition-colors ${
                       stepIndex >= 3
                         ? 'bg-[#2e7d32] text-white ring-4 ring-white dark:ring-[#1b2117]'
-                        : 'bg-[#e6dfcb] text-[#707666] dark:bg-[#323d2b] ring-4 ring-white dark:ring-[#1b2117]'
+                        : 'bg-[#e6dfcb] text-[#565d4b] dark:bg-[#323d2b] ring-4 ring-white dark:ring-[#1b2117]'
                     }`}
                   >
                     4
@@ -269,7 +269,7 @@ export function OrderCard({ order, userReviews = {}, paymentSettings }: OrderCar
 
           {/* Purchased Items List */}
           <div className="space-y-3">
-            <h4 className="text-xs font-bold uppercase tracking-wider text-[#707666] dark:text-[#a3ab98]">
+            <h4 className="text-xs font-bold uppercase tracking-wider text-[#565d4b] dark:text-[#a3ab98]">
               Ordered Merchandise ({order.items.length} Item{order.items.length > 1 ? 's' : ''})
             </h4>
 
@@ -305,7 +305,7 @@ export function OrderCard({ order, userReviews = {}, paymentSettings }: OrderCar
                         >
                           {product?.name || 'PCYC Merchandise Item'}
                         </Link>
-                        <div className="text-xs text-[#707666] dark:text-[#a3ab98] flex items-center gap-2 mt-0.5">
+                        <div className="text-xs text-[#565d4b] dark:text-[#a3ab98] flex items-center gap-2 mt-0.5">
                           {item.selectedSize && (
                             <span className="font-semibold bg-[#f8f4e3] dark:bg-[#131710] px-1.5 py-0.5 rounded text-[11px] border border-[#e6dfcb] dark:border-[#323d2b]">
                               Size: {item.selectedSize}
@@ -357,7 +357,7 @@ export function OrderCard({ order, userReviews = {}, paymentSettings }: OrderCar
           {/* Action Row */}
           <div className="pt-4 border-t border-[#e6dfcb] dark:border-[#323d2b] flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-xs">
             {/* Delivery address snippet */}
-            <div className="flex items-center gap-1.5 text-[#707666] dark:text-[#a3ab98]">
+            <div className="flex items-center gap-1.5 text-[#565d4b] dark:text-[#a3ab98]">
               <MapPin className="h-3.5 w-3.5 text-[#e0a861] shrink-0" />
               <span className="line-clamp-1">
                 Ship to: {order.shippingInfo.recipientName} &bull; {order.shippingInfo.deliveryAddress},{' '}

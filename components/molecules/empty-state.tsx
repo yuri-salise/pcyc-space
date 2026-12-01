@@ -35,7 +35,7 @@ export function EmptyState({
       </div>
       <div className="space-y-1.5">
         <h3 className="font-serif font-bold text-xl text-[#2c3324] dark:text-[#fefcf1]">{title}</h3>
-        <p className="text-xs sm:text-sm text-[#707666] dark:text-[#a3ab98] leading-relaxed max-w-sm mx-auto">
+        <p className="text-xs sm:text-sm text-[#565d4b] dark:text-[#a3ab98] leading-relaxed max-w-sm mx-auto">
           {description}
         </p>
       </div>

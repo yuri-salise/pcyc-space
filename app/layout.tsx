@@ -1,3 +1,4 @@
+import { Suspense } from 'react';
 import type { Metadata, Viewport } from 'next';
 import { Outfit, EB_Garamond } from 'next/font/google';
 import './globals.css';
@@ -5,6 +6,7 @@ import { Navbar } from '@/components/layout/navbar';
 import { Footer } from '@/components/layout/footer';
 import { ThemeProvider } from '@/components/providers/theme-provider';
 import { ToastProvider } from '@/components/ui/toast';
+import { SiteChrome } from '@/components/layout/site-chrome';
 
 
 const sansFont = Outfit({
@@ -139,9 +141,17 @@ export default async function RootLayout({
       <body className="min-h-screen flex flex-col antialiased selection:bg-[#e0a861]/30 selection:text-[#2c3324] transition-colors duration-200">
         <ThemeProvider>
           <ToastProvider>
-            <Navbar />
+            <SiteChrome>
+              <Suspense fallback={<div className="h-[4.75rem]" />}>
+                <Navbar />
+              </Suspense>
+            </SiteChrome>
             <main className="flex-1 flex flex-col">{children}</main>
-            <Footer />
+            <SiteChrome>
+              <Suspense>
+                <Footer />
+              </Suspense>
+            </SiteChrome>
           </ToastProvider>
         </ThemeProvider>
       </body>

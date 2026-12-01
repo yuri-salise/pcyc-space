@@ -64,7 +64,7 @@ export default async function ProductDetailPage({ params }: ProductDetailPagePro
       {/* Top Editorial Breadcrumbs Bar */}
       <div className="bg-[#f8f4e3] dark:bg-[#1b2117] py-3.5 border-b border-[#e6dfcb] dark:border-[#323d2b]">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <nav className="flex items-center gap-2 text-xs font-medium text-[#707666] dark:text-[#a3ab98] overflow-x-auto whitespace-nowrap">
+          <nav className="flex items-center gap-2 text-xs font-medium text-[#565d4b] dark:text-[#a3ab98] overflow-x-auto whitespace-nowrap">
             <Link
               href="/"
               className="hover:text-[#2c3324] dark:hover:text-[#fefcf1] transition-colors"
@@ -114,7 +114,7 @@ export default async function ProductDetailPage({ params }: ProductDetailPagePro
                   <strong className="block font-serif text-base text-[#2c3324] dark:text-[#fefcf1]">
                     100% Mission Funded
                   </strong>
-                  <p className="text-xs text-[#707666] dark:text-[#a3ab98] leading-relaxed">
+                  <p className="text-xs text-[#565d4b] dark:text-[#a3ab98] leading-relaxed">
                     Every purchase directly subsidizes boat & bus fares for provincial youth delegates.
                   </p>
                 </InteractiveCard>
@@ -127,7 +127,7 @@ export default async function ProductDetailPage({ params }: ProductDetailPagePro
                   <strong className="block font-serif text-base text-[#2c3324] dark:text-[#fefcf1]">
                     Camp Pickup or Door Ship
                   </strong>
-                  <p className="text-xs text-[#707666] dark:text-[#a3ab98] leading-relaxed">
+                  <p className="text-xs text-[#565d4b] dark:text-[#a3ab98] leading-relaxed">
                     Free pickup at nationwide camp check-in, or door-to-door courier anywhere in PH.
                   </p>
                 </InteractiveCard>
@@ -149,7 +149,7 @@ export default async function ProductDetailPage({ params }: ProductDetailPagePro
                       In Stock & Ready
                     </span>
                   ) : (
-                    <span className="px-3 py-1 rounded-full bg-[#707666]/10 text-[#707666] dark:text-[#a3ab98] border border-[#707666]/20 text-xs font-semibold">
+                    <span className="px-3 py-1 rounded-full bg-[#707666]/10 text-[#565d4b] dark:text-[#a3ab98] border border-[#707666]/20 text-xs font-semibold">
                       Made-to-Order Batch
                     </span>
                   )}
@@ -163,7 +163,7 @@ export default async function ProductDetailPage({ params }: ProductDetailPagePro
                 {/* Price & Support Notice */}
                 <div className="flex flex-wrap items-baseline gap-3 pt-1">
                   <PriceTag price={product.price} className="text-3xl sm:text-4xl text-[#9a6423] dark:text-[#f0be7c] font-serif font-bold" />
-                  <span className="text-xs text-[#707666] dark:text-[#a3ab98] font-medium">
+                  <span className="text-xs text-[#565d4b] dark:text-[#a3ab98] font-medium">
                     • 100% Proceeds Fund Youth Ministry Camps
                   </span>
                 </div>
@@ -204,7 +204,7 @@ export default async function ProductDetailPage({ params }: ProductDetailPagePro
                         <h3 className="font-serif text-2xl font-bold text-[#2c3324] dark:text-[#fefcf1]">
                           Admin Product CMS
                         </h3>
-                        <p className="text-xs text-[#707666] dark:text-[#a3ab98]">
+                        <p className="text-xs text-[#565d4b] dark:text-[#a3ab98]">
                           Logged in as {profile.email} ({profile.role})
                         </p>
                       </div>
@@ -212,11 +212,11 @@ export default async function ProductDetailPage({ params }: ProductDetailPagePro
 
                     <div className="p-4 rounded-2xl bg-white/60 dark:bg-[#20271c] border border-[#e6dfcb] dark:border-[#323d2b] space-y-1 text-xs">
                       <div className="flex justify-between">
-                        <span className="text-[#707666] dark:text-[#a3ab98]">Stock Count:</span>
+                        <span className="text-[#565d4b] dark:text-[#a3ab98]">Stock Count:</span>
                         <strong className="text-[#2c3324] dark:text-[#fefcf1] font-mono">{product.stockQuantity} units</strong>
                       </div>
                       <div className="flex justify-between">
-                        <span className="text-[#707666] dark:text-[#a3ab98]">Catalog Status:</span>
+                        <span className="text-[#565d4b] dark:text-[#a3ab98]">Catalog Status:</span>
                         <strong className="text-emerald-700 dark:text-emerald-400">
                           {product.isAvailable ? 'Publicly Listed' : 'Hidden from Catalog'}
                         </strong>

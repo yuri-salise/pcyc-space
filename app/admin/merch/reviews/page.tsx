@@ -38,7 +38,7 @@ export default async function AdminReviewsPage() {
               <MessageSquare className="h-7 w-7 text-[#e0a861]" />
               <span>Customer Ratings & Reviews Moderation</span>
             </h1>
-            <p className="text-xs sm:text-sm text-[#707666] dark:text-[#a3ab98] mt-1">
+            <p className="text-xs sm:text-sm text-[#565d4b] dark:text-[#a3ab98] mt-1">
               Review verified buyer ratings, moderate feedback comments, and maintain community standards.
             </p>
           </div>

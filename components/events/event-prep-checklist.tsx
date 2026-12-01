@@ -44,7 +44,7 @@ export function EventPrepChecklist({ checklist }: { checklist?: string[] | null 
             <h3 className="font-serif font-bold text-2xl text-[#2c3324] dark:text-[#fefcf1]">
               Delegate Packing Checklist
             </h3>
-            <p className="text-xs text-[#707666] dark:text-[#a3ab98]">
+            <p className="text-xs text-[#565d4b] dark:text-[#a3ab98]">
               Interactive checklist to ensure you are fully prepared for camp.
             </p>
           </div>
@@ -56,7 +56,7 @@ export function EventPrepChecklist({ checklist }: { checklist?: string[] | null 
             <span className="font-serif font-bold text-xl text-[#9a6423] dark:text-[#f0be7c]">
               {progress}%
             </span>
-            <span className="text-[10px] text-[#707666] dark:text-[#a3ab98] block">Packed</span>
+            <span className="text-[10px] text-[#565d4b] dark:text-[#a3ab98] block">Packed</span>
           </div>
         )}
       </div>
@@ -66,7 +66,7 @@ export function EventPrepChecklist({ checklist }: { checklist?: string[] | null 
           <p className="font-serif font-bold text-base text-[#2c3324] dark:text-[#fefcf1]">
             Standard Camp Guidelines
           </p>
-          <p className="text-xs text-[#707666] dark:text-[#a3ab98] max-w-sm mx-auto">
+          <p className="text-xs text-[#565d4b] dark:text-[#a3ab98] max-w-sm mx-auto">
             Please bring your Bible, notebook, and personal essentials. Specific items will be announced as needed.
           </p>
         </div>
@@ -104,7 +104,7 @@ export function EventPrepChecklist({ checklist }: { checklist?: string[] | null 
                       {item.label}
                     </span>
                     {item.desc && (
-                      <span className="text-[11px] text-[#707666] dark:text-[#a3ab98] leading-tight block truncate">
+                      <span className="text-[11px] text-[#565d4b] dark:text-[#a3ab98] leading-tight block truncate">
                         {item.desc}
                       </span>
                     )}

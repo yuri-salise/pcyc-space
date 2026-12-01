@@ -91,7 +91,7 @@ export function EditMerchForm({ product }: EditMerchFormProps) {
               <CardTitle className="font-serif text-2xl sm:text-3xl font-bold text-[#2c3324] dark:text-[#fefcf1]">
                 Edit Merchandise: {product.name}
               </CardTitle>
-              <CardDescription className="text-xs sm:text-sm text-[#707666] dark:text-[#a3ab98] mt-1">
+              <CardDescription className="text-xs sm:text-sm text-[#565d4b] dark:text-[#a3ab98] mt-1">
                 Update merchandise pricing, product photos, inventory stock levels, category, or size offerings.
               </CardDescription>
             </div>
@@ -130,7 +130,7 @@ export function EditMerchForm({ product }: EditMerchFormProps) {
                   required
                   error={state?.fieldErrors?.name?.[0]}
                 />
-                <p className="text-[11px] text-[#707666] dark:text-[#a3ab98]">
+                <p className="text-[11px] text-[#565d4b] dark:text-[#a3ab98]">
                   Public title on the catalog and invoice receipts.
                 </p>
               </div>
@@ -159,7 +159,7 @@ export function EditMerchForm({ product }: EditMerchFormProps) {
                   required
                   error={state?.fieldErrors?.slug?.[0]}
                 />
-                <p className="text-[11px] text-[#707666] dark:text-[#a3ab98] truncate">
+                <p className="text-[11px] text-[#565d4b] dark:text-[#a3ab98] truncate">
                   Link: <span className="font-mono text-[#9a6423] dark:text-[#f0be7c]">/merch/{slug}</span>
                 </p>
               </div>
@@ -179,7 +179,7 @@ export function EditMerchForm({ product }: EditMerchFormProps) {
                     { value: 'Drinkware', label: '🥤 Drinkware & Flasks' },
                   ]}
                 />
-                <p className="text-[11px] text-[#707666] dark:text-[#a3ab98]">
+                <p className="text-[11px] text-[#565d4b] dark:text-[#a3ab98]">
                   Organizes products into catalog filters.
                 </p>
               </div>
@@ -196,7 +196,7 @@ export function EditMerchForm({ product }: EditMerchFormProps) {
                   required
                   error={state?.fieldErrors?.price?.[0]}
                 />
-                <p className="text-[11px] text-[#707666] dark:text-[#a3ab98]">
+                <p className="text-[11px] text-[#565d4b] dark:text-[#a3ab98]">
                   Unit price paid through the configured payment method (100% proceeds fund youth ministry).
                 </p>
               </div>
@@ -225,7 +225,7 @@ export function EditMerchForm({ product }: EditMerchFormProps) {
                 </div>
                 <div className="text-xs space-y-0.5">
                   <strong className="block text-[#2c3324] dark:text-[#fefcf1] font-bold">Current Active Photo</strong>
-                  <p className="text-[#707666] dark:text-[#a3ab98]">
+                  <p className="text-[#565d4b] dark:text-[#a3ab98]">
                     To replace this photo, select a new image file below. If left empty, the current image will be retained.
                   </p>
                 </div>
@@ -259,7 +259,7 @@ export function EditMerchForm({ product }: EditMerchFormProps) {
                 rows={5}
                 error={state?.fieldErrors?.description?.[0]}
               />
-              <p className="text-[11px] text-[#707666] dark:text-[#a3ab98]">
+              <p className="text-[11px] text-[#565d4b] dark:text-[#a3ab98]">
                 Markdown is supported: use <strong>- bullet</strong> for lists, <strong>**bold**</strong> for emphasis.
               </p>
             </div>
@@ -297,7 +297,7 @@ export function EditMerchForm({ product }: EditMerchFormProps) {
                 required
                 error={state?.fieldErrors?.stockQuantity?.[0]}
               />
-              <p className="text-[11px] text-[#707666] dark:text-[#a3ab98]">
+              <p className="text-[11px] text-[#565d4b] dark:text-[#a3ab98]">
                 Track physical inventory count. If Pre-Order mode is checked, buyers can still purchase when count reaches 0.
               </p>
             </div>
@@ -308,7 +308,7 @@ export function EditMerchForm({ product }: EditMerchFormProps) {
                   <strong className="block text-xs font-bold text-[#2c3324] dark:text-[#fefcf1]">
                     Display in Public Store
                   </strong>
-                  <span className="text-[11px] text-[#707666] dark:text-[#a3ab98] block">
+                  <span className="text-[11px] text-[#565d4b] dark:text-[#a3ab98] block">
                     Make this product available for member ordering.
                   </span>
                 </div>
@@ -325,7 +325,7 @@ export function EditMerchForm({ product }: EditMerchFormProps) {
                   <strong className="block text-xs font-bold text-[#2c3324] dark:text-[#fefcf1]">
                     Pre-Order Batch Mode
                   </strong>
-                  <span className="text-[11px] text-[#707666] dark:text-[#a3ab98] block">
+                  <span className="text-[11px] text-[#565d4b] dark:text-[#a3ab98] block">
                     Product is printed on-demand for camp.
                   </span>
                 </div>

@@ -67,7 +67,7 @@ export function Modal({
             <button
               type="button"
               onClick={onClose}
-              className="absolute right-4 top-4 rounded-xl p-1.5 text-[#707666] dark:text-[#a3ab98] hover:bg-[#2c3324]/10 dark:hover:bg-[#fefcf1]/10 hover:text-[#2c3324] dark:hover:text-[#fefcf1] transition-colors"
+              className="absolute right-4 top-4 rounded-xl p-1.5 text-[#565d4b] dark:text-[#a3ab98] hover:bg-[#2c3324]/10 dark:hover:bg-[#fefcf1]/10 hover:text-[#2c3324] dark:hover:text-[#fefcf1] transition-colors"
               aria-label="Close modal"
             >
               <X className="h-5 w-5" />
@@ -77,7 +77,7 @@ export function Modal({
               <div className="mb-4 pr-8">
                 <h3 className="font-serif text-2xl font-bold text-[#2c3324] dark:text-[#fefcf1] tracking-tight">{title}</h3>
                 {description && (
-                  <p className="mt-1 text-sm text-[#707666] dark:text-[#a3ab98]">{description}</p>
+                  <p className="mt-1 text-sm text-[#565d4b] dark:text-[#a3ab98]">{description}</p>
                 )}
               </div>
             )}

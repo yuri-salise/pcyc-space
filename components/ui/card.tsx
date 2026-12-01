@@ -9,7 +9,7 @@ export function Card({
   return (
     <div
       className={cn(
-        'rounded-2xl border border-[#e6dfcb] dark:border-[#323d2b] bg-white dark:bg-[#1b2117] text-[#2c3324] dark:text-[#fefcf1] shadow-[0_4px_20px_-4px_rgba(44,51,36,0.06)] dark:shadow-[0_4px_20px_-4px_rgba(0,0,0,0.3)] overflow-hidden transition-all duration-200',
+        'neu-sm rounded-3xl text-[#2c3324] dark:text-[#fefcf1] overflow-hidden',
         className
       )}
       {...props}
@@ -55,7 +55,7 @@ export function CardDescription({
   ...props
 }: React.HTMLAttributes<HTMLParagraphElement>) {
   return (
-    <p className={cn('text-sm text-[#707666] dark:text-[#a3ab98]', className)} {...props}>
+    <p className={cn('text-sm text-[#565d4b] dark:text-[#a3ab98]', className)} {...props}>
       {children}
     </p>
   );

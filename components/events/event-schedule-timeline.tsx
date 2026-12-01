@@ -194,7 +194,7 @@ export function EventScheduleTimeline({ schedule, startDate }: EventScheduleTime
           <p className="font-serif font-bold text-lg text-[#2c3324] dark:text-[#fefcf1]">
             Itinerary Under Preparation
           </p>
-          <p className="text-xs sm:text-sm text-[#707666] dark:text-[#a3ab98] max-w-md mx-auto leading-relaxed">
+          <p className="text-xs sm:text-sm text-[#565d4b] dark:text-[#a3ab98] max-w-md mx-auto leading-relaxed">
             The detailed hour-by-hour program and study lectures for this gathering will be published closer to the camp date.
           </p>
         </div>
@@ -205,7 +205,7 @@ export function EventScheduleTimeline({ schedule, startDate }: EventScheduleTime
             <h4 className="font-serif font-bold text-xl text-[#2c3324] dark:text-[#fefcf1]">
               {activeDay.title}
             </h4>
-            <p className="text-xs sm:text-sm text-[#707666] dark:text-[#a3ab98]">
+            <p className="text-xs sm:text-sm text-[#565d4b] dark:text-[#a3ab98]">
               {activeDay.subtitle}
             </p>
           </div>
@@ -240,7 +240,7 @@ export function EventScheduleTimeline({ schedule, startDate }: EventScheduleTime
                         </span>
                       </div>
                       {event.desc && (
-                        <p className="text-xs text-[#707666] dark:text-[#a3ab98] leading-relaxed">
+                        <p className="text-xs text-[#565d4b] dark:text-[#a3ab98] leading-relaxed">
                           {event.desc}
                         </p>
                       )}

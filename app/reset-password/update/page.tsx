@@ -90,7 +90,7 @@ export default function UpdatePasswordPage() {
           <h1 className="font-serif text-2xl sm:text-3xl font-bold text-[#2c3324] dark:text-[#fefcf1]">
             Set New Password
           </h1>
-          <p className="text-xs sm:text-sm text-[#707666] dark:text-[#a3ab98]">
+          <p className="text-xs sm:text-sm text-[#565d4b] dark:text-[#a3ab98]">
             Choose a strong new password for your PCYC Space account.
           </p>
         </div>
@@ -150,7 +150,7 @@ export default function UpdatePasswordPage() {
                   <button
                     type="button"
                     onClick={() => setShowPassword(!showPassword)}
-                    className="absolute right-3 top-[34px] text-[#707666] hover:text-[#2c3324] dark:hover:text-[#fefcf1] transition-colors"
+                    className="absolute right-3 top-[34px] text-[#565d4b] hover:text-[#2c3324] dark:hover:text-[#fefcf1] transition-colors"
                     tabIndex={-1}
                   >
                     {showPassword ? <EyeOff className="h-4 w-4" /> : <Eye className="h-4 w-4" />}

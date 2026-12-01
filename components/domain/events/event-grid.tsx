@@ -112,7 +112,7 @@ export function EventGrid({
 
         {/* Search Bar */}
         <div className="relative w-full md:w-80">
-          <Search className="absolute left-3.5 top-1/2 -translate-y-1/2 h-4 w-4 text-[#707666] dark:text-[#a3ab98]" />
+          <Search className="absolute left-3.5 top-1/2 -translate-y-1/2 h-4 w-4 text-[#565d4b] dark:text-[#a3ab98]" />
           <input
             type="text"
             placeholder="Search title, location, theme..."
@@ -130,7 +130,7 @@ export function EventGrid({
                 setSearchQuery('');
                 setCurrentPage(1);
               }}
-              className="absolute right-3 top-1/2 -translate-y-1/2 p-1 text-[#707666] dark:text-[#a3ab98] hover:text-[#2c3324] dark:hover:text-[#fefcf1] rounded-full hover:bg-black/5 dark:hover:bg-white/5 transition-colors"
+              className="absolute right-3 top-1/2 -translate-y-1/2 p-1 text-[#565d4b] dark:text-[#a3ab98] hover:text-[#2c3324] dark:hover:text-[#fefcf1] rounded-full hover:bg-black/5 dark:hover:bg-white/5 transition-colors"
             >
               <X className="h-3.5 w-3.5" />
             </button>
@@ -145,7 +145,7 @@ export function EventGrid({
           <h3 className="font-serif font-bold text-xl text-[#2c3324] dark:text-[#fefcf1]">
             No matching gatherings found
           </h3>
-          <p className="text-xs sm:text-sm text-[#707666] dark:text-[#a3ab98] max-w-md mx-auto">
+          <p className="text-xs sm:text-sm text-[#565d4b] dark:text-[#a3ab98] max-w-md mx-auto">
             We couldn&apos;t find any events matching &ldquo;{searchQuery}&rdquo;. Try clearing your search or selecting a different filter.
           </p>
           <button

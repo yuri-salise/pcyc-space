@@ -14,12 +14,11 @@ import {
   HandsClapping,
   Quotes,
 } from '@phosphor-icons/react/dist/ssr';
-import { Button } from '@/components/ui/button';
+import { Button, buttonClass } from '@/components/ui/button';
 import { EventGrid } from '@/components/domain/events/event-grid';
 import { ProductGrid } from '@/components/domain/merch/product-grid';
 import { ScrollReveal, StaggerContainer, StaggerItem } from '@/components/ui/scroll-reveal';
 import { InteractiveCard } from '@/components/ui/interactive-card';
-import { Marquee } from '@/components/ui/marquee';
 import { HeroEmblemShowcase } from '@/components/home/hero-emblem-showcase';
 import {
   getCachedPublishedEvents,
@@ -28,7 +27,8 @@ import {
   getCachedYouthAndFriendsCount,
 } from '@/lib/db/queries/cached';
 
-import { HeroGlow } from '@/components/ui/hero-glow';
+import { PageHero } from '@/components/layout/page-hero';
+import { ScriptureRotator } from '@/components/ui/scripture-rotator';
 import { AnimatedCounter } from '@/components/ui/animated-counter';
 
 export const metadata = {
@@ -48,95 +48,28 @@ export default async function HomePage() {
   const featuredEvents = allEvents.slice(0, 3);
   const featuredProducts = allProducts.slice(0, 4);
 
-  const marqueeItems = [
-    { text: 'Let no man despise thy youth', ref: '1 Timothy 4:12' },
-    { text: 'Remember now thy Creator in the days of thy youth', ref: 'Ecclesiastes 12:1' },
-    { text: 'Brethren dwelling together in unity', ref: 'Psalm 133:1' },
-    { text: 'Iron sharpeneth iron; so a friend sharpeneth a friend', ref: 'Proverbs 27:17' },
-    { text: 'Luzon • Visayas • Mindanao Ecclesias', ref: 'Nationwide Circle' },
-  ];
-
   return (
     <div className="flex flex-col w-full overflow-hidden">
-      {/* 1. HERO SECTION (Asymmetric Split with Dynamic Atmospheric Glow & 3D Showcase) */}
-      <section className="relative overflow-hidden bg-cream py-20 sm:py-28 lg:py-36">
-        <HeroGlow />
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-center">
-            
-            {/* Left Hero Content */}
-            <div className="lg:col-span-6 space-y-8 text-left">
-              <ScrollReveal>
-                <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#e0a861]/15 border border-[#e0a861]/35 text-xs font-bold text-[#9a6423] dark:text-[#f0be7c] shadow-xs">
-                  <span className="relative flex h-2 w-2">
-                    <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-[#e0a861] opacity-75"></span>
-                    <span className="relative inline-flex rounded-full h-2 w-2 bg-[#e0a861]"></span>
-                  </span>
-                  <span>Philippine Christadelphian Youth Ministry</span>
-                </div>
-              </ScrollReveal>
+      <PageHero
+        eyebrow="Philippine Christadelphian Youth Circle"
+        title="United in Faith."
+        accent="Growing in Christ."
+        description="The digital home of the Philippine Christadelphian Youth Circle. Connecting brothers, sisters, and friends across nationwide ecclesias for Bible camps, fellowship, and faith."
+        actions={
+          <>
+            <Link href="/events" className={buttonClass({ variant: 'secondary', size: 'lg' })}>
+              <Calendar weight="bold" className="h-5 w-5" />
+              Explore Youth Camps
+            </Link>
+            <Link href="/about" className={buttonClass({ variant: 'outline', size: 'lg' })}>
+              About Our Faith
+            </Link>
+          </>
+        }
+        aside={<HeroEmblemShowcase />}
+      />
 
-              <ScrollReveal delay={0.1}>
-                <h1 className="font-serif text-5xl sm:text-6xl lg:text-7xl font-semibold tracking-tight text-[#2c3324] dark:text-[#fefcf1] leading-[1.05]">
-                  United in Faith.<br />
-                  <span className="text-[#e0a861] italic shimmer-text">Growing</span> in Christ.
-                </h1>
-              </ScrollReveal>
-
-              <ScrollReveal delay={0.2}>
-                <p className="text-lg sm:text-xl text-[#5a634e] dark:text-[#a3ab98] max-w-lg leading-relaxed">
-                  The digital home of the Philippine Christadelphian Youth Circle. Connecting brothers, sisters, and friends across nationwide ecclesias for Bible camps, fellowship, and faith.
-                </p>
-              </ScrollReveal>
-
-              <ScrollReveal delay={0.3}>
-                <div className="flex flex-col sm:flex-row items-start gap-4 pt-2">
-                  <Link href="/events" className="w-full sm:w-auto">
-                    <Button variant="primary" size="lg" className="w-full sm:w-auto gap-2.5 bg-[#2c3324] hover:bg-[#3d4632] text-white dark:bg-[#e0a861] dark:hover:bg-[#ca914a] dark:text-[#131710] shadow-md hover:shadow-xl hover:scale-[1.02] transition-all rounded-2xl px-7">
-                      <Calendar weight="bold" className="h-5 w-5" />
-                      <span>Explore Youth Camps</span>
-                    </Button>
-                  </Link>
-                  <Link href="/merch" className="w-full sm:w-auto">
-                    <Button
-                      variant="outline"
-                      size="lg"
-                      className="w-full sm:w-auto gap-2.5 border-[#e6dfcb] hover:bg-[#f8f4e3] dark:border-[#323d2b] dark:hover:bg-[#1b2117] rounded-2xl px-7"
-                    >
-                      <Tote weight="bold" className="h-5 w-5" />
-                      <span>Browse Merch Store</span>
-                    </Button>
-                  </Link>
-                </div>
-              </ScrollReveal>
-            </div>
-
-            {/* Right Hero 3D Visual Showcase */}
-            <div className="lg:col-span-6 flex justify-center lg:justify-end">
-              <ScrollReveal delay={0.2} yOffset={30}>
-                <HeroEmblemShowcase />
-              </ScrollReveal>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* INFINITE SCRIPTURE & FELLOWSHIP MARQUEE RIBBON */}
-      <div className="bg-[#23291c] text-[#fefcf1] py-4 border-y border-[#3d4632] overflow-hidden relative z-10 shadow-inner">
-        <Marquee speed={40} className="[--gap:3rem]">
-          {marqueeItems.map((item, i) => (
-            <div key={i} className="flex items-center gap-3 text-xs sm:text-sm font-serif tracking-wide whitespace-nowrap">
-              <Sparkle weight="fill" className="h-3.5 w-3.5 text-[#e0a861] shrink-0" />
-              <span className="text-[#f8f4e3] italic">&ldquo;{item.text}&rdquo;</span>
-              <span className="text-[10px] font-sans font-bold uppercase tracking-wider text-[#e0a861] px-2 py-0.5 rounded-md bg-white/10">
-                {item.ref}
-              </span>
-            </div>
-          ))}
-        </Marquee>
-      </div>
-
-      {/* STATS SECTION (Glassmorphic Animated Counter Numbers) */}
+            {/* STATS SECTION (Glassmorphic Animated Counter Numbers) */}
       <section className="bg-[#2c3324] text-[#fefcf1] py-14 border-b border-[#3d4632] relative overflow-hidden">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
           <StaggerContainer className="grid grid-cols-1 md:grid-cols-3 gap-8 text-center divide-y md:divide-y-0 md:divide-x divide-[#3d4632]">
@@ -252,27 +185,8 @@ export default async function HomePage() {
               </StaggerItem>
             </div>
 
-            {/* Daily Scripture of Hope (Bonus Bento Feature) */}
             <StaggerItem className="lg:col-span-12">
-              <InteractiveCard className="rounded-3xl border border-[#e0a861]/40 bg-gradient-to-r from-[#2c3324] via-[#38432e] to-[#20271b] text-[#fefcf1] p-8 sm:p-10 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-6 shadow-xl">
-                <div className="flex items-start gap-4">
-                  <div className="h-12 w-12 rounded-2xl bg-[#e0a861]/20 flex items-center justify-center text-[#e0a861] shrink-0">
-                    <Quotes weight="fill" className="h-6 w-6" />
-                  </div>
-                  <div className="space-y-1">
-                    <span className="text-[11px] font-bold uppercase tracking-widest text-[#e0a861]">Scripture of Hope</span>
-                    <p className="font-serif text-lg sm:text-xl italic text-[#f8f4e3] leading-relaxed">
-                      &ldquo;Let no man despise thy youth; but be thou an example of the believers, in word, in conversation, in charity, in spirit, in faith, in purity.&rdquo;
-                    </p>
-                    <span className="text-xs text-[#e0a861] font-bold block pt-1">— 1 Timothy 4:12</span>
-                  </div>
-                </div>
-                <Link href="/about" className="shrink-0 w-full sm:w-auto flex justify-center sm:justify-end pt-2 sm:pt-0">
-                  <Button variant="outline" size="sm" className="rounded-full border-white/30 text-[#fefcf1] hover:bg-white/10 hover:text-white px-6 py-2">
-                    <span>Learn About Our Faith</span>
-                  </Button>
-                </Link>
-              </InteractiveCard>
+              <ScriptureRotator />
             </StaggerItem>
           </StaggerContainer>
         </div>

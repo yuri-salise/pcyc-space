@@ -87,7 +87,7 @@ export function ReceiptUploadModal({
               </span>
             </div>
             <div className="border-t border-[#e6dfcb]/80 dark:border-[#323d2b]/80 pt-2 flex items-center justify-between">
-              <span className="text-[#707666] dark:text-[#a3ab98]">{paymentSettings.platform} Account:</span>
+              <span className="text-[#565d4b] dark:text-[#a3ab98]">{paymentSettings.platform} Account:</span>
               <span className="font-mono font-bold text-[#2c3324] dark:text-[#fefcf1]">
                 {paymentSettings.accountNumber} ({paymentSettings.accountName})
               </span>
@@ -96,7 +96,7 @@ export function ReceiptUploadModal({
 
           <input type="hidden" name="paymentPlatform" value={paymentSettings.platform} />
           <div className="p-3 rounded-xl bg-white dark:bg-[#1b2117] border border-[#d3dec2] flex items-center justify-between text-xs">
-            <span className="text-[#707666] dark:text-[#a3ab98]">Payment Method:</span>
+            <span className="text-[#565d4b] dark:text-[#a3ab98]">Payment Method:</span>
             <span className="font-bold text-[#2c3324] dark:text-[#fefcf1]">
               {paymentSettings.platform} ({paymentSettings.accountNumber})
             </span>

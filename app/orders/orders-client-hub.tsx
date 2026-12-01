@@ -216,7 +216,7 @@ export function OrdersClientHub({ initialOrders, userReviews, paymentSettings }:
                 ? 'No merchandise orders yet'
                 : `No ${activeTab.toLowerCase().replace('_', ' ')} orders`}
             </h3>
-            <p className="text-xs sm:text-sm text-[#707666] dark:text-[#a3ab98] leading-relaxed">
+            <p className="text-xs sm:text-sm text-[#565d4b] dark:text-[#a3ab98] leading-relaxed">
               {activeTab === 'ALL'
                 ? 'Explore the PCYC Merch Catalog to support our annual youth camps and wear the message of hope!'
                 : 'You have no orders currently in this status.'}

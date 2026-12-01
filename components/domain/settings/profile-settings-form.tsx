@@ -55,7 +55,7 @@ export function ProfileSettingsForm({ profile, ecclesias }: ProfileSettingsFormP
           <h3 className="font-serif font-bold text-base text-[#2c3324] dark:text-[#fefcf1]">
             {profile.firstName} {profile.lastName}
           </h3>
-          <p className="text-xs text-[#707666] dark:text-[#a3ab98] flex items-center gap-1.5">
+          <p className="text-xs text-[#565d4b] dark:text-[#a3ab98] flex items-center gap-1.5">
             <Mail className="h-3.5 w-3.5" />
             <span>{profile.email}</span>
           </p>
@@ -180,7 +180,7 @@ export function ProfileSettingsForm({ profile, ecclesias }: ProfileSettingsFormP
             Christadelphian Ecclesia
           </label>
           <div className="relative">
-            <Church className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-[#707666] dark:text-[#a3ab98]" />
+            <Church className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-[#565d4b] dark:text-[#a3ab98]" />
             <select
               id="ecclesia"
               name="ecclesia"
@@ -210,7 +210,7 @@ export function ProfileSettingsForm({ profile, ecclesias }: ProfileSettingsFormP
             Baptism Date {isBaptized && <span className="text-rose-500">*</span>}
           </label>
           <div className="relative">
-            <Calendar className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-[#707666] dark:text-[#a3ab98]" />
+            <Calendar className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-[#565d4b] dark:text-[#a3ab98]" />
             <input
               id="baptismDate"
               name="baptismDate"
@@ -235,17 +235,17 @@ export function ProfileSettingsForm({ profile, ecclesias }: ProfileSettingsFormP
           Contact Mobile Number
         </label>
         <div className="relative">
-          <Phone className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-[#707666] dark:text-[#a3ab98]" />
+          <Phone className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-[#565d4b] dark:text-[#a3ab98]" />
           <input
             id="phoneNumber"
             name="phoneNumber"
             type="tel"
             placeholder="e.g. 09123456789 or +639123456789"
             defaultValue={profile.phoneNumber || ''}
-            className="w-full pl-9 pr-4 py-2 text-sm rounded-xl border border-[#e6dfcb] dark:border-[#323d2b] bg-white dark:bg-[#1b2117] text-[#2c3324] dark:text-[#fefcf1] placeholder:text-[#8a9180] focus:outline-none focus:ring-2 focus:ring-[#2c3324]/20 dark:focus:ring-[#e0a861]/30 focus:border-[#2c3324] dark:focus:border-[#e0a861]"
+            className="w-full pl-9 pr-4 py-2 text-sm rounded-xl border border-[#e6dfcb] dark:border-[#323d2b] bg-white dark:bg-[#1b2117] text-[#2c3324] dark:text-[#fefcf1] placeholder:text-[#6b7261] focus:outline-none focus:ring-2 focus:ring-[#2c3324]/20 dark:focus:ring-[#e0a861]/30 focus:border-[#2c3324] dark:focus:border-[#e0a861]"
           />
         </div>
-        <p className="text-[11px] text-[#707666] dark:text-[#a3ab98]">
+        <p className="text-[11px] text-[#565d4b] dark:text-[#a3ab98]">
           This phone number will be pre-filled automatically when you order merchandise or register for youth camps.
         </p>
         {state.fieldErrors?.phoneNumber && (

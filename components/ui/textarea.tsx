@@ -29,7 +29,7 @@ export const Textarea = forwardRef<HTMLTextAreaElement, TextareaProps>(
           required={required}
           className={cn(
             'flex min-h-[100px] w-full rounded-xl border border-[#e6dfcb] dark:border-[#323d2b] bg-white dark:bg-[#1b2117] px-3.5 py-2.5 text-sm text-[#2c3324] dark:text-[#fefcf1]',
-            'placeholder:text-[#8a9180] dark:placeholder:text-[#6e7564] transition-colors',
+            'placeholder:text-[#6b7261] dark:placeholder:text-[#6e7564] transition-colors',
             'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#e0a861] focus-visible:border-transparent',
             'disabled:cursor-not-allowed disabled:opacity-50',
             error && 'border-[#c0392b] dark:border-[#ef5350] focus-visible:ring-[#c0392b]',
@@ -51,7 +51,7 @@ export const Textarea = forwardRef<HTMLTextAreaElement, TextareaProps>(
           </p>
         )}
         {!error && helperText && (
-          <p id={`${textareaId}-helper`} className="text-xs text-[#707666] dark:text-[#a3ab98]">
+          <p id={`${textareaId}-helper`} className="text-xs text-[#565d4b] dark:text-[#a3ab98]">
             {helperText}
           </p>
         )}

@@ -87,15 +87,15 @@ export function EventRegistrationBox({
         <CardContent className="p-6 space-y-4 text-xs text-[#505748] dark:text-[#a3ab98]">
           <div className="p-4 rounded-xl bg-white dark:bg-[#1b2117] border border-[#d3dec2] space-y-2.5">
             <div className="flex justify-between items-center">
-              <span className="text-[#707666] dark:text-[#a3ab98]">Attendee:</span>
+              <span className="text-[#565d4b] dark:text-[#a3ab98]">Attendee:</span>
               <strong className="text-[#2c3324] dark:text-[#fefcf1]">{user?.firstName} {user?.lastName}</strong>
             </div>
             <div className="flex justify-between items-center border-t border-[#f0f4eb] pt-2">
-              <span className="text-[#707666] dark:text-[#a3ab98]">Registration Fee:</span>
+              <span className="text-[#565d4b] dark:text-[#a3ab98]">Registration Fee:</span>
               <span className="font-bold text-[#2c3324] dark:text-[#fefcf1]">{isFree ? 'Free Admission' : formatPHP(feeNum)}</span>
             </div>
             <div className="flex justify-between items-center border-t border-[#f0f4eb] pt-2">
-              <span className="text-[#707666] dark:text-[#a3ab98]">Payment Method:</span>
+              <span className="text-[#565d4b] dark:text-[#a3ab98]">Payment Method:</span>
               <Badge variant={isGcashPending ? 'gold' : 'success'} size="sm">
                   {isFree
                     ? 'Free'
@@ -246,7 +246,7 @@ export function EventRegistrationBox({
                     <QrCode className="h-4 w-4 text-[#e0a861]" />
                     <span>Pay via {paymentSettings.platform}</span>
                   </div>
-                  <p className="text-[11px] text-[#707666] dark:text-[#a3ab98] mt-0.5">
+                  <p className="text-[11px] text-[#565d4b] dark:text-[#a3ab98] mt-0.5">
                     Fast-track confirmation by uploading screenshot receipt.
                   </p>
                 </button>
@@ -264,7 +264,7 @@ export function EventRegistrationBox({
                     <Building2 className="h-4 w-4 text-[#e0a861]" />
                     <span>Pay at Venue Desk</span>
                   </div>
-                  <p className="text-[11px] text-[#707666] dark:text-[#a3ab98] mt-0.5">
+                  <p className="text-[11px] text-[#565d4b] dark:text-[#a3ab98] mt-0.5">
                     Settle registration fee upon arrival on Day 1.
                   </p>
                 </button>
@@ -287,7 +287,7 @@ export function EventRegistrationBox({
                     </div>
                   )}
 
-                  <div className="p-2.5 rounded-lg bg-white dark:bg-[#1b2117] border border-[#e6dfcb] dark:border-[#323d2b] text-[11px] text-[#707666] dark:text-[#a3ab98]">
+                  <div className="p-2.5 rounded-lg bg-white dark:bg-[#1b2117] border border-[#e6dfcb] dark:border-[#323d2b] text-[11px] text-[#565d4b] dark:text-[#a3ab98]">
                     Please send exact registration fee <strong>{formatPHP(feeNum)}</strong> and provide reference details below.
                   </div>
 

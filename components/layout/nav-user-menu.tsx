@@ -66,12 +66,12 @@ export function NavUserMenu({ profile }: NavUserMenuProps) {
           <span className="text-xs font-bold text-[#2c3324] dark:text-[#fefcf1] leading-tight">
             {prefix} {profile.firstName}
           </span>
-          <span className="text-[10px] text-[#707666] dark:text-[#a3ab98] leading-tight">
+          <span className="text-[10px] text-[#565d4b] dark:text-[#a3ab98] leading-tight">
             {profile.ecclesia || 'PCYC Member'}
           </span>
         </div>
         <ChevronDown
-          className={`h-4 w-4 text-[#707666] dark:text-[#a3ab98] transition-transform duration-200 ${
+          className={`h-4 w-4 text-[#565d4b] dark:text-[#a3ab98] transition-transform duration-200 ${
             isOpen ? 'rotate-180' : ''
           }`}
         />
@@ -84,7 +84,7 @@ export function NavUserMenu({ profile }: NavUserMenuProps) {
             <p className="text-xs font-bold text-[#2c3324] dark:text-[#fefcf1]">
               {profile.firstName} {profile.lastName}
             </p>
-            <p className="text-[11px] text-[#707666] dark:text-[#a3ab98] truncate">{profile.email}</p>
+            <p className="text-[11px] text-[#565d4b] dark:text-[#a3ab98] truncate">{profile.email}</p>
             {isAdmin && (
               <div className="mt-1.5">
                 <Badge variant="forest" size="sm">

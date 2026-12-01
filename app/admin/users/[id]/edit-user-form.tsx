@@ -183,7 +183,7 @@ export function EditUserForm({ user, ecclesiasList }: EditUserFormProps) {
                 type="email"
                 value={user.email}
                 disabled
-                className="h-10 bg-gray-100 dark:bg-gray-800 text-[#707666] cursor-not-allowed"
+                className="h-10 bg-gray-100 dark:bg-gray-800 text-[#565d4b] cursor-not-allowed"
               />
             </div>
           </div>

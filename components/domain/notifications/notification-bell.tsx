@@ -161,11 +161,11 @@ export function NotificationBell({ initialNotifications, initialUnreadCount }: N
             <div className="max-h-80 overflow-y-auto divide-y divide-[#f4efe0] dark:divide-[#252e1f]">
               {notifications.length === 0 ? (
                 <div className="p-8 text-center space-y-2">
-                  <Bell weight="duotone" className="h-8 w-8 text-[#707666] dark:text-[#a3ab98] mx-auto opacity-50" />
+                  <Bell weight="duotone" className="h-8 w-8 text-[#565d4b] dark:text-[#a3ab98] mx-auto opacity-50" />
                   <p className="text-xs font-semibold text-[#2c3324] dark:text-[#fefcf1]">
                     No notifications
                   </p>
-                  <p className="text-[11px] text-[#707666] dark:text-[#a3ab98]">
+                  <p className="text-[11px] text-[#565d4b] dark:text-[#a3ab98]">
                     You&apos;re completely up to date.
                   </p>
                 </div>
@@ -198,7 +198,7 @@ export function NotificationBell({ initialNotifications, initialUnreadCount }: N
                         {item.message}
                       </p>
                       <div className="flex items-center justify-between mt-2">
-                        <span className="text-[10px] text-[#707666] dark:text-[#8a9180]">
+                        <span className="text-[10px] text-[#565d4b] dark:text-[#8a9180]">
                           {formatTimeAgo(item.createdAt)}
                         </span>
                         {item.linkUrl && (

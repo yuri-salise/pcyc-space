@@ -281,7 +281,7 @@ export function AdminOrdersList({ orders, paymentSettings }: AdminOrdersListProp
         </div>
 
         <div className="relative w-full sm:w-64">
-          <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-3.5 w-3.5 text-[#707666] dark:text-[#a3ab98]" />
+          <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-3.5 w-3.5 text-[#565d4b] dark:text-[#a3ab98]" />
           <input
             type="text"
             placeholder="Search orders, ref, name..."
@@ -411,7 +411,7 @@ export function AdminOrdersList({ orders, paymentSettings }: AdminOrdersListProp
               <p className="text-sm font-semibold text-[#2c3324] dark:text-[#fefcf1]">
                 {searchQuery ? 'No orders match your search criteria' : 'No orders in this category'}
               </p>
-              <p className="text-xs text-[#707666] dark:text-[#a3ab98]">
+              <p className="text-xs text-[#565d4b] dark:text-[#a3ab98]">
                 {searchQuery ? 'Try modifying your search keywords.' : 'Orders submitted by members will appear here.'}
               </p>
             </div>
@@ -461,7 +461,7 @@ export function AdminOrdersList({ orders, paymentSettings }: AdminOrdersListProp
                           </Badge>
                         </div>
 
-                        <div className="flex items-center gap-3 text-xs text-[#707666] dark:text-[#a3ab98]">
+                        <div className="flex items-center gap-3 text-xs text-[#565d4b] dark:text-[#a3ab98]">
                           <span>Placed on: {formatDate(ord.createdAt)}</span>
                           <span>•</span>
                           <PriceTag price={ord.totalAmount} />
@@ -486,7 +486,7 @@ export function AdminOrdersList({ orders, paymentSettings }: AdminOrdersListProp
                           <div className="text-sm font-serif font-bold text-[#2c3324] dark:text-[#fefcf1]">
                             {logistics.recipientName}
                           </div>
-                          <div className="text-[11px] text-[#707666] dark:text-[#a3ab98]">
+                          <div className="text-[11px] text-[#565d4b] dark:text-[#a3ab98]">
                             Phone / {paymentSettings.platform}: <span className="font-mono font-semibold">{logistics.contactNumber}</span>
                           </div>
                         </div>
@@ -514,7 +514,7 @@ export function AdminOrdersList({ orders, paymentSettings }: AdminOrdersListProp
                             <span>{logistics.locationLabel}</span>
                           </div>
                           {logistics.notes && (
-                            <div className="text-[10px] text-[#707666] dark:text-[#a3ab98] italic pt-1">
+                            <div className="text-[10px] text-[#565d4b] dark:text-[#a3ab98] italic pt-1">
                               Note: &ldquo;{logistics.notes}&rdquo;
                             </div>
                           )}
@@ -577,7 +577,7 @@ export function AdminOrdersList({ orders, paymentSettings }: AdminOrdersListProp
                                 </div>
                               )}
 
-                              <div className="text-[11px] text-[#707666] dark:text-[#a3ab98]">
+                              <div className="text-[11px] text-[#565d4b] dark:text-[#a3ab98]">
                                 Amount Claimed: <strong className="font-mono text-[#2c3324] dark:text-[#fefcf1]">{formatCurrency(Number(receipt.amountPaid || ord.totalAmount))}</strong>
                               </div>
                             </div>
@@ -712,7 +712,7 @@ export function AdminOrdersList({ orders, paymentSettings }: AdminOrdersListProp
                 {/* Meta details */}
                 <div className="p-4 rounded-xl bg-[#f8f4e3] dark:bg-[#252e1f] border border-[#e6dfcb] dark:border-[#323d2b] space-y-3">
                   <div>
-                    <span className="text-[10px] uppercase font-bold text-[#707666] dark:text-[#a3ab98] tracking-wider block">
+                    <span className="text-[10px] uppercase font-bold text-[#565d4b] dark:text-[#a3ab98] tracking-wider block">
                       Transaction Ref Number
                     </span>
                     <div className="flex items-center justify-between gap-2 mt-0.5">
@@ -723,7 +723,7 @@ export function AdminOrdersList({ orders, paymentSettings }: AdminOrdersListProp
                         <button
                           type="button"
                           onClick={() => copyToClipboard(selectedReceiptOrder.receipt?.referenceNumber || '')}
-                          className="p-1 rounded-md hover:bg-black/10 dark:hover:bg-white/10 text-[#707666] dark:text-[#a3ab98] transition-colors"
+                          className="p-1 rounded-md hover:bg-black/10 dark:hover:bg-white/10 text-[#565d4b] dark:text-[#a3ab98] transition-colors"
                           title="Copy reference number"
                         >
                           {copiedRef ? <Check className="h-4 w-4 text-green-600" /> : <Copy className="h-4 w-4" />}
@@ -734,19 +734,19 @@ export function AdminOrdersList({ orders, paymentSettings }: AdminOrdersListProp
 
                   <div className="grid grid-cols-2 gap-2 pt-2 border-t border-[#e6dfcb] dark:border-[#323d2b]">
                     <div>
-                      <span className="text-[10px] text-[#707666] dark:text-[#a3ab98] block">Amount Paid</span>
+                      <span className="text-[10px] text-[#565d4b] dark:text-[#a3ab98] block">Amount Paid</span>
                       <span className="font-mono font-bold text-sm text-[#2c3324] dark:text-[#fefcf1]">
                         {formatCurrency(Number(selectedReceiptOrder.receipt.amountPaid || selectedReceiptOrder.totalAmount))}
                       </span>
                     </div>
                     <div>
-                      <span className="text-[10px] text-[#707666] dark:text-[#a3ab98] block">Payment Channel</span>
+                      <span className="text-[10px] text-[#565d4b] dark:text-[#a3ab98] block">Payment Channel</span>
                       <span className="font-semibold text-[#2c3324] dark:text-[#fefcf1]">{paymentSettings.platform}</span>
                     </div>
                   </div>
 
                   <div className="pt-2 border-t border-[#e6dfcb] dark:border-[#323d2b] flex items-center justify-between">
-                    <span className="text-[10px] text-[#707666] dark:text-[#a3ab98]">Current Status:</span>
+                    <span className="text-[10px] text-[#565d4b] dark:text-[#a3ab98]">Current Status:</span>
                     <Badge
                       variant={
                         selectedReceiptOrder.receipt.verificationStatus === 'APPROVED'
@@ -791,7 +791,7 @@ export function AdminOrdersList({ orders, paymentSettings }: AdminOrdersListProp
 
                     {/* Reject Action with Reason */}
                     <div className="pt-3 border-t border-[#e6dfcb] dark:border-[#323d2b] space-y-2">
-                      <label className="text-[10px] font-semibold text-[#707666] dark:text-[#a3ab98] block">
+                      <label className="text-[10px] font-semibold text-[#565d4b] dark:text-[#a3ab98] block">
                         Rejection Reason (Sent to Member):
                       </label>
                       <div className="flex flex-wrap gap-1">
@@ -804,7 +804,7 @@ export function AdminOrdersList({ orders, paymentSettings }: AdminOrdersListProp
                             key={preset}
                             type="button"
                             onClick={() => setRejectionReason(preset)}
-                            className="text-[9px] px-2 py-0.5 rounded bg-[#f8f4e3] dark:bg-[#252e1f] text-[#707666] dark:text-[#a3ab98] hover:text-[#2c3324] border border-[#e6dfcb] dark:border-[#323d2b]"
+                            className="text-[9px] px-2 py-0.5 rounded bg-[#f8f4e3] dark:bg-[#252e1f] text-[#565d4b] dark:text-[#a3ab98] hover:text-[#2c3324] border border-[#e6dfcb] dark:border-[#323d2b]"
                           >
                             {preset}
                           </button>

@@ -44,7 +44,7 @@ export function AccordionItem({
             )}
           </div>
           {subtitle && (
-            <p className="text-xs sm:text-sm text-[#707666] dark:text-[#a3ab98] leading-relaxed">
+            <p className="text-xs sm:text-sm text-[#565d4b] dark:text-[#a3ab98] leading-relaxed">
               {subtitle}
             </p>
           )}

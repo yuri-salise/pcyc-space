@@ -88,7 +88,7 @@ export function ThemeSelector() {
               <h4 className="font-serif font-bold text-sm text-[#2c3324] dark:text-[#fefcf1]">
                 {opt.title}
               </h4>
-              <p className="text-xs text-[#707666] dark:text-[#a3ab98] leading-relaxed">
+              <p className="text-xs text-[#565d4b] dark:text-[#a3ab98] leading-relaxed">
                 {opt.description}
               </p>
             </div>

@@ -52,7 +52,7 @@ export function SettingsClientView({ profile, ecclesias }: SettingsClientViewPro
           <h3 className="font-serif font-bold text-base text-[#2c3324] dark:text-[#fefcf1]">
             Account Settings
           </h3>
-          <p className="text-xs text-[#707666] dark:text-[#a3ab98]">
+          <p className="text-xs text-[#565d4b] dark:text-[#a3ab98]">
             Manage your personal details and app preferences
           </p>
         </div>
@@ -87,7 +87,7 @@ export function SettingsClientView({ profile, ecclesias }: SettingsClientViewPro
                     <span className="block text-xs sm:text-sm font-bold leading-tight">
                       {tab.label}
                     </span>
-                    <span className="hidden sm:block text-[11px] text-[#707666] dark:text-[#a3ab98] leading-tight">
+                    <span className="hidden sm:block text-[11px] text-[#565d4b] dark:text-[#a3ab98] leading-tight">
                       {tab.description}
                     </span>
                   </div>
@@ -97,7 +97,7 @@ export function SettingsClientView({ profile, ecclesias }: SettingsClientViewPro
                   className={`h-4 w-4 transition-transform ${
                     isActive
                       ? 'text-[#e0a861] translate-x-0.5'
-                      : 'text-[#707666] dark:text-[#a3ab98] opacity-50'
+                      : 'text-[#565d4b] dark:text-[#a3ab98] opacity-50'
                   }`}
                 />
               </button>
@@ -112,7 +112,7 @@ export function SettingsClientView({ profile, ecclesias }: SettingsClientViewPro
           <h2 className="font-serif font-bold text-xl sm:text-2xl text-[#2c3324] dark:text-[#fefcf1]">
             {tabs.find((t) => t.id === activeTab)?.label}
           </h2>
-          <p className="text-xs sm:text-sm text-[#707666] dark:text-[#a3ab98]">
+          <p className="text-xs sm:text-sm text-[#565d4b] dark:text-[#a3ab98]">
             {tabs.find((t) => t.id === activeTab)?.description}
           </p>
         </div>

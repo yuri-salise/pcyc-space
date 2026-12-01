@@ -4,11 +4,11 @@ import { Button } from '@/components/ui/button';
 import { getCachedDisplayedEcclesias } from '@/lib/db/queries/cached';
 import { EcclesiasInteractiveMap } from '@/components/domain/ecclesias/ecclesias-interactive-map';
 import { AboutHeritageTimeline } from '@/components/about/about-heritage-timeline';
-import { BookOpen, Heart, Users, ShieldCheck, Crown, Sparkle, EnvelopeSimple, ArrowRight } from '@phosphor-icons/react/dist/ssr';
+import { BookOpen, Heart, Users, ShieldCheck, Crown, EnvelopeSimple, ArrowRight } from '@phosphor-icons/react/dist/ssr';
 import { ScrollReveal, StaggerContainer, StaggerItem } from '@/components/ui/scroll-reveal';
 import { InteractiveCard } from '@/components/ui/interactive-card';
 
-import { HeroGlow } from '@/components/ui/hero-glow';
+import { PageHero } from '@/components/layout/page-hero';
 
 export const metadata = {
   title: 'About PCYC & History',
@@ -21,25 +21,13 @@ export default async function AboutPage() {
 
   return (
     <div className="flex flex-col w-full overflow-hidden">
-      {/* 1. CUSTOM EDITORIAL HERO */}
-      <section className="relative overflow-hidden bg-[#2c3324] text-[#fefcf1] py-28 sm:py-36 lg:py-44">
-        <HeroGlow />
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-          <ScrollReveal className="max-w-4xl space-y-8">
-            <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#e0a861]/20 border border-[#e0a861]/40 text-xs font-bold text-[#e0a861]">
-              <Sparkle weight="fill" className="h-3.5 w-3.5" />
-              <span>Our Identity, Heritage & Mission</span>
-            </div>
-            <h1 className="font-serif text-5xl sm:text-6xl lg:text-7xl font-semibold leading-[1.08] tracking-tight">
-              A Brotherhood <br className="hidden sm:block" />
-              <span className="text-[#e0a861] italic shimmer-text">Built on the Word.</span>
-            </h1>
-            <p className="text-lg sm:text-xl text-[#f8f4e3]/85 max-w-2xl leading-relaxed font-light">
-              We are a united fellowship of believers across the Philippine archipelago, dedicated to studying God&rsquo;s Word, living the teachings of Christ, and waiting for the promised Kingdom of God.
-            </p>
-          </ScrollReveal>
-        </div>
-      </section>
+      <PageHero
+        tone="forest"
+        eyebrow="Our identity, heritage and mission"
+        title="A Brotherhood"
+        accent="Built on the Word."
+        description="We are a united fellowship of believers across the Philippine archipelago, dedicated to studying God’s Word, living the teachings of Christ, and waiting for the promised Kingdom of God."
+      />
 
       {/* 2. WHO ARE THE CHRISTADELPHIANS & CORE DOCTRINES (Asymmetric 3D Grid) */}
       <section className="py-28 bg-cream">
@@ -63,7 +51,7 @@ export default async function AboutPage() {
                   community with no paid clergy, centralized human hierarchy, or complex creeds, patterned after the
                   first-century ecclesias described in the New Testament.
                 </p>
-                <p className="text-sm text-[#707666] dark:text-[#a3ab98]">
+                <p className="text-sm text-[#565d4b] dark:text-[#a3ab98]">
                   Every Sunday, baptized brethren assemble for the Breaking of Bread memorial service to remember our Lord&rsquo;s sacrifice, followed by youth Sunday school, classes, and uplifting fellowship.
                 </p>
                 <div className="pt-4 flex items-center gap-4">
@@ -90,8 +78,8 @@ export default async function AboutPage() {
                     <h3 className="font-serif font-bold text-xl text-[#2c3324] dark:text-[#fefcf1]">
                       Authority of Scripture
                     </h3>
-                    <p className="text-xs sm:text-sm text-[#707666] dark:text-[#a3ab98] leading-relaxed">
-                      The 66 books of the Holy Bible are the inspired, inerrant Word of God, able to make us wise unto salvation through faith in Christ Jesus (2 Timothy 3:16).
+                    <p className="text-xs sm:text-sm text-[#565d4b] dark:text-[#a3ab98] leading-relaxed">
+                      The 66 books of the Holy Bible are the inspired, inerrant Word of God, able to make us wise unto salvation through faith in Christ Jesus (2 Timothy 3:15-17).
                     </p>
                   </InteractiveCard>
                 </StaggerItem>
@@ -105,7 +93,7 @@ export default async function AboutPage() {
                     <h3 className="font-serif font-bold text-xl text-[#2c3324] dark:text-[#fefcf1]">
                       The Hope of Israel
                     </h3>
-                    <p className="text-xs sm:text-sm text-[#707666] dark:text-[#a3ab98] leading-relaxed">
+                    <p className="text-xs sm:text-sm text-[#565d4b] dark:text-[#a3ab98] leading-relaxed">
                       God will fulfill His promises made to Abraham and David by sending Jesus Christ back to Earth to establish the literal Kingdom of God from Jerusalem (Acts 1:11).
                     </p>
                   </InteractiveCard>
@@ -120,7 +108,7 @@ export default async function AboutPage() {
                     <h3 className="font-serif font-bold text-xl text-[#2c3324] dark:text-[#fefcf1]">
                       Immersion Baptism
                     </h3>
-                    <p className="text-xs sm:text-sm text-[#707666] dark:text-[#a3ab98] leading-relaxed">
+                    <p className="text-xs sm:text-sm text-[#565d4b] dark:text-[#a3ab98] leading-relaxed">
                       Full immersion in water upon sincere confession of the Gospel of the Kingdom and the name of Jesus Christ, uniting the believer with the seed of Abraham (Galatians 3:27-29).
                     </p>
                   </InteractiveCard>
@@ -135,7 +123,7 @@ export default async function AboutPage() {
                     <h3 className="font-serif font-bold text-xl text-[#2c3324] dark:text-[#fefcf1]">
                       Resurrection & Immortality
                     </h3>
-                    <p className="text-xs sm:text-sm text-[#707666] dark:text-[#a3ab98] leading-relaxed">
+                    <p className="text-xs sm:text-sm text-[#565d4b] dark:text-[#a3ab98] leading-relaxed">
                       Death is a deep unconscious sleep until the resurrection at Christ&rsquo;s return, when the faithful are granted eternal life and immortality in God&rsquo;s Kingdom (1 Cor. 15).
                     </p>
                   </InteractiveCard>
@@ -178,7 +166,7 @@ export default async function AboutPage() {
             <h2 className="font-serif text-4xl sm:text-5xl font-bold text-[#2c3324] dark:text-[#fefcf1]">
               Philippine Ecclesia Directory
             </h2>
-            <p className="text-base sm:text-lg text-[#707666] dark:text-[#a3ab98]">
+            <p className="text-base sm:text-lg text-[#565d4b] dark:text-[#a3ab98]">
               Explore active Christadelphian gathering places pinned across Luzon, Visayas, and Mindanao. Zoom into your province, search by city, or select any gathering to view meeting times and addresses.
             </p>
           </ScrollReveal>

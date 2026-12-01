@@ -225,7 +225,7 @@ export function AdminUsersList({
           <div className="grid grid-cols-2 sm:grid-cols-4 gap-2 pt-2 border-t border-[#e6dfcb]/60 dark:border-[#323d2b]/60 text-xs">
             {/* Role Filter */}
             <div>
-              <label className="block text-[11px] font-semibold text-[#707666] dark:text-[#a3ab98] mb-1">
+              <label className="block text-[11px] font-semibold text-[#565d4b] dark:text-[#a3ab98] mb-1">
                 Role Filter
               </label>
               <select
@@ -245,7 +245,7 @@ export function AdminUsersList({
 
             {/* Designation Filter */}
             <div>
-              <label className="block text-[11px] font-semibold text-[#707666] dark:text-[#a3ab98] mb-1">
+              <label className="block text-[11px] font-semibold text-[#565d4b] dark:text-[#a3ab98] mb-1">
                 Designation
               </label>
               <select
@@ -265,7 +265,7 @@ export function AdminUsersList({
 
             {/* Ecclesia Filter */}
             <div>
-              <label className="block text-[11px] font-semibold text-[#707666] dark:text-[#a3ab98] mb-1">
+              <label className="block text-[11px] font-semibold text-[#565d4b] dark:text-[#a3ab98] mb-1">
                 Ecclesia
               </label>
               <select
@@ -287,7 +287,7 @@ export function AdminUsersList({
 
             {/* Status Filter */}
             <div>
-              <label className="block text-[11px] font-semibold text-[#707666] dark:text-[#a3ab98] mb-1">
+              <label className="block text-[11px] font-semibold text-[#565d4b] dark:text-[#a3ab98] mb-1">
                 Account Status
               </label>
               <select
@@ -313,7 +313,7 @@ export function AdminUsersList({
         <div className="overflow-x-auto">
           <table className="w-full text-left border-collapse text-xs sm:text-sm">
             <thead>
-              <tr className="bg-[#f8f4e3] dark:bg-[#161c12] border-b border-[#e6dfcb] dark:border-[#323d2b] text-[#707666] dark:text-[#a3ab98] font-semibold">
+              <tr className="bg-[#f8f4e3] dark:bg-[#161c12] border-b border-[#e6dfcb] dark:border-[#323d2b] text-[#565d4b] dark:text-[#a3ab98] font-semibold">
                 <th className="py-3 px-4">Member Name</th>
                 <th className="py-3 px-4">Designation</th>
                 <th className="py-3 px-4">Ecclesia</th>
@@ -326,7 +326,7 @@ export function AdminUsersList({
             <tbody className="divide-y divide-[#e6dfcb]/60 dark:divide-[#323d2b]/60">
               {initialUsers.length === 0 ? (
                 <tr>
-                  <td colSpan={7} className="text-center py-12 text-[#707666] dark:text-[#a3ab98]">
+                  <td colSpan={7} className="text-center py-12 text-[#565d4b] dark:text-[#a3ab98]">
                     No members match the selected search or filter criteria.
                   </td>
                 </tr>
@@ -560,7 +560,7 @@ export function AdminUsersList({
           title="Modify Account Privileges"
         >
           <div className="space-y-4">
-            <p className="text-xs text-[#707666] dark:text-[#a3ab98]">
+            <p className="text-xs text-[#565d4b] dark:text-[#a3ab98]">
               Elevating or demoting a user modifies their access to administrative workflows and member records.
             </p>
 
@@ -636,7 +636,7 @@ export function AdminUsersList({
           title={newStatusTarget === 'SUSPENDED' ? 'Suspend Member Account' : 'Reactivate Member Account'}
         >
           <div className="space-y-4 text-xs">
-            <p className="text-[#707666] dark:text-[#a3ab98]">
+            <p className="text-[#565d4b] dark:text-[#a3ab98]">
               {newStatusTarget === 'SUSPENDED'
                 ? `Suspending ${statusModalUser.firstName} ${statusModalUser.lastName} will immediately block them from logging in, registering for camps, or placing merch orders.`
                 : `Reactivating ${statusModalUser.firstName} ${statusModalUser.lastName} will restore their login privileges.`}

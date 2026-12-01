@@ -108,7 +108,7 @@ export function AdminChecklistBuilder({ initialChecklist }: AdminChecklistBuilde
               {checklist.length} item{checklist.length !== 1 ? 's' : ''}
             </span>
           </div>
-          <p className="text-xs text-[#707666] dark:text-[#a3ab98]">
+          <p className="text-xs text-[#565d4b] dark:text-[#a3ab98]">
             Items that youth delegates and visitors should pack for this camp.
           </p>
         </div>
@@ -154,7 +154,7 @@ export function AdminChecklistBuilder({ initialChecklist }: AdminChecklistBuilde
 
       {/* Quick Suggestion Chips */}
       <div className="space-y-1.5">
-        <span className="text-[10px] font-bold uppercase tracking-wider text-[#707666] dark:text-[#a3ab98] block">
+        <span className="text-[10px] font-bold uppercase tracking-wider text-[#565d4b] dark:text-[#a3ab98] block">
           Quick-Add Common Items:
         </span>
         <div className="flex flex-wrap gap-1.5">
@@ -170,7 +170,7 @@ export function AdminChecklistBuilder({ initialChecklist }: AdminChecklistBuilde
                 disabled={alreadyAdded}
                 className={`text-[11px] px-2.5 py-1 rounded-lg font-medium transition-all ${
                   alreadyAdded
-                    ? 'bg-[#e6dfcb]/50 dark:bg-[#323d2b]/50 text-[#707666] dark:text-[#a3ab98] opacity-50 cursor-default'
+                    ? 'bg-[#e6dfcb]/50 dark:bg-[#323d2b]/50 text-[#565d4b] dark:text-[#a3ab98] opacity-50 cursor-default'
                     : 'bg-[#f8f4e3] dark:bg-[#252e1f] border border-[#e6dfcb] dark:border-[#323d2b] text-[#2c3324] dark:text-[#fefcf1] hover:border-[#e0a861] hover:text-[#9a6423] dark:hover:text-[#f0be7c]'
                 }`}
               >
@@ -206,7 +206,7 @@ export function AdminChecklistBuilder({ initialChecklist }: AdminChecklistBuilde
                 disabled={index === 0}
                 onClick={() => moveUp(index)}
                 title="Move Up"
-                className="p-1 rounded-lg text-[#707666] hover:text-[#2c3324] dark:hover:text-[#fefcf1] hover:bg-black/5 dark:hover:bg-white/5 disabled:opacity-30 disabled:pointer-events-none transition-colors"
+                className="p-1 rounded-lg text-[#565d4b] hover:text-[#2c3324] dark:hover:text-[#fefcf1] hover:bg-black/5 dark:hover:bg-white/5 disabled:opacity-30 disabled:pointer-events-none transition-colors"
               >
                 <ArrowUp className="h-3.5 w-3.5" />
               </button>
@@ -215,7 +215,7 @@ export function AdminChecklistBuilder({ initialChecklist }: AdminChecklistBuilde
                 disabled={index === checklist.length - 1}
                 onClick={() => moveDown(index)}
                 title="Move Down"
-                className="p-1 rounded-lg text-[#707666] hover:text-[#2c3324] dark:hover:text-[#fefcf1] hover:bg-black/5 dark:hover:bg-white/5 disabled:opacity-30 disabled:pointer-events-none transition-colors"
+                className="p-1 rounded-lg text-[#565d4b] hover:text-[#2c3324] dark:hover:text-[#fefcf1] hover:bg-black/5 dark:hover:bg-white/5 disabled:opacity-30 disabled:pointer-events-none transition-colors"
               >
                 <ArrowDown className="h-3.5 w-3.5" />
               </button>
@@ -236,7 +236,7 @@ export function AdminChecklistBuilder({ initialChecklist }: AdminChecklistBuilde
             <p className="text-xs font-bold text-[#2c3324] dark:text-[#fefcf1]">
               No Packing Checklist Items
             </p>
-            <p className="text-[11px] text-[#707666] dark:text-[#a3ab98] max-w-xs mx-auto leading-relaxed">
+            <p className="text-[11px] text-[#565d4b] dark:text-[#a3ab98] max-w-xs mx-auto leading-relaxed">
               You can click any quick-add chip above or load the suggested camp checklist.
             </p>
           </div>

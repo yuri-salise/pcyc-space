@@ -356,7 +356,7 @@ export function EcclesiasMapView({ ecclesias }: EcclesiasMapViewProps) {
                   className={`text-[10px] px-1.5 py-0.2 rounded-md font-mono ${
                     isSelected
                       ? 'bg-white/20 dark:bg-black/20 text-inherit'
-                      : 'bg-black/5 dark:bg-white/10 text-[#707666] dark:text-[#8a9180]'
+                      : 'bg-black/5 dark:bg-white/10 text-[#565d4b] dark:text-[#8a9180]'
                   }`}
                 >
                   {count}
@@ -376,7 +376,7 @@ export function EcclesiasMapView({ ecclesias }: EcclesiasMapViewProps) {
               className={`p-2 rounded-xl text-xs font-bold flex items-center gap-1.5 transition-all ${
                 mobileTab === 'map'
                   ? 'bg-[#2c3324] text-white'
-                  : 'text-[#707666] hover:text-[#2c3324]'
+                  : 'text-[#565d4b] hover:text-[#2c3324]'
               }`}
             >
               <MapTrifold weight="bold" className="h-4 w-4" />
@@ -388,7 +388,7 @@ export function EcclesiasMapView({ ecclesias }: EcclesiasMapViewProps) {
               className={`p-2 rounded-xl text-xs font-bold flex items-center gap-1.5 transition-all ${
                 mobileTab === 'list'
                   ? 'bg-[#2c3324] text-white'
-                  : 'text-[#707666] hover:text-[#2c3324]'
+                  : 'text-[#565d4b] hover:text-[#2c3324]'
               }`}
             >
               <ListDashes weight="bold" className="h-4 w-4" />
@@ -398,7 +398,7 @@ export function EcclesiasMapView({ ecclesias }: EcclesiasMapViewProps) {
 
           {/* Search Input */}
           <div className="relative flex-1 lg:w-80">
-            <MagnifyingGlass className="absolute left-3.5 top-1/2 -translate-y-1/2 h-4 w-4 text-[#707666] dark:text-[#a3ab98]" />
+            <MagnifyingGlass className="absolute left-3.5 top-1/2 -translate-y-1/2 h-4 w-4 text-[#565d4b] dark:text-[#a3ab98]" />
             <input
               type="text"
               placeholder="Search by ecclesia, city, or address..."
@@ -410,7 +410,7 @@ export function EcclesiasMapView({ ecclesias }: EcclesiasMapViewProps) {
               <button
                 type="button"
                 onClick={() => setSearchQuery('')}
-                className="absolute right-3 top-1/2 -translate-y-1/2 p-1 text-[#707666] hover:text-[#2c3324] rounded-full hover:bg-black/5"
+                className="absolute right-3 top-1/2 -translate-y-1/2 p-1 text-[#565d4b] hover:text-[#2c3324] rounded-full hover:bg-black/5"
               >
                 <X className="h-3.5 w-3.5" />
               </button>
@@ -467,7 +467,7 @@ export function EcclesiasMapView({ ecclesias }: EcclesiasMapViewProps) {
                 {filteredEcclesias.length} Active
               </span>
             </h3>
-            <p className="text-xs text-[#707666] dark:text-[#a3ab98]">
+            <p className="text-xs text-[#565d4b] dark:text-[#a3ab98]">
               Select any ecclesia to center on the map and view fellowship schedules.
             </p>
           </div>
@@ -480,7 +480,7 @@ export function EcclesiasMapView({ ecclesias }: EcclesiasMapViewProps) {
                 <h4 className="font-serif font-bold text-base text-[#2c3324] dark:text-[#fefcf1]">
                   No gatherings found
                 </h4>
-                <p className="text-xs text-[#707666] dark:text-[#a3ab98]">
+                <p className="text-xs text-[#565d4b] dark:text-[#a3ab98]">
                   No ecclesias match &ldquo;{searchQuery}&rdquo;. Try clearing filters.
                 </p>
               </div>
@@ -509,7 +509,7 @@ export function EcclesiasMapView({ ecclesias }: EcclesiasMapViewProps) {
                       <span className="text-[10px] font-bold uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-[#e0a861]/15 text-[#9a6423] dark:text-[#f0be7c] border border-[#e0a861]/30">
                         {ecc.region}
                       </span>
-                      <span className="text-xs font-semibold text-[#707666] dark:text-[#a3ab98]">
+                      <span className="text-xs font-semibold text-[#565d4b] dark:text-[#a3ab98]">
                         {ecc.city}
                       </span>
                     </div>
@@ -520,7 +520,7 @@ export function EcclesiasMapView({ ecclesias }: EcclesiasMapViewProps) {
                     </h4>
 
                     {/* Address & Meeting Time */}
-                    <div className="space-y-1.5 text-xs text-[#707666] dark:text-[#a3ab98]">
+                    <div className="space-y-1.5 text-xs text-[#565d4b] dark:text-[#a3ab98]">
                       <div className="flex items-start gap-2">
                         <MapPin weight="duotone" className="h-4 w-4 text-[#e0a861] shrink-0 mt-0.5" />
                         <span className="leading-relaxed">{ecc.address}</span>

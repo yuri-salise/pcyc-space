@@ -50,7 +50,7 @@ export function MerchStepGuide({ paymentSettings }: MerchStepGuideProps) {
         <h2 className="font-serif text-3xl sm:text-4xl font-bold text-[#2c3324] dark:text-[#fefcf1]">
           How Ordering Works
         </h2>
-        <p className="text-sm sm:text-base text-[#707666] dark:text-[#a3ab98]">
+        <p className="text-sm sm:text-base text-[#565d4b] dark:text-[#a3ab98]">
           To keep apparel prices accessible and eliminate credit card processing fees, our store operates on a trusted direct transfer process.
         </p>
       </ScrollReveal>
@@ -73,7 +73,7 @@ export function MerchStepGuide({ paymentSettings }: MerchStepGuideProps) {
                   <h3 className="font-serif font-bold text-lg text-[#2c3324] dark:text-[#fefcf1] leading-snug">
                     {step.title}
                   </h3>
-                  <p className="text-xs text-[#707666] dark:text-[#a3ab98] leading-relaxed">
+                  <p className="text-xs text-[#565d4b] dark:text-[#a3ab98] leading-relaxed">
                     {step.description}
                   </p>
                 </div>

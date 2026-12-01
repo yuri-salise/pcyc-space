@@ -256,7 +256,7 @@ export function AdminScheduleBuilder({ initialSchedule, startDate, endDate }: Ad
               {schedule.length} session{schedule.length !== 1 ? 's' : ''}
             </span>
           </div>
-          <p className="text-xs text-[#707666] dark:text-[#a3ab98]">
+          <p className="text-xs text-[#565d4b] dark:text-[#a3ab98]">
             Define the timeline of sessions, study classes, fellowship meals, and services.
           </p>
         </div>
@@ -333,7 +333,7 @@ export function AdminScheduleBuilder({ initialSchedule, startDate, endDate }: Ad
                   disabled={index === 0}
                   onClick={() => moveUp(index)}
                   title="Move Up"
-                  className="p-1 rounded-lg text-[#707666] hover:text-[#2c3324] dark:hover:text-[#fefcf1] hover:bg-black/5 dark:hover:bg-white/5 disabled:opacity-30 disabled:pointer-events-none transition-colors"
+                  className="p-1 rounded-lg text-[#565d4b] hover:text-[#2c3324] dark:hover:text-[#fefcf1] hover:bg-black/5 dark:hover:bg-white/5 disabled:opacity-30 disabled:pointer-events-none transition-colors"
                 >
                   <ArrowUp className="h-3.5 w-3.5" />
                 </button>
@@ -342,7 +342,7 @@ export function AdminScheduleBuilder({ initialSchedule, startDate, endDate }: Ad
                   disabled={index === schedule.length - 1}
                   onClick={() => moveDown(index)}
                   title="Move Down"
-                  className="p-1 rounded-lg text-[#707666] hover:text-[#2c3324] dark:hover:text-[#fefcf1] hover:bg-black/5 dark:hover:bg-white/5 disabled:opacity-30 disabled:pointer-events-none transition-colors"
+                  className="p-1 rounded-lg text-[#565d4b] hover:text-[#2c3324] dark:hover:text-[#fefcf1] hover:bg-black/5 dark:hover:bg-white/5 disabled:opacity-30 disabled:pointer-events-none transition-colors"
                 >
                   <ArrowDown className="h-3.5 w-3.5" />
                 </button>
@@ -439,7 +439,7 @@ export function AdminScheduleBuilder({ initialSchedule, startDate, endDate }: Ad
               <p className="text-xs font-bold text-[#2c3324] dark:text-[#fefcf1]">
                 No Custom Schedule Items
               </p>
-              <p className="text-[11px] text-[#707666] dark:text-[#a3ab98] leading-relaxed">
+              <p className="text-[11px] text-[#565d4b] dark:text-[#a3ab98] leading-relaxed">
                 You have not added any itinerary slots. You can load a suggested template or add custom sessions above.
               </p>
             </div>

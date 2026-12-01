@@ -60,7 +60,7 @@ export function SecuritySettingsForm() {
           <h4 className="font-serif font-bold text-sm text-[#2c3324] dark:text-[#fefcf1]">
             Password & Account Protection
           </h4>
-          <p className="text-xs text-[#707666] dark:text-[#a3ab98] leading-relaxed">
+          <p className="text-xs text-[#565d4b] dark:text-[#a3ab98] leading-relaxed">
             Ensure your account uses a strong, unique password with at least 8 characters. You will need your current password to confirm this change.
           </p>
         </div>
@@ -75,7 +75,7 @@ export function SecuritySettingsForm() {
           Current Password <span className="text-rose-500">*</span>
         </label>
         <div className="relative">
-          <Lock className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-[#707666] dark:text-[#a3ab98]" />
+          <Lock className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-[#565d4b] dark:text-[#a3ab98]" />
           <input
             id="currentPassword"
             name="currentPassword"
@@ -87,7 +87,7 @@ export function SecuritySettingsForm() {
           <button
             type="button"
             onClick={() => setShowCurrent(!showCurrent)}
-            className="absolute right-3 top-1/2 -translate-y-1/2 text-[#707666] hover:text-[#2c3324] dark:hover:text-[#fefcf1]"
+            className="absolute right-3 top-1/2 -translate-y-1/2 text-[#565d4b] hover:text-[#2c3324] dark:hover:text-[#fefcf1]"
           >
             {showCurrent ? <EyeOff className="h-4 w-4" /> : <Eye className="h-4 w-4" />}
           </button>
@@ -106,7 +106,7 @@ export function SecuritySettingsForm() {
           New Password <span className="text-rose-500">*</span>
         </label>
         <div className="relative">
-          <KeyRound className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-[#707666] dark:text-[#a3ab98]" />
+          <KeyRound className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-[#565d4b] dark:text-[#a3ab98]" />
           <input
             id="newPassword"
             name="newPassword"
@@ -120,7 +120,7 @@ export function SecuritySettingsForm() {
           <button
             type="button"
             onClick={() => setShowNew(!showNew)}
-            className="absolute right-3 top-1/2 -translate-y-1/2 text-[#707666] hover:text-[#2c3324] dark:hover:text-[#fefcf1]"
+            className="absolute right-3 top-1/2 -translate-y-1/2 text-[#565d4b] hover:text-[#2c3324] dark:hover:text-[#fefcf1]"
           >
             {showNew ? <EyeOff className="h-4 w-4" /> : <Eye className="h-4 w-4" />}
           </button>
@@ -136,7 +136,7 @@ export function SecuritySettingsForm() {
               className={`text-[11px] px-2.5 py-0.5 rounded-full flex items-center gap-1 ${
                 hasMinLength
                   ? 'bg-emerald-100 dark:bg-emerald-950/50 text-emerald-800 dark:text-emerald-300 font-medium'
-                  : 'bg-stone-100 dark:bg-[#20271c] text-[#707666] dark:text-[#a3ab98]'
+                  : 'bg-stone-100 dark:bg-[#20271c] text-[#565d4b] dark:text-[#a3ab98]'
               }`}
             >
               ✓ At least 8 characters
@@ -145,7 +145,7 @@ export function SecuritySettingsForm() {
               className={`text-[11px] px-2.5 py-0.5 rounded-full flex items-center gap-1 ${
                 hasNumber
                   ? 'bg-emerald-100 dark:bg-emerald-950/50 text-emerald-800 dark:text-emerald-300 font-medium'
-                  : 'bg-stone-100 dark:bg-[#20271c] text-[#707666] dark:text-[#a3ab98]'
+                  : 'bg-stone-100 dark:bg-[#20271c] text-[#565d4b] dark:text-[#a3ab98]'
               }`}
             >
               ✓ Contains a number
@@ -154,7 +154,7 @@ export function SecuritySettingsForm() {
               className={`text-[11px] px-2.5 py-0.5 rounded-full flex items-center gap-1 ${
                 hasLetter
                   ? 'bg-emerald-100 dark:bg-emerald-950/50 text-emerald-800 dark:text-emerald-300 font-medium'
-                  : 'bg-stone-100 dark:bg-[#20271c] text-[#707666] dark:text-[#a3ab98]'
+                  : 'bg-stone-100 dark:bg-[#20271c] text-[#565d4b] dark:text-[#a3ab98]'
               }`}
             >
               ✓ Contains a letter
@@ -172,7 +172,7 @@ export function SecuritySettingsForm() {
           Confirm New Password <span className="text-rose-500">*</span>
         </label>
         <div className="relative">
-          <KeyRound className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-[#707666] dark:text-[#a3ab98]" />
+          <KeyRound className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-[#565d4b] dark:text-[#a3ab98]" />
           <input
             id="confirmPassword"
             name="confirmPassword"
@@ -186,7 +186,7 @@ export function SecuritySettingsForm() {
           <button
             type="button"
             onClick={() => setShowConfirm(!showConfirm)}
-            className="absolute right-3 top-1/2 -translate-y-1/2 text-[#707666] hover:text-[#2c3324] dark:hover:text-[#fefcf1]"
+            className="absolute right-3 top-1/2 -translate-y-1/2 text-[#565d4b] hover:text-[#2c3324] dark:hover:text-[#fefcf1]"
           >
             {showConfirm ? <EyeOff className="h-4 w-4" /> : <Eye className="h-4 w-4" />}
           </button>

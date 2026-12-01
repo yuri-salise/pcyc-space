@@ -79,7 +79,7 @@ export function ReceiptCard({
         </p>
       )}
 
-      <div className="flex items-center justify-between text-xs text-[#707666] dark:text-[#a3ab98]">
+      <div className="flex items-center justify-between text-xs text-[#565d4b] dark:text-[#a3ab98]">
         <span>Total: <strong className="text-[#2c3324] dark:text-[#fefcf1]">{formatCurrency(Number(amount))}</strong></span>
         <span>Placed: {formatDate(createdAt)}</span>
       </div>
@@ -100,7 +100,7 @@ export function ReceiptCard({
             <span className="font-semibold text-[#2c3324] dark:text-[#fefcf1]">
               {paymentMethod || paymentSettings.platform}
             </span>
-            {referenceNumber && <span className="font-mono text-xs text-[#707666] dark:text-[#a3ab98]">({referenceNumber})</span>}
+            {referenceNumber && <span className="font-mono text-xs text-[#565d4b] dark:text-[#a3ab98]">({referenceNumber})</span>}
           </div>
           <div className="flex items-center gap-2">
             <button
@@ -158,7 +158,7 @@ export function ReceiptCard({
                 className="object-contain"
               />
             </div>
-            <div className="flex items-center justify-between text-xs text-[#707666] dark:text-[#a3ab98] pt-2 border-t border-[#e6dfcb] dark:border-[#323d2b]">
+            <div className="flex items-center justify-between text-xs text-[#565d4b] dark:text-[#a3ab98] pt-2 border-t border-[#e6dfcb] dark:border-[#323d2b]">
               <span>Method: {paymentMethod}</span>
               <span>Ref: {referenceNumber || 'N/A'}</span>
             </div>

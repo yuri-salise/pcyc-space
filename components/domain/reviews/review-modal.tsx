@@ -110,7 +110,7 @@ export function ReviewModal({
             <h4 className="font-bold text-sm text-[#2c3324] dark:text-[#fefcf1] line-clamp-1">
               {productName}
             </h4>
-            <p className="text-xs text-[#707666] dark:text-[#a3ab98]">
+            <p className="text-xs text-[#565d4b] dark:text-[#a3ab98]">
               Order #{orderNumber} &bull; Verified Purchase
             </p>
           </div>
@@ -138,7 +138,7 @@ export function ReviewModal({
 
           {/* Star Rating Picker */}
           <div className="space-y-1.5 text-center py-2">
-            <label className="block text-xs font-semibold uppercase tracking-wider text-[#707666] dark:text-[#a3ab98]">
+            <label className="block text-xs font-semibold uppercase tracking-wider text-[#565d4b] dark:text-[#a3ab98]">
               Your Star Rating
             </label>
             <div className="flex items-center justify-center gap-2">

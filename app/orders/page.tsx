@@ -46,7 +46,7 @@ export default async function MemberOrdersPage() {
               <ShoppingBag className="h-8 w-8 text-[#e0a861]" />
               <span>My Orders & Purchases</span>
             </h1>
-            <p className="text-xs sm:text-sm text-[#707666] dark:text-[#a3ab98] mt-1">
+            <p className="text-xs sm:text-sm text-[#565d4b] dark:text-[#a3ab98] mt-1">
               Track fulfillment status, upload payment slips, manage cancellations, and leave reviews on completed items.
             </p>
           </div>
