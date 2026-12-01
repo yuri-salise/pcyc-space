@@ -23,11 +23,11 @@ const PILLARS = [
 /** A sideways tracking shot on wide screens; an ordinary stack everywhere else. */
 export function PillarsFilm() {
   return (
-    <ScrollProgress className="film-track" offset={['start start', 'end end']}>
+    <ScrollProgress className="film-track" from={0} pinned>
       <section aria-labelledby="pillars-heading" className="film-track-stage bg-cream-surface">
         <h2
           id="pillars-heading"
-          className="film-track-title font-serif text-4xl sm:text-5xl font-semibold text-[#2c3324] dark:text-[#fefcf1]"
+          className="film-track-title text-4xl sm:text-5xl font-semibold text-[#2c3324] dark:text-[#fefcf1]"
         >
           What We Stand For
         </h2>
@@ -38,7 +38,7 @@ export function PillarsFilm() {
                 <PillarIcon weight="duotone" className="h-8 w-8 lg:h-12 lg:w-12" aria-hidden />
               </span>
               <div className="space-y-3">
-                <h3 className="font-serif text-3xl sm:text-4xl lg:text-6xl font-semibold tracking-tight text-[#2c3324] dark:text-[#fefcf1]">{title}</h3>
+                <h3 className="text-3xl sm:text-4xl lg:text-6xl font-semibold tracking-tight text-[#2c3324] dark:text-[#fefcf1]">{title}</h3>
                 <p className="text-lg lg:text-2xl max-w-3xl leading-relaxed text-[#4d5542] dark:text-[#b5bcab]">{text}</p>
               </div>
             </li>

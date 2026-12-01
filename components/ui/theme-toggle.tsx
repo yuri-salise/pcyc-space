@@ -18,7 +18,7 @@ export function ThemeToggle({ className = '', size = 'md' }: ThemeToggleProps) {
   if (!mounted) {
     return (
       <div
-        className={`inline-flex items-center justify-center rounded-xl p-2 text-[#565d4b] dark:text-[#a3ab98] bg-[#f8f4e3] dark:bg-[#1b2117] border border-[#e6dfcb] dark:border-[#323d2b] opacity-50 ${className}`}
+        className={`inline-flex items-center justify-center rounded-xl p-2 text-[#555b4e] dark:text-[#a3ab98] bg-[#f5f2e9] dark:bg-[#161b15] border border-[#e6e1d4] dark:border-[#2c3428] opacity-50 ${className}`}
         aria-hidden="true"
       >
         <span className="h-4 w-4" />
@@ -41,7 +41,7 @@ export function ThemeToggle({ className = '', size = 'md' }: ThemeToggleProps) {
       } ${
         isDark
           ? 'bg-[#232c1e] text-[#e0a861] hover:bg-[#2c3725] border border-[#38452f]'
-          : 'bg-[#f8f4e3] text-[#2c3324] hover:bg-[#efe8d0] border border-[#e6dfcb]'
+          : 'bg-[#f5f2e9] text-[#2c3324] hover:bg-[#efe8d0] border border-[#e6e1d4]'
       } focus:outline-none focus:ring-2 focus:ring-[#e0a861] shadow-2xs ${className}`}
       title={isDark ? 'Switch to Light Mode' : 'Switch to Dark Mode'}
       aria-label={isDark ? 'Switch to Light Mode' : 'Switch to Dark Mode'}

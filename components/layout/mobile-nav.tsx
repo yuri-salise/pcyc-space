@@ -52,7 +52,7 @@ export function MobileNav({ isOpen, onClose, profile }: MobileNavProps) {
             <Link
               href="/"
               onClick={onClose}
-              className="flex items-center gap-2.5 font-serif font-bold text-lg text-[#2c3324] dark:text-[#fefcf1]"
+              className="flex items-center gap-2.5 font-semibold text-lg text-[#2c3324] dark:text-[#fefcf1]"
             >
               <div className="relative h-9 w-9 rounded-xl overflow-hidden bg-[#2c3324] dark:bg-[#1f271a] p-1 flex items-center justify-center border border-transparent dark:border-[#38452f]">
                 <Image
@@ -67,7 +67,7 @@ export function MobileNav({ isOpen, onClose, profile }: MobileNavProps) {
             </Link>
             <button
               onClick={onClose}
-              className="rounded-xl p-2 text-[#565d4b] dark:text-[#a3ab98] hover:bg-[#2c3324]/10 dark:hover:bg-white/10 hover:text-[#2c3324] dark:hover:text-[#fefcf1]"
+              className="rounded-xl p-2 text-[#555b4e] dark:text-[#a3ab98] hover:bg-[#2c3324]/10 dark:hover:bg-white/10 hover:text-[#2c3324] dark:hover:text-[#fefcf1]"
               aria-label="Close menu"
             >
               <X className="h-5 w-5" />
@@ -76,7 +76,7 @@ export function MobileNav({ isOpen, onClose, profile }: MobileNavProps) {
 
           {/* User Profile Badge (Mobile) */}
           {profile && (
-            <div className="mt-4 p-3 rounded-2xl bg-[#f8f4e3] dark:bg-[#1b2117] border border-[#e6dfcb] dark:border-[#323d2b] flex items-center gap-3">
+            <div className="mt-4 p-3 rounded-2xl bg-[#f5f2e9] dark:bg-[#161b15] border border-[#e6e1d4] dark:border-[#2c3428] flex items-center gap-3">
               <UserAvatar
                 firstName={profile.firstName}
                 lastName={profile.lastName}
@@ -84,10 +84,10 @@ export function MobileNav({ isOpen, onClose, profile }: MobileNavProps) {
                 size="sm"
               />
               <div className="flex-1 min-w-0">
-                <p className="text-xs font-bold text-[#2c3324] dark:text-[#fefcf1] truncate">
+                <p className="text-xs font-semibold text-[#2c3324] dark:text-[#fefcf1] truncate">
                   {prefix} {profile.firstName} {profile.lastName}
                 </p>
-                <p className="text-[10px] text-[#565d4b] dark:text-[#a3ab98] truncate">
+                <p className="text-xs text-[#555b4e] dark:text-[#a3ab98] truncate">
                   {profile.ecclesia || 'PCYC Member'}
                 </p>
               </div>
@@ -110,12 +110,12 @@ export function MobileNav({ isOpen, onClose, profile }: MobileNavProps) {
                   className={`flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-medium transition-all ${
                     isActive
                       ? 'bg-[#e0a861]/20 dark:bg-[#e0a861]/15 text-[#2c3324] dark:text-[#e0a861] font-semibold'
-                      : 'text-[#505748] dark:text-[#a3ab98] hover:bg-[#2c3324]/5 dark:hover:bg-white/5 hover:text-[#2c3324] dark:hover:text-[#fefcf1]'
+                      : 'text-[#4a5143] dark:text-[#a3ab98] hover:bg-[#2c3324]/5 dark:hover:bg-white/5 hover:text-[#2c3324] dark:hover:text-[#fefcf1]'
                   }`}
                 >
                   <Icon
                     className={`h-4 w-4 ${
-                      isActive ? 'text-[#ca914a] dark:text-[#e0a861]' : 'text-[#565d4b] dark:text-[#a3ab98]'
+                      isActive ? 'text-[#b98a4c] dark:text-[#e0a861]' : 'text-[#555b4e] dark:text-[#a3ab98]'
                     }`}
                   />
                   <span>{link.label}</span>
@@ -126,7 +126,7 @@ export function MobileNav({ isOpen, onClose, profile }: MobileNavProps) {
             {/* If Member Logged In */}
             {profile && (
               <>
-                <div className="my-2 border-t border-[#e6dfcb] dark:border-[#323d2b]" />
+                <div className="my-2 border-t border-[#e6e1d4] dark:border-[#2c3428]" />
                 {isAdmin ? (
                   <Link
                     href="/admin"
@@ -170,7 +170,7 @@ export function MobileNav({ isOpen, onClose, profile }: MobileNavProps) {
         </div>
 
         {/* Footer CTAs / Auth */}
-        <div className="pt-6 border-t border-[#e6dfcb] dark:border-[#323d2b] space-y-2.5">
+        <div className="pt-6 border-t border-[#e6e1d4] dark:border-[#2c3428] space-y-2.5">
           {profile ? (
             <form action={signOutAction}>
               <Button

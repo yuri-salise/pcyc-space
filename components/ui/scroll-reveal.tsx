@@ -13,9 +13,9 @@ interface ScrollRevealProps {
 
 /** Dollies in from depth as it enters the screen, tied to the scroll position. */
 export function ScrollReveal({ children, delay = 0, className }: ScrollRevealProps) {
-  const settle = Math.max(0.5, 0.74 - delay * 0.4);
+  const settle = Math.max(0.62, 0.82 - delay * 0.3);
   return (
-    <ScrollProgress className={cn("dolly", className)} offset={["start end", `start ${settle}`]}>
+    <ScrollProgress className={cn("dolly", className)} from={1} to={settle} once>
       {children}
     </ScrollProgress>
   );

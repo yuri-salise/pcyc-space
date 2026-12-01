@@ -91,8 +91,8 @@ export function AboutHeritageTimeline() {
               aria-pressed={isSelected}
               className={`relative p-4 rounded-2xl text-left transition-all duration-300 cursor-pointer border ${
                 isSelected
-                  ? 'bg-white dark:bg-[#131710] border-[#e0a861] shadow-lg ring-2 ring-[#e0a861]/20'
-                  : 'bg-[#f8f4e3] dark:bg-[#1b2117] border-[#e6dfcb] dark:border-[#323d2b] hover:border-[#e0a861]/40'
+                  ? 'bg-white dark:bg-[#0f130e] border-[#e0a861] shadow-lg ring-2 ring-[#e0a861]/20'
+                  : 'bg-[#f5f2e9] dark:bg-[#161b15] border-[#e6e1d4] dark:border-[#2c3428] hover:border-[#e0a861]/40'
               }`}
             >
               {isSelected && (
@@ -104,10 +104,10 @@ export function AboutHeritageTimeline() {
               )}
               <div className="flex items-center justify-between gap-2 mb-2">
                 <span
-                  className={`text-xs font-bold font-mono px-2 py-0.5 rounded-md ${
+                  className={`text-xs font-semibold tabular-nums px-2 py-0.5 rounded-md ${
                     isSelected
                       ? 'bg-[#e0a861] text-[#2c3324]'
-                      : 'bg-black/5 dark:bg-white/10 text-[#565d4b] dark:text-[#a3ab98]'
+                      : 'bg-black/5 dark:bg-white/10 text-[#555b4e] dark:text-[#a3ab98]'
                   }`}
                 >
                   {item.step}
@@ -115,15 +115,15 @@ export function AboutHeritageTimeline() {
                 <StepIcon
                   weight="duotone"
                   className={`h-5 w-5 ${
-                    isSelected ? 'text-[#9a6423] dark:text-[#f0be7c]' : 'text-[#565d4b] dark:text-[#a3ab98]'
+                    isSelected ? 'text-[#775a26] dark:text-[#e2c08d]' : 'text-[#555b4e] dark:text-[#a3ab98]'
                   }`}
                 />
               </div>
               <div className="space-y-0.5">
-                <div className="text-[11px] font-bold uppercase tracking-wider text-[#9a6423] dark:text-[#f0be7c]">
+                <div className="text-xs font-semibold text-[#775a26] dark:text-[#e2c08d]">
                   {item.period}
                 </div>
-                <div className="font-serif font-bold text-sm text-[#2c3324] dark:text-[#fefcf1] line-clamp-1">
+                <div className="font-semibold text-sm text-[#2c3324] dark:text-[#fefcf1] line-clamp-1">
                   {item.title}
                 </div>
               </div>
@@ -141,36 +141,36 @@ export function AboutHeritageTimeline() {
           exit={{ opacity: 0, y: -16 }}
           transition={springs.default}
         >
-          <InteractiveCard className="rounded-[2.5rem] bg-white dark:bg-[#131710] border border-[#e6dfcb] dark:border-[#323d2b] p-8 sm:p-12 shadow-xl">
+          <InteractiveCard className="rounded-[2.5rem] bg-white dark:bg-[#0f130e] border border-[#e6e1d4] dark:border-[#2c3428] p-8 sm:p-12 shadow-xl">
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
               
               {/* Left Details */}
               <div className="lg:col-span-7 space-y-6">
                 <div className="flex items-center gap-3">
-                  <div className="h-14 w-14 rounded-2xl bg-[#fbf1e2] dark:bg-[#252e1f] text-[#e0a861] flex items-center justify-center shadow-xs">
-                    <IconComponent weight="duotone" className="h-7 w-7 text-[#9a6423] dark:text-[#f0be7c]" />
+                  <div className="h-14 w-14 rounded-2xl bg-[#f3eddf] dark:bg-[#1f261c] text-[#e0a861] flex items-center justify-center shadow-xs">
+                    <IconComponent weight="duotone" className="h-7 w-7 text-[#775a26] dark:text-[#e2c08d]" />
                   </div>
                   <div>
-                    <span className="text-xs font-bold uppercase tracking-widest text-[#9a6423] dark:text-[#f0be7c] block">
+                    <span className="text-xs font-semibold text-[#775a26] dark:text-[#e2c08d] block mb-2">
                       Phase {activeMilestone.step} • {activeMilestone.period}
                     </span>
-                    <h3 className="font-serif text-3xl font-bold text-[#2c3324] dark:text-[#fefcf1]">
+                    <h3 className="text-3xl font-semibold text-[#2c3324] dark:text-[#fefcf1]">
                       {activeMilestone.title}
                     </h3>
                   </div>
                 </div>
 
-                <p className="text-base sm:text-lg text-[#5a634e] dark:text-[#a3ab98] leading-relaxed">
+                <p className="text-base sm:text-lg text-[#555b4e] dark:text-[#a3ab98] leading-relaxed">
                   {activeMilestone.summary}
                 </p>
 
                 <div className="space-y-2.5 pt-2">
-                  <span className="text-xs font-bold uppercase tracking-wider text-[#2c3324] dark:text-[#fefcf1] block">
+                  <span className="text-xs font-semibold text-[#2c3324] dark:text-[#fefcf1] block">
                     Core Pillars & Hallmarks:
                   </span>
                   <div className="grid grid-cols-1 sm:grid-cols-1 gap-2">
                     {activeMilestone.details.map((detail, idx) => (
-                      <div key={idx} className="flex items-start gap-2.5 text-xs sm:text-sm text-[#505748] dark:text-[#a3ab98]">
+                      <div key={idx} className="flex items-start gap-2.5 text-xs sm:text-sm text-[#4a5143] dark:text-[#a3ab98]">
                         <Sparkle weight="fill" className="h-4 w-4 text-[#e0a861] shrink-0 mt-0.5" />
                         <span>{detail}</span>
                       </div>
@@ -182,17 +182,17 @@ export function AboutHeritageTimeline() {
               {/* Right Visual Badge Feature */}
               <div className="lg:col-span-5 flex justify-center">
                 <div className="w-full max-w-sm rounded-3xl bg-gradient-to-br from-[#2c3324] to-[#1a2015] text-[#fefcf1] p-8 border border-[#445037] shadow-xl relative overflow-hidden text-center space-y-4">
-                  <div className="absolute top-0 right-0 -mr-8 -mt-8 text-[110px] font-serif font-bold text-white/5 select-none pointer-events-none">
+                  <div className="absolute top-0 right-0 -mr-8 -mt-8 text-[110px] font-semibold text-white/5 select-none pointer-events-none">
                     {activeMilestone.step}
                   </div>
                   <div className="relative z-10 space-y-3">
-                    <span className="text-[11px] font-bold uppercase tracking-widest text-[#e0a861]">
+                    <span className="text-xs font-semibold text-[#e0a861]">
                       {activeMilestone.highlight}
                     </span>
-                    <p className="font-serif text-xl sm:text-2xl font-bold leading-snug text-[#fefcf1]">
+                    <p className="scripture text-xl sm:text-2xl leading-snug text-[#fefcf1]">
                       &ldquo;{activeMilestone.verse.text}&rdquo;
                     </p>
-                    <span className="text-xs text-[#f8f4e3]/70 font-serif italic block">{activeMilestone.verse.ref}, KJV</span>
+                    <span className="text-xs text-[#f5f2e9]/70 block">{activeMilestone.verse.ref}, KJV</span>
                   </div>
                 </div>
               </div>

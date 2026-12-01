@@ -33,12 +33,12 @@ export function RegisterForm({ ecclesias }: RegisterFormProps) {
   const isBaptized = designation === 'BROTHER' || designation === 'SISTER';
 
   return (
-    <Card className="border-[#e6dfcb] dark:border-[#323d2b] shadow-xl rounded-3xl bg-white dark:bg-[#1b2117]">
+    <Card className="border-[#e6e1d4] dark:border-[#2c3428] shadow-xl rounded-3xl bg-white dark:bg-[#161b15]">
       <CardHeader className="space-y-1.5 pb-4">
-        <CardTitle className="font-serif text-2xl text-[#2c3324] dark:text-[#fefcf1]">
+        <CardTitle className="text-2xl text-[#2c3324] dark:text-[#fefcf1]">
           Personal & Ecclesial Details
         </CardTitle>
-        <CardDescription className="text-xs text-[#565d4b] dark:text-[#a3ab98]">
+        <CardDescription className="text-xs text-[#555b4e] dark:text-[#a3ab98]">
           Please provide accurate information for verification with your local ecclesia.
         </CardDescription>
       </CardHeader>
@@ -87,17 +87,17 @@ export function RegisterForm({ ecclesias }: RegisterFormProps) {
 
           {/* 2. Designation Selection with animated sliding tab */}
           <div className="space-y-2">
-            <label className="text-xs font-bold text-[#2c3324] dark:text-[#fefcf1] uppercase tracking-wider block">
+            <label className="text-xs font-semibold text-[#2c3324] dark:text-[#fefcf1] block">
               Designation / Fellowship Status <span className="text-red-500">*</span>
             </label>
-            <div className="grid grid-cols-3 gap-2 p-1.5 bg-[#f8f4e3] dark:bg-[#131710] rounded-2xl border border-[#e6dfcb] dark:border-[#323d2b]">
+            <div className="grid grid-cols-3 gap-2 p-1.5 bg-[#f5f2e9] dark:bg-[#0f130e] rounded-2xl border border-[#e6e1d4] dark:border-[#2c3428]">
               {(['BROTHER', 'SISTER', 'FRIEND'] as const).map((des) => (
                 <label
                   key={des}
                   className={`relative flex items-center justify-center py-2.5 px-3 rounded-xl text-center cursor-pointer transition-colors text-xs font-semibold z-10 ${
                     designation === des
-                      ? 'text-[#fefcf1] dark:text-[#131710]'
-                      : 'text-[#505748] dark:text-[#a3ab98] hover:text-[#2c3324] dark:hover:text-[#fefcf1]'
+                      ? 'text-[#fefcf1] dark:text-[#0f130e]'
+                      : 'text-[#4a5143] dark:text-[#a3ab98] hover:text-[#2c3324] dark:hover:text-[#fefcf1]'
                   }`}
                 >
                   <input
@@ -130,7 +130,7 @@ export function RegisterForm({ ecclesias }: RegisterFormProps) {
                 exit={{ opacity: 0, height: 0 }}
                 className="overflow-hidden"
               >
-                <div className="p-4 rounded-2xl bg-[#f8f4e3] dark:bg-[#131710] border border-[#e6dfcb] dark:border-[#323d2b] space-y-2">
+                <div className="p-4 rounded-2xl bg-[#f5f2e9] dark:bg-[#0f130e] border border-[#e6e1d4] dark:border-[#2c3428] space-y-2">
                   <div className="flex items-center gap-2 text-xs font-semibold text-[#2c3324] dark:text-[#fefcf1]">
                     <Calendar weight="duotone" className="h-4 w-4 text-[#e0a861]" />
                     <span>Baptism Date</span>
@@ -210,7 +210,7 @@ export function RegisterForm({ ecclesias }: RegisterFormProps) {
             type="submit"
             variant="primary"
             size="lg"
-            className="w-full rounded-2xl shadow-md bg-[#2c3324] text-[#fefcf1] hover:bg-[#3d4632] dark:bg-[#e0a861] dark:text-[#131710] dark:hover:bg-[#ca914a]"
+            className="w-full rounded-2xl shadow-md bg-[#2c3324] text-[#fefcf1] hover:bg-[#3a4432] dark:bg-[#e0a861] dark:text-[#0f130e] dark:hover:bg-[#b98a4c]"
             disabled={isPending}
           >
             {isPending ? (
@@ -226,11 +226,11 @@ export function RegisterForm({ ecclesias }: RegisterFormProps) {
             )}
           </Button>
 
-          <p className="text-center text-xs text-[#565d4b] dark:text-[#a3ab98]">
+          <p className="text-center text-xs text-[#555b4e] dark:text-[#a3ab98]">
             Already registered?{' '}
             <Link
               href="/login"
-              className="font-bold text-[#e0a861] hover:underline"
+              className="font-semibold text-[#e0a861] hover:underline"
             >
               Sign in to your account
             </Link>

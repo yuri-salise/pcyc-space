@@ -61,11 +61,11 @@ export function EventCountdownClock({ startDate, status }: EventCountdownClockPr
   return (
     <div className="p-4 sm:p-5 rounded-3xl bg-black/30 dark:bg-black/50 border border-white/15 backdrop-blur-md shadow-2xl max-w-xl">
       <div className="flex items-center justify-between gap-2 mb-3">
-        <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-[#e0a861]">
+        <div className="flex items-center gap-2 text-xs font-semibold text-[#e0a861]">
           <HourglassMedium weight="fill" className="h-3.5 w-3.5 animate-pulse" />
           <span>Gathering Countdown</span>
         </div>
-        <span className="text-[10px] font-mono font-semibold px-2 py-0.5 rounded-full bg-[#e0a861]/20 text-[#fefcf1] border border-[#e0a861]/30">
+        <span className="text-xs tabular-nums font-semibold px-2 py-0.5 rounded-full bg-[#e0a861]/20 text-[#fefcf1] border border-[#e0a861]/30">
           Live Clock
         </span>
       </div>
@@ -85,11 +85,11 @@ export function EventCountdownClock({ startDate, status }: EventCountdownClockPr
               key={unit.value}
               initial={{ opacity: 0.8, y: -2 }}
               animate={{ opacity: 1, y: 0 }}
-              className="font-serif font-bold text-2xl sm:text-3xl lg:text-4xl text-[#fefcf1] tracking-tight leading-none"
+              className="font-semibold text-2xl sm:text-3xl lg:text-4xl text-[#fefcf1] tracking-tight leading-none"
             >
               {String(unit.value).padStart(2, '0')}
             </motion.span>
-            <span className="text-[10px] sm:text-xs font-bold uppercase tracking-wider text-[#e0a861] mt-1">
+            <span className="text-xs sm:text-xs font-semibold text-[#e0a861] mt-1">
               {unit.label}
             </span>
           </div>

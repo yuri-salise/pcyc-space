@@ -11,11 +11,11 @@ const RIBBON = [VERSES.creator, VERSES.unity, VERSES.iron, VERSES.lamp, VERSES.k
 export function VerseRibbon() {
   const [paused, setPaused] = useState(false);
   return (
-    <div className={`relative bg-[#23291c] text-[#fefcf1] border-y border-[#3d4632] ${paused ? 'ribbon-paused' : ''}`}>
+    <div className={`relative bg-[#23291c] text-[#fefcf1] border-y border-[#3a4432] ${paused ? 'ribbon-paused' : ''}`}>
       <Marquee speed={70} className="[--gap:3.5rem] py-4">
         {RIBBON.map((verse) => (
           <p key={verse.ref} className="flex items-baseline gap-3 whitespace-nowrap">
-            <span className="font-serif italic text-lg">&ldquo;{verse.text}&rdquo;</span>
+            <span className="scripture text-lg">&ldquo;{verse.text}&rdquo;</span>
             <span className="text-xs font-semibold text-[#e0a861]">{verse.ref}</span>
           </p>
         ))}

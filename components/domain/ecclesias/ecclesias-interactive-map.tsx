@@ -11,15 +11,15 @@ const EcclesiasMapView = dynamic(
   {
     ssr: false,
     loading: () => (
-      <div className="w-full h-[540px] rounded-3xl bg-[#f8f4e3] dark:bg-[#1b2117] border border-[#e6dfcb] dark:border-[#323d2b] flex flex-col items-center justify-center space-y-4 shadow-sm animate-pulse">
+      <div className="w-full h-[540px] rounded-3xl bg-[#f5f2e9] dark:bg-[#161b15] border border-[#e6e1d4] dark:border-[#2c3428] flex flex-col items-center justify-center space-y-4 shadow-sm animate-pulse">
         <div className="h-14 w-14 rounded-2xl bg-[#e0a861]/20 text-[#e0a861] flex items-center justify-center">
           <Compass weight="duotone" className="h-8 w-8 animate-spin" />
         </div>
         <div className="space-y-2 text-center">
-          <h4 className="font-serif font-bold text-lg text-[#2c3324] dark:text-[#fefcf1]">
+          <h4 className="font-semibold text-lg text-[#2c3324] dark:text-[#fefcf1]">
             Loading Philippine Ecclesias Map...
           </h4>
-          <p className="text-xs text-[#565d4b] dark:text-[#a3ab98]">
+          <p className="text-xs text-[#555b4e] dark:text-[#a3ab98]">
             Plotting gathering coordinates across Luzon, Visayas, and Mindanao
           </p>
         </div>

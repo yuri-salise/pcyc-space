@@ -91,16 +91,16 @@ export function NotificationBell({ initialNotifications, initialUnreadCount }: N
     switch (type) {
       case 'ORDER_CONFIRMATION':
       case 'ORDER_STATUS':
-        return <Package weight="duotone" className="h-4 w-4 text-[#9a6423] dark:text-[#e0a861]" />;
+        return <Package weight="duotone" className="h-4 w-4 text-[#775a26] dark:text-[#e0a861]" />;
       case 'EVENT_REGISTRATION':
-        return <Ticket weight="duotone" className="h-4 w-4 text-[#9a6423] dark:text-[#e0a861]" />;
+        return <Ticket weight="duotone" className="h-4 w-4 text-[#775a26] dark:text-[#e0a861]" />;
       case 'PAYMENT_VERIFIED':
       case 'PAYMENT_RECEIPT':
         return <CreditCard weight="duotone" className="h-4 w-4 text-[#2e7d32] dark:text-[#66bb6a]" />;
       case 'PAYMENT_REJECTED':
         return <WarningCircle weight="duotone" className="h-4 w-4 text-[#c0392b] dark:text-[#ef5350]" />;
       default:
-        return <Sparkle weight="duotone" className="h-4 w-4 text-[#9a6423] dark:text-[#e0a861]" />;
+        return <Sparkle weight="duotone" className="h-4 w-4 text-[#775a26] dark:text-[#e0a861]" />;
     }
   };
 
@@ -116,7 +116,7 @@ export function NotificationBell({ initialNotifications, initialUnreadCount }: N
       >
         <Bell weight={unreadCount > 0 ? 'fill' : 'bold'} className="h-5 w-5" />
         {unreadCount > 0 && (
-          <span className="absolute top-1 right-1 flex h-4 w-4 items-center justify-center rounded-full bg-[#e0a861] text-[10px] font-bold text-[#131710] shadow-sm animate-pulse">
+          <span className="absolute top-1 right-1 flex h-4 w-4 items-center justify-center rounded-full bg-[#e0a861] text-xs font-semibold text-[#0f130e] shadow-sm animate-pulse">
             {unreadCount > 9 ? '9+' : unreadCount}
           </span>
         )}
@@ -130,16 +130,16 @@ export function NotificationBell({ initialNotifications, initialUnreadCount }: N
             animate={{ opacity: 1, scale: 1, y: 0 }}
             exit={{ opacity: 0, scale: 0.95, y: 8 }}
             transition={{ duration: 0.15, ease: 'easeOut' }}
-            className="absolute right-0 mt-2 w-80 sm:w-96 rounded-3xl bg-white dark:bg-[#1b2117] shadow-2xl border border-[#e6dfcb] dark:border-[#323d2b] z-50 overflow-hidden"
+            className="absolute right-0 mt-2 w-80 sm:w-96 rounded-3xl bg-white dark:bg-[#161b15] shadow-2xl border border-[#e6e1d4] dark:border-[#2c3428] z-50 overflow-hidden"
           >
             {/* Popover Header */}
-            <div className="flex items-center justify-between p-4 border-b border-[#e6dfcb] dark:border-[#323d2b] bg-[#f8f4e3]/50 dark:bg-[#20271c]">
+            <div className="flex items-center justify-between p-4 border-b border-[#e6e1d4] dark:border-[#2c3428] bg-[#f5f2e9]/50 dark:bg-[#191f17]">
               <div className="flex items-center gap-2">
-                <h4 className="font-serif font-bold text-sm text-[#2c3324] dark:text-[#fefcf1]">
+                <h4 className="font-semibold text-sm text-[#2c3324] dark:text-[#fefcf1]">
                   Notifications
                 </h4>
                 {unreadCount > 0 && (
-                  <span className="px-2 py-0.5 text-[10px] font-bold rounded-full bg-[#e0a861] text-[#131710]">
+                  <span className="px-2 py-0.5 text-xs font-semibold rounded-full bg-[#e0a861] text-[#0f130e]">
                     {unreadCount} new
                   </span>
                 )}
@@ -149,7 +149,7 @@ export function NotificationBell({ initialNotifications, initialUnreadCount }: N
                   type="button"
                   onClick={handleMarkAllAsRead}
                   disabled={isPending}
-                  className="inline-flex items-center gap-1 text-[11px] font-semibold text-[#9a6423] dark:text-[#f0be7c] hover:underline"
+                  className="inline-flex items-center gap-1 text-xs font-semibold text-[#775a26] dark:text-[#e2c08d] hover:underline"
                 >
                   <Checks weight="bold" className="h-3.5 w-3.5" />
                   <span>Mark all read</span>
@@ -158,14 +158,14 @@ export function NotificationBell({ initialNotifications, initialUnreadCount }: N
             </div>
 
             {/* Notification List */}
-            <div className="max-h-80 overflow-y-auto divide-y divide-[#f4efe0] dark:divide-[#252e1f]">
+            <div className="max-h-80 overflow-y-auto divide-y divide-[#f3efe5] dark:divide-[#1f261c]">
               {notifications.length === 0 ? (
                 <div className="p-8 text-center space-y-2">
-                  <Bell weight="duotone" className="h-8 w-8 text-[#565d4b] dark:text-[#a3ab98] mx-auto opacity-50" />
+                  <Bell weight="duotone" className="h-8 w-8 text-[#555b4e] dark:text-[#a3ab98] mx-auto opacity-50" />
                   <p className="text-xs font-semibold text-[#2c3324] dark:text-[#fefcf1]">
                     No notifications
                   </p>
-                  <p className="text-[11px] text-[#565d4b] dark:text-[#a3ab98]">
+                  <p className="text-xs text-[#555b4e] dark:text-[#a3ab98]">
                     You&apos;re completely up to date.
                   </p>
                 </div>
@@ -178,27 +178,27 @@ export function NotificationBell({ initialNotifications, initialUnreadCount }: N
                     }}
                     className={`flex items-start gap-3 p-3.5 transition-colors cursor-pointer ${
                       !item.isRead
-                        ? 'bg-[#fbf1e2]/60 dark:bg-[#282115]'
-                        : 'hover:bg-[#f8f4e3]/50 dark:hover:bg-[#20271c]'
+                        ? 'bg-[#f3eddf]/60 dark:bg-[#282115]'
+                        : 'hover:bg-[#f5f2e9]/50 dark:hover:bg-[#191f17]'
                     }`}
                   >
-                    <div className="mt-0.5 p-2 rounded-xl bg-white dark:bg-[#131710] border border-[#e6dfcb] dark:border-[#323d2b] shrink-0 shadow-2xs">
+                    <div className="mt-0.5 p-2 rounded-xl bg-white dark:bg-[#0f130e] border border-[#e6e1d4] dark:border-[#2c3428] shrink-0 shadow-2xs">
                       {getNotificationIcon(item.type)}
                     </div>
                     <div className="flex-1 min-w-0">
                       <div className="flex items-center justify-between gap-1 mb-0.5">
-                        <h5 className="text-xs font-bold text-[#2c3324] dark:text-[#fefcf1] truncate">
+                        <h5 className="text-xs font-semibold text-[#2c3324] dark:text-[#fefcf1] truncate">
                           {item.title}
                         </h5>
                         {!item.isRead && (
                           <span className="h-2 w-2 rounded-full bg-[#e0a861] shrink-0" />
                         )}
                       </div>
-                      <p className="text-xs text-[#505748] dark:text-[#a3ab98] leading-snug line-clamp-2">
+                      <p className="text-xs text-[#4a5143] dark:text-[#a3ab98] leading-snug line-clamp-2">
                         {item.message}
                       </p>
                       <div className="flex items-center justify-between mt-2">
-                        <span className="text-[10px] text-[#565d4b] dark:text-[#8a9180]">
+                        <span className="text-xs text-[#555b4e] dark:text-[#8a9180]">
                           {formatTimeAgo(item.createdAt)}
                         </span>
                         {item.linkUrl && (
@@ -209,7 +209,7 @@ export function NotificationBell({ initialNotifications, initialUnreadCount }: N
                               if (!item.isRead) handleMarkAsRead(item.id);
                               setIsOpen(false);
                             }}
-                            className="flex items-center gap-1 text-xs font-semibold text-[#9a6423] dark:text-[#f0be7c] hover:underline"
+                            className="flex items-center gap-1 text-xs font-semibold text-[#775a26] dark:text-[#e2c08d] hover:underline"
                           >
                             <span>View</span>
                             <ArrowSquareOut weight="bold" className="h-3 w-3" />
@@ -223,11 +223,11 @@ export function NotificationBell({ initialNotifications, initialUnreadCount }: N
             </div>
 
             {/* Popover Footer */}
-            <div className="p-3 text-center border-t border-[#e6dfcb] dark:border-[#323d2b] bg-[#f8f4e3]/60 dark:bg-[#20271c]">
+            <div className="p-3 text-center border-t border-[#e6e1d4] dark:border-[#2c3428] bg-[#f5f2e9]/60 dark:bg-[#191f17]">
               <Link
                 href="/portal"
                 onClick={() => setIsOpen(false)}
-                className="text-xs font-bold text-[#2c3324] dark:text-[#f0be7c] hover:underline"
+                className="text-xs font-semibold text-[#2c3324] dark:text-[#e2c08d] hover:underline"
               >
                 Go to Member Dashboard &rarr;
               </Link>

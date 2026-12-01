@@ -72,10 +72,10 @@ export function NavbarClient({
                 />
               </div>
               <div className="flex flex-col">
-                <span className="font-serif font-bold text-lg sm:text-xl text-[#2c3324] dark:text-[#fefcf1] leading-tight tracking-tight">
+                <span className="font-semibold text-lg sm:text-xl text-[#2c3324] dark:text-[#fefcf1] leading-tight tracking-tight">
                   PCYC Space
                 </span>
-                <span className="text-[10px] sm:text-[11px] font-medium text-[#565d4b] dark:text-[#a3ab98] tracking-wider uppercase">
+                <span className="text-xs sm:text-xs font-medium text-[#555b4e] dark:text-[#a3ab98]">
                   Philippine Christadelphians
                 </span>
               </div>
@@ -96,7 +96,7 @@ export function NavbarClient({
                     className={`relative isolate px-4 py-1.5 rounded-xl text-sm font-medium transition-colors ${
                       isActive
                         ? 'text-[#2c3324] dark:text-[#fefcf1] font-semibold'
-                        : 'text-[#5f6654] dark:text-[#a3ab98] hover:text-[#2c3324] dark:hover:text-[#fefcf1] hover:bg-white/50 dark:hover:bg-[#20271c]'
+                        : 'text-[#5f6654] dark:text-[#a3ab98] hover:text-[#2c3324] dark:hover:text-[#fefcf1] hover:bg-white/50 dark:hover:bg-[#191f17]'
                     }`}
                   >
                     {isActive && (
@@ -133,7 +133,7 @@ export function NavbarClient({
                 <span className="sr-only">My Orders</span>
               </Link>
 
-              <div className="h-5 w-px bg-[#e6dfcb] dark:bg-[#323d2b]" />
+              <div className="h-5 w-px bg-[#e6e1d4] dark:bg-[#2c3428]" />
 
               {/* Dynamic Auth State */}
               {profile ? (

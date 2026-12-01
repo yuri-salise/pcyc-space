@@ -186,7 +186,7 @@ export function AdminUsersList({
   return (
     <div className="space-y-4">
       {/* Search & Filter Bar */}
-      <Card className="bg-white dark:bg-[#1b2117] border-[#e6dfcb] dark:border-[#323d2b]">
+      <Card className="bg-white dark:bg-[#161b15] border-[#e6e1d4] dark:border-[#2c3428]">
         <CardContent className="p-4 space-y-3">
           <form onSubmit={handleSearchSubmit} className="flex flex-col sm:flex-row gap-3">
             <div className="relative flex-1">
@@ -196,7 +196,7 @@ export function AdminUsersList({
                 placeholder="Search member name, email, or Ecclesia..."
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
-                className="pl-10 h-10 bg-[#f8f4e3]/60 dark:bg-[#131710] border-[#e6dfcb] dark:border-[#323d2b]"
+                className="pl-10 h-10 bg-[#f5f2e9]/60 dark:bg-[#0f130e] border-[#e6e1d4] dark:border-[#2c3428]"
               />
             </div>
             <Button type="submit" variant="primary" size="md" disabled={isPending}>
@@ -222,10 +222,10 @@ export function AdminUsersList({
           </form>
 
           {/* Filter Dropdowns */}
-          <div className="grid grid-cols-2 sm:grid-cols-4 gap-2 pt-2 border-t border-[#e6dfcb]/60 dark:border-[#323d2b]/60 text-xs">
+          <div className="grid grid-cols-2 sm:grid-cols-4 gap-2 pt-2 border-t border-[#e6e1d4]/60 dark:border-[#2c3428]/60 text-xs">
             {/* Role Filter */}
             <div>
-              <label className="block text-[11px] font-semibold text-[#565d4b] dark:text-[#a3ab98] mb-1">
+              <label className="block text-xs font-semibold text-[#555b4e] dark:text-[#a3ab98] mb-1">
                 Role Filter
               </label>
               <select
@@ -234,7 +234,7 @@ export function AdminUsersList({
                   setSelectedRole(e.target.value);
                   applyFilter('role', e.target.value);
                 }}
-                className="w-full h-8 px-2.5 rounded-lg bg-[#f8f4e3]/70 dark:bg-[#131710] border border-[#e6dfcb] dark:border-[#323d2b] text-xs font-semibold text-[#2c3324] dark:text-[#fefcf1]"
+                className="w-full h-8 px-2.5 rounded-lg bg-[#f5f2e9]/70 dark:bg-[#0f130e] border border-[#e6e1d4] dark:border-[#2c3428] text-xs font-semibold text-[#2c3324] dark:text-[#fefcf1]"
               >
                 <option value="ALL">All Roles</option>
                 <option value="SUPERADMIN">Head admin</option>
@@ -245,7 +245,7 @@ export function AdminUsersList({
 
             {/* Designation Filter */}
             <div>
-              <label className="block text-[11px] font-semibold text-[#565d4b] dark:text-[#a3ab98] mb-1">
+              <label className="block text-xs font-semibold text-[#555b4e] dark:text-[#a3ab98] mb-1">
                 Designation
               </label>
               <select
@@ -254,7 +254,7 @@ export function AdminUsersList({
                   setSelectedDesignation(e.target.value);
                   applyFilter('designation', e.target.value);
                 }}
-                className="w-full h-8 px-2.5 rounded-lg bg-[#f8f4e3]/70 dark:bg-[#131710] border border-[#e6dfcb] dark:border-[#323d2b] text-xs font-semibold text-[#2c3324] dark:text-[#fefcf1]"
+                className="w-full h-8 px-2.5 rounded-lg bg-[#f5f2e9]/70 dark:bg-[#0f130e] border border-[#e6e1d4] dark:border-[#2c3428] text-xs font-semibold text-[#2c3324] dark:text-[#fefcf1]"
               >
                 <option value="ALL">All Designations</option>
                 <option value="BROTHER">Brother</option>
@@ -265,7 +265,7 @@ export function AdminUsersList({
 
             {/* Ecclesia Filter */}
             <div>
-              <label className="block text-[11px] font-semibold text-[#565d4b] dark:text-[#a3ab98] mb-1">
+              <label className="block text-xs font-semibold text-[#555b4e] dark:text-[#a3ab98] mb-1">
                 Ecclesia
               </label>
               <select
@@ -274,7 +274,7 @@ export function AdminUsersList({
                   setSelectedEcclesia(e.target.value);
                   applyFilter('ecclesia', e.target.value);
                 }}
-                className="w-full h-8 px-2.5 rounded-lg bg-[#f8f4e3]/70 dark:bg-[#131710] border border-[#e6dfcb] dark:border-[#323d2b] text-xs font-semibold text-[#2c3324] dark:text-[#fefcf1]"
+                className="w-full h-8 px-2.5 rounded-lg bg-[#f5f2e9]/70 dark:bg-[#0f130e] border border-[#e6e1d4] dark:border-[#2c3428] text-xs font-semibold text-[#2c3324] dark:text-[#fefcf1]"
               >
                 <option value="ALL">All Ecclesias</option>
                 {ecclesiasList.map((ecc) => (
@@ -287,7 +287,7 @@ export function AdminUsersList({
 
             {/* Status Filter */}
             <div>
-              <label className="block text-[11px] font-semibold text-[#565d4b] dark:text-[#a3ab98] mb-1">
+              <label className="block text-xs font-semibold text-[#555b4e] dark:text-[#a3ab98] mb-1">
                 Account Status
               </label>
               <select
@@ -296,7 +296,7 @@ export function AdminUsersList({
                   setSelectedStatus(e.target.value);
                   applyFilter('status', e.target.value);
                 }}
-                className="w-full h-8 px-2.5 rounded-lg bg-[#f8f4e3]/70 dark:bg-[#131710] border border-[#e6dfcb] dark:border-[#323d2b] text-xs font-semibold text-[#2c3324] dark:text-[#fefcf1]"
+                className="w-full h-8 px-2.5 rounded-lg bg-[#f5f2e9]/70 dark:bg-[#0f130e] border border-[#e6e1d4] dark:border-[#2c3428] text-xs font-semibold text-[#2c3324] dark:text-[#fefcf1]"
               >
                 <option value="ALL">All Statuses</option>
                 <option value="ACTIVE">Active</option>
@@ -309,11 +309,11 @@ export function AdminUsersList({
       </Card>
 
       {/* Directory Table */}
-      <Card className="overflow-hidden bg-white dark:bg-[#1b2117] border-[#e6dfcb] dark:border-[#323d2b]">
+      <Card className="overflow-hidden bg-white dark:bg-[#161b15] border-[#e6e1d4] dark:border-[#2c3428]">
         <div className="overflow-x-auto">
           <table className="w-full text-left border-collapse text-xs sm:text-sm">
             <thead>
-              <tr className="bg-[#f8f4e3] dark:bg-[#161c12] border-b border-[#e6dfcb] dark:border-[#323d2b] text-[#565d4b] dark:text-[#a3ab98] font-semibold">
+              <tr className="bg-[#f5f2e9] dark:bg-[#161c12] border-b border-[#e6e1d4] dark:border-[#2c3428] text-[#555b4e] dark:text-[#a3ab98] font-semibold">
                 <th className="py-3 px-4">Member Name</th>
                 <th className="py-3 px-4">Designation</th>
                 <th className="py-3 px-4">Ecclesia</th>
@@ -323,10 +323,10 @@ export function AdminUsersList({
                 <th className="py-3 px-4 text-right">Actions</th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-[#e6dfcb]/60 dark:divide-[#323d2b]/60">
+            <tbody className="divide-y divide-[#e6e1d4]/60 dark:divide-[#2c3428]/60">
               {initialUsers.length === 0 ? (
                 <tr>
-                  <td colSpan={7} className="text-center py-12 text-[#565d4b] dark:text-[#a3ab98]">
+                  <td colSpan={7} className="text-center py-12 text-[#555b4e] dark:text-[#a3ab98]">
                     No members match the selected search or filter criteria.
                   </td>
                 </tr>
@@ -341,7 +341,7 @@ export function AdminUsersList({
                   return (
                     <tr
                       key={user.id}
-                      className="hover:bg-[#f8f4e3]/40 dark:hover:bg-[#20271b] transition-colors"
+                      className="hover:bg-[#f5f2e9]/40 dark:hover:bg-[#191f17] transition-colors"
                     >
                       {/* Name & Joined Date */}
                       <td className="py-3.5 px-4">
@@ -354,7 +354,7 @@ export function AdminUsersList({
                             {user.lastName}
                           </Link>
                         </div>
-                        <div className="text-[11px] text-[#8a9180] flex items-center gap-1 mt-0.5">
+                        <div className="text-xs text-[#8a9180] flex items-center gap-1 mt-0.5">
                           <Calendar className="h-3 w-3" />
                           <span>Joined {new Date(user.createdAt).toLocaleDateString()}</span>
                         </div>
@@ -375,14 +375,14 @@ export function AdminUsersList({
                           {user.designation.charAt(0) + user.designation.slice(1).toLowerCase()}
                         </Badge>
                         {user.baptismDate && (
-                          <div className="text-[10px] text-[#8a9180] mt-0.5">
+                          <div className="text-xs text-[#8a9180] mt-0.5">
                             Baptized: {user.baptismDate}
                           </div>
                         )}
                       </td>
 
                       {/* Ecclesia */}
-                      <td className="py-3.5 px-4 text-[#505748] dark:text-[#a3ab98]">
+                      <td className="py-3.5 px-4 text-[#4a5143] dark:text-[#a3ab98]">
                         <div className="flex items-center gap-1.5 font-medium">
                           <Building className="h-3.5 w-3.5 text-[#e0a861]" />
                           <span>{user.ecclesia || 'Independent'}</span>
@@ -394,18 +394,18 @@ export function AdminUsersList({
                         <div className="space-y-1">
                           <div className="flex items-center gap-1.5 text-xs text-[#2c3324] dark:text-[#fefcf1]">
                             <Mail className="h-3 w-3 text-[#8a9180]" />
-                            <span className="font-mono text-[11px]">{displayedEmail}</span>
+                            <span className="tabular-nums text-xs">{displayedEmail}</span>
                           </div>
                           {user.phoneNumber && (
-                            <div className="flex items-center gap-1.5 text-xs text-[#505748] dark:text-[#a3ab98]">
+                            <div className="flex items-center gap-1.5 text-xs text-[#4a5143] dark:text-[#a3ab98]">
                               <Phone className="h-3 w-3 text-[#8a9180]" />
-                              <span className="font-mono text-[11px]">{displayedPhone}</span>
+                              <span className="tabular-nums text-xs">{displayedPhone}</span>
                             </div>
                           )}
                           <button
                             type="button"
                             onClick={() => togglePiiReveal(user.id)}
-                            className="inline-flex items-center gap-1 text-[10px] font-semibold text-[#9a6423] dark:text-[#f0be7c] hover:underline"
+                            className="inline-flex items-center gap-1 text-xs font-semibold text-[#775a26] dark:text-[#e2c08d] hover:underline"
                             title={isRevealed ? 'Hide details' : 'Reveal details (Audited)'}
                           >
                             {isRevealed ? (
@@ -475,7 +475,7 @@ export function AdminUsersList({
                             <Button
                               variant="outline"
                               size="sm"
-                              className="h-7 px-2 text-xs border-[#e0a861]/50 text-[#9a6423] dark:text-[#f0be7c]"
+                              className="h-7 px-2 text-xs border-[#e0a861]/50 text-[#775a26] dark:text-[#e2c08d]"
                               onClick={() => {
                                 setRoleModalUser(user);
                                 setNewRoleTarget(user.role);
@@ -560,11 +560,11 @@ export function AdminUsersList({
           title="Modify Account Privileges"
         >
           <div className="space-y-4">
-            <p className="text-xs text-[#565d4b] dark:text-[#a3ab98]">
+            <p className="text-xs text-[#555b4e] dark:text-[#a3ab98]">
               Elevating or demoting a user modifies their access to administrative workflows and member records.
             </p>
 
-            <div className="p-3 bg-[#f8f4e3] dark:bg-[#131710] rounded-xl border border-[#e6dfcb] dark:border-[#323d2b] space-y-1 text-xs">
+            <div className="p-3 bg-[#f5f2e9] dark:bg-[#0f130e] rounded-xl border border-[#e6e1d4] dark:border-[#2c3428] space-y-1 text-xs">
               <div>
                 <strong>Member:</strong> {roleModalUser.firstName} {roleModalUser.lastName}
               </div>
@@ -583,7 +583,7 @@ export function AdminUsersList({
               <select
                 value={newRoleTarget}
                 onChange={(e) => setNewRoleTarget(e.target.value as UserRole)}
-                className="w-full h-10 px-3 rounded-xl bg-white dark:bg-[#131710] border border-[#e6dfcb] dark:border-[#323d2b] text-sm font-semibold"
+                className="w-full h-10 px-3 rounded-xl bg-white dark:bg-[#0f130e] border border-[#e6e1d4] dark:border-[#2c3428] text-sm font-semibold"
               >
                 <option value="MEMBER">MEMBER (Standard Brethren access)</option>
                 <option value="ADMIN">ADMIN (Events, Merchandise, and Orders management)</option>
@@ -636,7 +636,7 @@ export function AdminUsersList({
           title={newStatusTarget === 'SUSPENDED' ? 'Suspend Member Account' : 'Reactivate Member Account'}
         >
           <div className="space-y-4 text-xs">
-            <p className="text-[#565d4b] dark:text-[#a3ab98]">
+            <p className="text-[#555b4e] dark:text-[#a3ab98]">
               {newStatusTarget === 'SUSPENDED'
                 ? `Suspending ${statusModalUser.firstName} ${statusModalUser.lastName} will immediately block them from logging in, registering for camps, or placing merch orders.`
                 : `Reactivating ${statusModalUser.firstName} ${statusModalUser.lastName} will restore their login privileges.`}
@@ -676,7 +676,7 @@ export function AdminUsersList({
         >
           <div className="space-y-4 text-xs">
             <div className="p-3 bg-red-50 dark:bg-red-950/40 border border-red-200 dark:border-red-800/40 rounded-xl text-red-800 dark:text-red-300 space-y-1">
-              <div className="font-bold flex items-center gap-1.5">
+              <div className="font-semibold flex items-center gap-1.5">
                 <AlertTriangle className="h-4 w-4" />
                 <span>Irreversible Privacy Action</span>
               </div>
@@ -688,7 +688,7 @@ export function AdminUsersList({
 
             <div>
               <label className="block text-xs font-semibold text-[#2c3324] dark:text-[#fefcf1] mb-1">
-                Type <span className="font-mono text-red-600">{anonymizeModalUser.email}</span> to confirm:
+                Type <span className="tabular-nums text-red-600">{anonymizeModalUser.email}</span> to confirm:
               </label>
               <Input
                 type="text"

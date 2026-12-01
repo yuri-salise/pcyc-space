@@ -50,7 +50,7 @@ export default async function AdminLayout({
               <span className="hidden sm:grid h-10 w-10 shrink-0 place-items-center rounded-2xl bg-[#2c3324] p-1.5">
                 <Image src="/images/logo/pcyc-transparent-logo.png" alt="" width={32} height={32} />
               </span>
-              <span className="font-serif text-lg font-bold truncate text-[#2c3324] dark:text-[#fefcf1]">
+              <span className="text-lg font-semibold truncate text-[#2c3324] dark:text-[#fefcf1]">
                 PCYC Admin
               </span>
             </Link>

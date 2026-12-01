@@ -17,7 +17,7 @@ interface PageHeroProps {
 export function PageHero({ eyebrow, title, accent, description, actions, aside, tone = 'cream' }: PageHeroProps) {
   const forest = tone === 'forest';
   return (
-    <ScrollProgress offset={['start start', 'end start']}>
+    <ScrollProgress from={0} to={-0.8}>
     <section className={cn('relative overflow-hidden', forest ? 'hero-forest' : 'bg-cream')}>
       <HeroGlow />
       <div
@@ -30,19 +30,19 @@ export function PageHero({ eyebrow, title, accent, description, actions, aside, 
           <p className={cn('text-sm font-semibold', forest ? 'text-[#e0a861]' : 'text-gold-ink')}>{eyebrow}</p>
           <h1
             className={cn(
-              'hero-title font-serif font-semibold',
+              'hero-title  font-semibold',
               forest ? 'text-[#fefcf1]' : 'text-[#2c3324] dark:text-[#fefcf1]'
             )}
           >
             {title}
             {accent && (
-              <span className="gold-sweep block italic">{accent}</span>
+              <span className="gold-sweep block">{accent}</span>
             )}
           </h1>
           <p
             className={cn(
               'text-lg sm:text-xl leading-relaxed max-w-2xl',
-              forest ? 'text-[#f8f4e3]/85' : 'text-[#4d5542] dark:text-[#b5bcab]'
+              forest ? 'text-[#f5f2e9]/85' : 'text-[#4d5542] dark:text-[#b5bcab]'
             )}
           >
             {description}

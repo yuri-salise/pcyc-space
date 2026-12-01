@@ -29,7 +29,7 @@ export function ScriptureRotator() {
               transition={{ duration: 0.18 }}
               className="space-y-2"
             >
-              <p className="font-serif text-xl sm:text-2xl leading-snug text-[#fefcf1]">
+              <p className="scripture text-xl sm:text-2xl leading-snug text-[#fefcf1]">
                 &ldquo;{verse.text}&rdquo;
               </p>
               <cite className="block text-sm font-semibold not-italic text-[#e0a861]">{verse.ref}, KJV</cite>
@@ -41,7 +41,7 @@ export function ScriptureRotator() {
         <button type="button" onClick={() => move(-1)} aria-label="Previous passage" className="scripture-step">
           <CaretLeft weight="bold" className="h-4 w-4" />
         </button>
-        <span className="text-xs tabular-nums text-[#f8f4e3]/80">
+        <span className="text-xs tabular-nums text-[#f5f2e9]/80">
           {index + 1} of {ALL_VERSES.length}
         </span>
         <button type="button" onClick={() => move(1)} aria-label="Next passage" className="scripture-step">

@@ -87,23 +87,23 @@ export default function UpdatePasswordPage() {
               />
             </div>
           </Link>
-          <h1 className="font-serif text-2xl sm:text-3xl font-bold text-[#2c3324] dark:text-[#fefcf1]">
+          <h1 className="text-2xl sm:text-3xl font-semibold text-[#2c3324] dark:text-[#fefcf1]">
             Set New Password
           </h1>
-          <p className="text-xs sm:text-sm text-[#565d4b] dark:text-[#a3ab98]">
+          <p className="text-xs sm:text-sm text-[#555b4e] dark:text-[#a3ab98]">
             Choose a strong new password for your PCYC Space account.
           </p>
         </div>
 
         {success ? (
-          <Card className="border-[#e6dfcb] dark:border-[#323d2b] shadow-lg p-8 text-center space-y-4">
+          <Card className="border-[#e6e1d4] dark:border-[#2c3428] shadow-lg p-8 text-center space-y-4">
             <div className="h-14 w-14 rounded-full bg-[#e8f5e9] dark:bg-[#152015] text-[#2e7d32] dark:text-[#66bb6a] mx-auto flex items-center justify-center">
               <CheckCircle2 className="h-8 w-8" />
             </div>
-            <h2 className="font-serif text-xl font-bold text-[#2c3324] dark:text-[#fefcf1]">
+            <h2 className="text-xl font-semibold text-[#2c3324] dark:text-[#fefcf1]">
               Password Updated Successfully!
             </h2>
-            <p className="text-xs sm:text-sm text-[#505748] dark:text-[#a3ab98] leading-relaxed">
+            <p className="text-xs sm:text-sm text-[#4a5143] dark:text-[#a3ab98] leading-relaxed">
               Your password has been changed. You will be redirected to your portal shortly.
             </p>
             <div className="pt-2">
@@ -115,7 +115,7 @@ export default function UpdatePasswordPage() {
             </div>
           </Card>
         ) : (
-          <Card className="border-[#e6dfcb] dark:border-[#323d2b] shadow-lg">
+          <Card className="border-[#e6e1d4] dark:border-[#2c3428] shadow-lg">
             <form onSubmit={handleSubmit}>
               <CardHeader className="space-y-1 pb-4">
                 <CardTitle className="text-xl flex items-center gap-2">
@@ -150,7 +150,7 @@ export default function UpdatePasswordPage() {
                   <button
                     type="button"
                     onClick={() => setShowPassword(!showPassword)}
-                    className="absolute right-3 top-[34px] text-[#565d4b] hover:text-[#2c3324] dark:hover:text-[#fefcf1] transition-colors"
+                    className="absolute right-3 top-[34px] text-[#555b4e] hover:text-[#2c3324] dark:hover:text-[#fefcf1] transition-colors"
                     tabIndex={-1}
                   >
                     {showPassword ? <EyeOff className="h-4 w-4" /> : <Eye className="h-4 w-4" />}

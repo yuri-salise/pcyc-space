@@ -37,7 +37,7 @@ export default function AdminLoading() {
             initial={{ opacity: 0, y: 5 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ ...springs.snappy, delay: 0.15 }}
-            className="font-serif font-bold text-[#2c3324] dark:text-[#fefcf1] text-lg tracking-tight"
+            className="font-semibold text-[#2c3324] dark:text-[#fefcf1] text-lg tracking-tight"
           >
             Loading
           </motion.h3>
@@ -45,7 +45,7 @@ export default function AdminLoading() {
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             transition={{ duration: 0.4, delay: 0.2 }}
-            className="text-[13px] text-[#565d4b] dark:text-[#a3ab98]"
+            className="text-xs text-[#555b4e] dark:text-[#a3ab98]"
           >
             One moment
           </motion.p>

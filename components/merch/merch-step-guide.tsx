@@ -44,13 +44,13 @@ export function MerchStepGuide({ paymentSettings }: MerchStepGuideProps) {
   return (
     <div className="space-y-12">
       <ScrollReveal className="text-center space-y-4 max-w-2xl mx-auto">
-        <span className="text-xs font-bold uppercase tracking-widest text-[#9a6423] dark:text-[#f0be7c] px-3 py-1 rounded-full bg-[#e0a861]/15 border border-[#e0a861]/30">
+        <span className="eyebrow">
           Simple & Fee-Free Ordering
         </span>
-        <h2 className="font-serif text-3xl sm:text-4xl font-bold text-[#2c3324] dark:text-[#fefcf1]">
+        <h2 className="text-3xl sm:text-4xl font-semibold text-[#2c3324] dark:text-[#fefcf1]">
           How Ordering Works
         </h2>
-        <p className="text-sm sm:text-base text-[#565d4b] dark:text-[#a3ab98]">
+        <p className="text-sm sm:text-base text-[#555b4e] dark:text-[#a3ab98]">
           To keep apparel prices accessible and eliminate credit card processing fees, our store operates on a trusted direct transfer process.
         </p>
       </ScrollReveal>
@@ -60,20 +60,20 @@ export function MerchStepGuide({ paymentSettings }: MerchStepGuideProps) {
           const StepIcon = step.icon;
           return (
             <StaggerItem key={step.step} className="h-full">
-              <InteractiveCard className="h-full p-7 rounded-3xl bg-white dark:bg-[#1b2117] border border-[#e6dfcb] dark:border-[#323d2b] space-y-4 flex flex-col justify-between shadow-sm hover:shadow-xl hover:border-[#e0a861]/60 transition-all">
+              <InteractiveCard className="h-full p-7 rounded-3xl bg-white dark:bg-[#161b15] border border-[#e6e1d4] dark:border-[#2c3428] space-y-4 flex flex-col justify-between shadow-sm hover:shadow-xl hover:border-[#e0a861]/60 transition-all">
                 <div className="space-y-4">
                   <div className="flex items-center justify-between gap-2">
-                    <div className="h-12 w-12 rounded-2xl bg-[#fbf1e2] dark:bg-[#252e1f] text-[#e0a861] flex items-center justify-center shadow-xs">
-                      <StepIcon weight="duotone" className="h-6 w-6 text-[#9a6423] dark:text-[#f0be7c]" />
+                    <div className="h-12 w-12 rounded-2xl bg-[#f3eddf] dark:bg-[#1f261c] text-[#e0a861] flex items-center justify-center shadow-xs">
+                      <StepIcon weight="duotone" className="h-6 w-6 text-[#775a26] dark:text-[#e2c08d]" />
                     </div>
-                    <span className="font-serif font-bold text-2xl text-[#e6dfcb] dark:text-[#323d2b]">
+                    <span className="font-semibold text-2xl text-[#e6e1d4] dark:text-[#2c3428]">
                       {step.step}
                     </span>
                   </div>
-                  <h3 className="font-serif font-bold text-lg text-[#2c3324] dark:text-[#fefcf1] leading-snug">
+                  <h3 className="font-semibold text-lg text-[#2c3324] dark:text-[#fefcf1] leading-snug">
                     {step.title}
                   </h3>
-                  <p className="text-xs text-[#565d4b] dark:text-[#a3ab98] leading-relaxed">
+                  <p className="text-xs text-[#555b4e] dark:text-[#a3ab98] leading-relaxed">
                     {step.description}
                   </p>
                 </div>

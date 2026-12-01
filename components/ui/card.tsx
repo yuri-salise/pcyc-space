@@ -39,7 +39,7 @@ export function CardTitle({
   return (
     <h3
       className={cn(
-        'font-serif text-xl font-bold tracking-tight text-[#2c3324] dark:text-[#fefcf1]',
+        ' text-xl font-semibold tracking-tight text-[#2c3324] dark:text-[#fefcf1]',
         className
       )}
       {...props}
@@ -55,7 +55,7 @@ export function CardDescription({
   ...props
 }: React.HTMLAttributes<HTMLParagraphElement>) {
   return (
-    <p className={cn('text-sm text-[#565d4b] dark:text-[#a3ab98]', className)} {...props}>
+    <p className={cn('text-sm text-[#555b4e] dark:text-[#a3ab98]', className)} {...props}>
       {children}
     </p>
   );
@@ -81,7 +81,7 @@ export function CardFooter({
   return (
     <div
       className={cn(
-        'flex items-center p-6 pt-0 border-t border-[#f0ebd3]/80 dark:border-[#323d2b]/80 mt-auto',
+        'flex items-center p-6 pt-0 border-t border-[#f0ebd3]/80 dark:border-[#2c3428]/80 mt-auto',
         className
       )}
       {...props}

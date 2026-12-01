@@ -146,21 +146,21 @@ export function EventScheduleTimeline({ schedule, startDate }: EventScheduleTime
   const activeDay = displaySchedule[safeDayIndex] || displaySchedule[0];
 
   return (
-    <InteractiveCard className="p-7 sm:p-10 rounded-[2.5rem] bg-white dark:bg-[#1b2117] border border-[#e6dfcb] dark:border-[#323d2b] shadow-xl space-y-8">
+    <InteractiveCard className="p-7 sm:p-10 rounded-[2.5rem] bg-white dark:bg-[#161b15] border border-[#e6e1d4] dark:border-[#2c3428] shadow-xl space-y-8">
       {/* Header & Tabs */}
-      <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-6 pb-6 border-b border-[#e6dfcb]/60 dark:border-[#323d2b]/60">
+      <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-6 pb-6 border-b border-[#e6e1d4]/60 dark:border-[#2c3428]/60">
         <div>
-          <span className="text-xs font-bold uppercase tracking-widest text-[#9a6423] dark:text-[#f0be7c] px-3 py-1 rounded-full bg-[#e0a861]/15 border border-[#e0a861]/30">
+          <span className="eyebrow">
             Camp Itinerary
           </span>
-          <h3 className="font-serif font-bold text-2xl sm:text-3xl text-[#2c3324] dark:text-[#fefcf1] mt-2">
+          <h3 className="font-semibold text-2xl sm:text-3xl text-[#2c3324] dark:text-[#fefcf1] mt-2">
             Gathering Schedule & Highlights
           </h3>
         </div>
 
         {/* Day Tab Pills */}
         {hasDynamicSchedule && displaySchedule.length > 1 && (
-          <div className="flex items-center gap-1.5 p-1 bg-[#f8f4e3] dark:bg-[#131710] rounded-2xl">
+          <div className="flex items-center gap-1.5 p-1 bg-[#f5f2e9] dark:bg-[#0f130e] rounded-2xl">
             {displaySchedule.map((day, idx) => {
               const isSelected = activeDayIndex === idx;
               return (
@@ -170,8 +170,8 @@ export function EventScheduleTimeline({ schedule, startDate }: EventScheduleTime
                   onClick={() => setActiveDayIndex(idx)}
                   className={`relative px-4 py-2 rounded-xl text-xs font-semibold transition-all duration-200 z-10 select-none ${
                     isSelected
-                      ? 'text-[#fefcf1] dark:text-[#131710] font-bold'
-                      : 'text-[#505748] dark:text-[#a3ab98] hover:text-[#2c3324] dark:hover:text-[#fefcf1]'
+                      ? 'text-[#fefcf1] dark:text-[#0f130e] font-semibold'
+                      : 'text-[#4a5143] dark:text-[#a3ab98] hover:text-[#2c3324] dark:hover:text-[#fefcf1]'
                   }`}
                 >
                   {isSelected && (
@@ -190,11 +190,11 @@ export function EventScheduleTimeline({ schedule, startDate }: EventScheduleTime
       </div>
 
       {!hasDynamicSchedule || !activeDay ? (
-        <div className="p-8 text-center rounded-2xl bg-[#f8f4e3]/40 dark:bg-[#131710]/40 border border-[#e6dfcb] dark:border-[#323d2b] space-y-2">
-          <p className="font-serif font-bold text-lg text-[#2c3324] dark:text-[#fefcf1]">
+        <div className="p-8 text-center rounded-2xl bg-[#f5f2e9]/40 dark:bg-[#0f130e]/40 border border-[#e6e1d4] dark:border-[#2c3428] space-y-2">
+          <p className="font-semibold text-lg text-[#2c3324] dark:text-[#fefcf1]">
             Itinerary Under Preparation
           </p>
-          <p className="text-xs sm:text-sm text-[#565d4b] dark:text-[#a3ab98] max-w-md mx-auto leading-relaxed">
+          <p className="text-xs sm:text-sm text-[#555b4e] dark:text-[#a3ab98] max-w-md mx-auto leading-relaxed">
             The detailed hour-by-hour program and study lectures for this gathering will be published closer to the camp date.
           </p>
         </div>
@@ -202,10 +202,10 @@ export function EventScheduleTimeline({ schedule, startDate }: EventScheduleTime
         <>
           {/* Subtitle */}
           <div className="space-y-1">
-            <h4 className="font-serif font-bold text-xl text-[#2c3324] dark:text-[#fefcf1]">
+            <h4 className="font-semibold text-xl text-[#2c3324] dark:text-[#fefcf1]">
               {activeDay.title}
             </h4>
-            <p className="text-xs sm:text-sm text-[#565d4b] dark:text-[#a3ab98]">
+            <p className="text-xs sm:text-sm text-[#555b4e] dark:text-[#a3ab98]">
               {activeDay.subtitle}
             </p>
           </div>
@@ -225,22 +225,22 @@ export function EventScheduleTimeline({ schedule, startDate }: EventScheduleTime
                 return (
                   <div
                     key={idx}
-                    className="p-4 sm:p-5 rounded-2xl bg-[#f8f4e3]/60 dark:bg-[#131710]/60 border border-[#e6dfcb] dark:border-[#323d2b] flex items-start gap-4 hover:border-[#e0a861]/60 transition-colors"
+                    className="p-4 sm:p-5 rounded-2xl bg-[#f5f2e9]/60 dark:bg-[#0f130e]/60 border border-[#e6e1d4] dark:border-[#2c3428] flex items-start gap-4 hover:border-[#e0a861]/60 transition-colors"
                   >
-                    <div className="h-10 w-10 rounded-xl bg-[#fbf1e2] dark:bg-[#252e1f] text-[#e0a861] flex items-center justify-center shrink-0 shadow-xs">
-                      <EventIcon weight="duotone" className="h-5 w-5 text-[#9a6423] dark:text-[#f0be7c]" />
+                    <div className="h-10 w-10 rounded-xl bg-[#f3eddf] dark:bg-[#1f261c] text-[#e0a861] flex items-center justify-center shrink-0 shadow-xs">
+                      <EventIcon weight="duotone" className="h-5 w-5 text-[#775a26] dark:text-[#e2c08d]" />
                     </div>
                     <div className="space-y-1 flex-1 min-w-0">
                       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-1">
-                        <strong className="font-serif text-base text-[#2c3324] dark:text-[#fefcf1]">
+                        <strong className="text-base text-[#2c3324] dark:text-[#fefcf1]">
                           {event.title}
                         </strong>
-                        <span className="text-xs font-mono font-bold text-[#9a6423] dark:text-[#f0be7c] px-2.5 py-0.5 rounded-lg bg-[#e0a861]/15 shrink-0 w-fit">
+                        <span className="text-xs tabular-nums font-semibold text-[#775a26] dark:text-[#e2c08d] px-2.5 py-0.5 rounded-lg bg-[#e0a861]/15 shrink-0 w-fit">
                           {event.time}
                         </span>
                       </div>
                       {event.desc && (
-                        <p className="text-xs text-[#565d4b] dark:text-[#a3ab98] leading-relaxed">
+                        <p className="text-xs text-[#555b4e] dark:text-[#a3ab98] leading-relaxed">
                           {event.desc}
                         </p>
                       )}

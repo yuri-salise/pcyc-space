@@ -126,12 +126,10 @@ export function EcclesiasMapView({ ecclesias }: EcclesiasMapViewProps) {
         <div style="padding: 16px; min-width: 250px; max-width: 300px; font-family: inherit;">
           <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 6px;">
             <span style="
-              font-size: 10px;
-              font-weight: 700;
-              text-transform: uppercase;
-              letter-spacing: 0.05em;
+              font-size: 12px;
+              font-weight: 600;
               background: rgba(224, 168, 97, 0.2);
-              color: #9a6423;
+              color: #775a26;
               padding: 2px 8px;
               border-radius: 9999px;
               border: 1px solid rgba(224, 168, 97, 0.4);
@@ -238,7 +236,9 @@ export function EcclesiasMapView({ ecclesias }: EcclesiasMapViewProps) {
         zoom: REGION_CENTERS.ALL.zoom,
         zoomControl: false,
         attributionControl: true,
-        scrollWheelZoom: true,
+        // Zoom with the buttons or a pinch: the wheel and one finger must keep scrolling the page.
+        scrollWheelZoom: false,
+        dragging: !L.Browser.mobile,
       });
 
       // Zoom Controls at Bottom Right
@@ -333,10 +333,10 @@ export function EcclesiasMapView({ ecclesias }: EcclesiasMapViewProps) {
   return (
     <div className="space-y-6">
       {/* Search & Region Filter Bar */}
-      <div className="flex flex-col lg:flex-row items-stretch lg:items-center justify-between gap-4 p-3 sm:p-4 rounded-3xl bg-white dark:bg-[#1b2117] border border-[#e6dfcb] dark:border-[#323d2b] shadow-sm">
+      <div className="flex flex-col lg:flex-row items-stretch lg:items-center justify-between gap-4 p-3 sm:p-4 rounded-3xl bg-white dark:bg-[#161b15] border border-[#e6e1d4] dark:border-[#2c3428] shadow-sm">
         
         {/* Region Filter Pills with Live Counter Badges */}
-        <div className="flex flex-wrap items-center gap-1.5 p-1 bg-[#f8f4e3] dark:bg-[#131710] rounded-2xl">
+        <div className="flex flex-wrap items-center gap-1.5 p-1 bg-[#f5f2e9] dark:bg-[#0f130e] rounded-2xl">
           {(['ALL', 'Luzon', 'Visayas', 'Mindanao'] as const).map((reg) => {
             const isSelected = selectedRegion === reg;
             const count = regionCounts[reg];
@@ -347,16 +347,16 @@ export function EcclesiasMapView({ ecclesias }: EcclesiasMapViewProps) {
                 onClick={() => handleFlyToRegion(reg)}
                 className={`relative px-3.5 sm:px-4 py-2 rounded-xl text-xs font-semibold transition-all duration-200 flex items-center gap-2 select-none ${
                   isSelected
-                    ? 'bg-[#2c3324] dark:bg-[#e0a861] text-[#fefcf1] dark:text-[#1b2117] font-bold shadow-xs'
-                    : 'text-[#505748] dark:text-[#a3ab98] hover:text-[#2c3324] dark:hover:text-[#fefcf1]'
+                    ? 'bg-[#2c3324] dark:bg-[#e0a861] text-[#fefcf1] dark:text-[#161b15] font-semibold shadow-xs'
+                    : 'text-[#4a5143] dark:text-[#a3ab98] hover:text-[#2c3324] dark:hover:text-[#fefcf1]'
                 }`}
               >
                 <span>{reg === 'ALL' ? 'All Archipelago' : reg}</span>
                 <span
-                  className={`text-[10px] px-1.5 py-0.2 rounded-md font-mono ${
+                  className={`text-xs px-1.5 py-0.2 rounded-md tabular-nums ${
                     isSelected
                       ? 'bg-white/20 dark:bg-black/20 text-inherit'
-                      : 'bg-black/5 dark:bg-white/10 text-[#565d4b] dark:text-[#8a9180]'
+                      : 'bg-black/5 dark:bg-white/10 text-[#555b4e] dark:text-[#8a9180]'
                   }`}
                 >
                   {count}
@@ -369,14 +369,14 @@ export function EcclesiasMapView({ ecclesias }: EcclesiasMapViewProps) {
         {/* Search Bar & Mobile Tab Switcher */}
         <div className="flex items-center gap-3">
           {/* Mobile View Toggle (Map vs List) */}
-          <div className="flex lg:hidden items-center p-1 bg-[#f8f4e3] dark:bg-[#131710] rounded-2xl border border-[#e6dfcb] dark:border-[#323d2b]">
+          <div className="flex lg:hidden items-center p-1 bg-[#f5f2e9] dark:bg-[#0f130e] rounded-2xl border border-[#e6e1d4] dark:border-[#2c3428]">
             <button
               type="button"
               onClick={() => setMobileTab('map')}
-              className={`p-2 rounded-xl text-xs font-bold flex items-center gap-1.5 transition-all ${
+              className={`p-2 rounded-xl text-xs font-semibold flex items-center gap-1.5 transition-all ${
                 mobileTab === 'map'
                   ? 'bg-[#2c3324] text-white'
-                  : 'text-[#565d4b] hover:text-[#2c3324]'
+                  : 'text-[#555b4e] hover:text-[#2c3324]'
               }`}
             >
               <MapTrifold weight="bold" className="h-4 w-4" />
@@ -385,10 +385,10 @@ export function EcclesiasMapView({ ecclesias }: EcclesiasMapViewProps) {
             <button
               type="button"
               onClick={() => setMobileTab('list')}
-              className={`p-2 rounded-xl text-xs font-bold flex items-center gap-1.5 transition-all ${
+              className={`p-2 rounded-xl text-xs font-semibold flex items-center gap-1.5 transition-all ${
                 mobileTab === 'list'
                   ? 'bg-[#2c3324] text-white'
-                  : 'text-[#565d4b] hover:text-[#2c3324]'
+                  : 'text-[#555b4e] hover:text-[#2c3324]'
               }`}
             >
               <ListDashes weight="bold" className="h-4 w-4" />
@@ -398,19 +398,19 @@ export function EcclesiasMapView({ ecclesias }: EcclesiasMapViewProps) {
 
           {/* Search Input */}
           <div className="relative flex-1 lg:w-80">
-            <MagnifyingGlass className="absolute left-3.5 top-1/2 -translate-y-1/2 h-4 w-4 text-[#565d4b] dark:text-[#a3ab98]" />
+            <MagnifyingGlass className="absolute left-3.5 top-1/2 -translate-y-1/2 h-4 w-4 text-[#555b4e] dark:text-[#a3ab98]" />
             <input
               type="text"
               placeholder="Search by ecclesia, city, or address..."
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
-              className="w-full pl-10 pr-9 py-2.5 text-xs bg-[#fefcf1] dark:bg-[#131710] border border-[#e6dfcb] dark:border-[#323d2b] rounded-2xl text-[#2c3324] dark:text-[#fefcf1] placeholder-[#707666] dark:placeholder-[#8a9180] focus:outline-none focus:border-[#e0a861] focus:ring-2 focus:ring-[#e0a861]/20 transition-all"
+              className="w-full pl-10 pr-9 py-2.5 text-xs bg-[#fefcf1] dark:bg-[#0f130e] border border-[#e6e1d4] dark:border-[#2c3428] rounded-2xl text-[#2c3324] dark:text-[#fefcf1] placeholder-[#555b4e] dark:placeholder-[#8a9180] focus:outline-none focus:border-[#e0a861] focus:ring-2 focus:ring-[#e0a861]/20 transition-all"
             />
             {searchQuery && (
               <button
                 type="button"
                 onClick={() => setSearchQuery('')}
-                className="absolute right-3 top-1/2 -translate-y-1/2 p-1 text-[#565d4b] hover:text-[#2c3324] rounded-full hover:bg-black/5"
+                className="absolute right-3 top-1/2 -translate-y-1/2 p-1 text-[#555b4e] hover:text-[#2c3324] rounded-full hover:bg-black/5"
               >
                 <X className="h-3.5 w-3.5" />
               </button>
@@ -424,20 +424,20 @@ export function EcclesiasMapView({ ecclesias }: EcclesiasMapViewProps) {
         
         {/* Left Interactive Leaflet Map Canvas */}
         <div
-          className={`lg:col-span-7 xl:col-span-8 rounded-3xl overflow-hidden border border-[#e6dfcb] dark:border-[#323d2b] shadow-xl relative bg-[#f8f4e3] dark:bg-[#131710] h-[550px] sm:h-[640px] ${
+          className={`lg:col-span-7 xl:col-span-8 rounded-3xl overflow-hidden border border-[#e6e1d4] dark:border-[#2c3428] shadow-xl relative bg-[#f5f2e9] dark:bg-[#0f130e] h-[550px] sm:h-[640px] ${
             mobileTab === 'list' ? 'hidden lg:block' : 'block'
           }`}
         >
           <div ref={mapContainerRef} className="w-full h-full pcyc-map-container z-0" />
 
           {/* Map Top-Left Overlay Badge */}
-          <div className="absolute top-4 left-4 z-[400] bg-white/95 dark:bg-[#1b2117]/95 backdrop-blur-md px-4 py-2 rounded-full border border-[#e6dfcb] dark:border-[#323d2b] shadow-lg flex items-center gap-2.5 text-xs font-bold text-[#2c3324] dark:text-[#fefcf1]">
+          <div className="absolute top-4 left-4 z-[400] bg-white/95 dark:bg-[#161b15]/95 backdrop-blur-md px-4 py-2 rounded-full border border-[#e6e1d4] dark:border-[#2c3428] shadow-lg flex items-center gap-2.5 text-xs font-semibold text-[#2c3324] dark:text-[#fefcf1]">
             <Compass weight="duotone" className="h-4 w-4 text-[#e0a861]" />
             <span>{filteredEcclesias.length} Gathering{filteredEcclesias.length !== 1 ? 's' : ''} Pinned</span>
           </div>
 
           {/* Map Bottom-Left Legend */}
-          <div className="absolute bottom-4 left-4 z-[400] bg-white/95 dark:bg-[#1b2117]/95 backdrop-blur-md px-3.5 py-2 rounded-2xl border border-[#e6dfcb] dark:border-[#323d2b] shadow-lg hidden sm:flex items-center gap-4 text-[11px] font-semibold text-[#505748] dark:text-[#a3ab98]">
+          <div className="absolute bottom-4 left-4 z-[400] bg-white/95 dark:bg-[#161b15]/95 backdrop-blur-md px-3.5 py-2 rounded-2xl border border-[#e6e1d4] dark:border-[#2c3428] shadow-lg hidden sm:flex items-center gap-4 text-xs font-semibold text-[#4a5143] dark:text-[#a3ab98]">
             <div className="flex items-center gap-1.5">
               <span className="h-2.5 w-2.5 rounded-full bg-[#e0a861] border border-[#2c3324]" />
               <span>Luzon</span>
@@ -460,14 +460,14 @@ export function EcclesiasMapView({ ecclesias }: EcclesiasMapViewProps) {
           }`}
         >
           {/* Header Card */}
-          <div className="p-5 rounded-3xl bg-white dark:bg-[#1b2117] border border-[#e6dfcb] dark:border-[#323d2b] shadow-sm space-y-1">
-            <h3 className="font-serif font-bold text-xl text-[#2c3324] dark:text-[#fefcf1] flex items-center justify-between">
+          <div className="p-5 rounded-3xl bg-white dark:bg-[#161b15] border border-[#e6e1d4] dark:border-[#2c3428] shadow-sm space-y-1">
+            <h3 className="font-semibold text-xl text-[#2c3324] dark:text-[#fefcf1] flex items-center justify-between">
               <span>Ecclesia Directory</span>
-              <span className="text-xs font-mono font-bold px-2.5 py-0.5 rounded-full bg-[#e0a861]/20 text-[#9a6423] dark:text-[#f0be7c]">
+              <span className="text-xs tabular-nums font-semibold px-2.5 py-0.5 rounded-full bg-[#e0a861]/20 text-[#775a26] dark:text-[#e2c08d]">
                 {filteredEcclesias.length} Active
               </span>
             </h3>
-            <p className="text-xs text-[#565d4b] dark:text-[#a3ab98]">
+            <p className="text-xs text-[#555b4e] dark:text-[#a3ab98]">
               Select any ecclesia to center on the map and view fellowship schedules.
             </p>
           </div>
@@ -475,12 +475,12 @@ export function EcclesiasMapView({ ecclesias }: EcclesiasMapViewProps) {
           {/* Scrollable Ecclesias Cards */}
           <div className="flex-1 overflow-y-auto space-y-3 pr-1 max-h-[540px]">
             {filteredEcclesias.length === 0 ? (
-              <div className="p-12 text-center bg-white dark:bg-[#1b2117] rounded-3xl border border-[#e6dfcb] dark:border-[#323d2b] space-y-2 shadow-sm">
-                <MapPin className="h-8 w-8 text-[#9a6423] dark:text-[#f0be7c] mx-auto opacity-70" />
-                <h4 className="font-serif font-bold text-base text-[#2c3324] dark:text-[#fefcf1]">
+              <div className="p-12 text-center bg-white dark:bg-[#161b15] rounded-3xl border border-[#e6e1d4] dark:border-[#2c3428] space-y-2 shadow-sm">
+                <MapPin className="h-8 w-8 text-[#775a26] dark:text-[#e2c08d] mx-auto opacity-70" />
+                <h4 className="font-semibold text-base text-[#2c3324] dark:text-[#fefcf1]">
                   No gatherings found
                 </h4>
-                <p className="text-xs text-[#565d4b] dark:text-[#a3ab98]">
+                <p className="text-xs text-[#555b4e] dark:text-[#a3ab98]">
                   No ecclesias match &ldquo;{searchQuery}&rdquo;. Try clearing filters.
                 </p>
               </div>
@@ -500,27 +500,27 @@ export function EcclesiasMapView({ ecclesias }: EcclesiasMapViewProps) {
                     onClick={() => handleSelectEcclesia(ecc, idx)}
                     className={`p-4 sm:p-5 rounded-3xl border transition-all cursor-pointer select-none space-y-3 ${
                       isSelected
-                        ? 'bg-[#fbf1e2] dark:bg-[#252e1f] border-[#e0a861] shadow-md ring-2 ring-[#e0a861]/30'
-                        : 'bg-white dark:bg-[#1b2117] border-[#e6dfcb] dark:border-[#323d2b] hover:border-[#e0a861]/60 hover:shadow-sm'
+                        ? 'bg-[#f3eddf] dark:bg-[#1f261c] border-[#e0a861] shadow-md ring-2 ring-[#e0a861]/30'
+                        : 'bg-white dark:bg-[#161b15] border-[#e6e1d4] dark:border-[#2c3428] hover:border-[#e0a861]/60 hover:shadow-sm'
                     }`}
                   >
                     {/* Top Row: Region & City */}
                     <div className="flex items-center justify-between gap-2">
-                      <span className="text-[10px] font-bold uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-[#e0a861]/15 text-[#9a6423] dark:text-[#f0be7c] border border-[#e0a861]/30">
+                      <span className="text-xs font-semibold px-2.5 py-0.5 rounded-full bg-[#e0a861]/15 text-[#775a26] dark:text-[#e2c08d] border border-[#e0a861]/30">
                         {ecc.region}
                       </span>
-                      <span className="text-xs font-semibold text-[#565d4b] dark:text-[#a3ab98]">
+                      <span className="text-xs font-semibold text-[#555b4e] dark:text-[#a3ab98]">
                         {ecc.city}
                       </span>
                     </div>
 
                     {/* Ecclesia Title */}
-                    <h4 className="font-serif font-bold text-base text-[#2c3324] dark:text-[#fefcf1] leading-snug">
+                    <h4 className="font-semibold text-base text-[#2c3324] dark:text-[#fefcf1] leading-snug">
                       {ecc.name}
                     </h4>
 
                     {/* Address & Meeting Time */}
-                    <div className="space-y-1.5 text-xs text-[#565d4b] dark:text-[#a3ab98]">
+                    <div className="space-y-1.5 text-xs text-[#555b4e] dark:text-[#a3ab98]">
                       <div className="flex items-start gap-2">
                         <MapPin weight="duotone" className="h-4 w-4 text-[#e0a861] shrink-0 mt-0.5" />
                         <span className="leading-relaxed">{ecc.address}</span>
@@ -538,8 +538,8 @@ export function EcclesiasMapView({ ecclesias }: EcclesiasMapViewProps) {
                     </div>
 
                     {/* Action Buttons */}
-                    <div className="pt-2.5 flex items-center justify-between gap-2 border-t border-black/5 dark:border-white/5 text-xs font-bold">
-                      <span className="text-[#9a6423] dark:text-[#f0be7c] flex items-center gap-1.5">
+                    <div className="pt-2.5 flex items-center justify-between gap-2 border-t border-black/5 dark:border-white/5 text-xs font-semibold">
+                      <span className="text-[#775a26] dark:text-[#e2c08d] flex items-center gap-1.5">
                         <NavigationArrow weight="bold" className="h-3.5 w-3.5" />
                         <span>Focus on Map</span>
                       </span>
@@ -571,7 +571,7 @@ export function EcclesiasMapView({ ecclesias }: EcclesiasMapViewProps) {
                           target="_blank"
                           rel="noopener noreferrer"
                           onClick={(e) => e.stopPropagation()}
-                          className="px-2.5 py-1 rounded-xl bg-[#2c3324] dark:bg-[#e0a861] text-[#fefcf1] dark:text-[#131710] hover:opacity-90 flex items-center gap-1 transition-opacity"
+                          className="px-2.5 py-1 rounded-xl bg-[#2c3324] dark:bg-[#e0a861] text-[#fefcf1] dark:text-[#0f130e] hover:opacity-90 flex items-center gap-1 transition-opacity"
                         >
                           <span>Directions</span>
                           <ArrowSquareOut weight="bold" className="h-3 w-3" />

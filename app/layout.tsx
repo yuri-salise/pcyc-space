@@ -18,7 +18,6 @@ const sansFont = Inter({
 
 const serifFont = Newsreader({
   subsets: ['latin'],
-  style: ['normal', 'italic'],
   axes: ['opsz'],
   variable: '--font-serif',
   display: 'swap',
@@ -109,7 +108,7 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: '#2c3324',
+  themeColor: '#faf8f2',
   width: 'device-width',
   initialScale: 1,
 };

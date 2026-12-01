@@ -71,7 +71,7 @@ function NavLinks({ pendingOrders, onNavigate }: { pendingOrders: number; onNavi
     <nav aria-label="Admin" className="space-y-6">
       {GROUPS.map((group) => (
         <div key={group.title}>
-          <p className="px-3 pb-2 text-xs font-semibold text-[#565d4b] dark:text-[#a3ab98]">{group.title}</p>
+          <p className="px-3 pb-2 text-xs font-semibold text-[#555b4e] dark:text-[#a3ab98]">{group.title}</p>
           <ul className="space-y-1">
             {group.items.map(({ href, label, hint, icon: ItemIcon }) => {
               const isActive = href === active;
@@ -100,10 +100,10 @@ function NavLinks({ pendingOrders, onNavigate }: { pendingOrders: number; onNavi
                     />
                     <span className="min-w-0 flex-1 leading-tight">
                       <span className="block text-sm font-semibold">{label}</span>
-                      <span className="block text-xs text-[#565d4b] dark:text-[#a3ab98]">{hint}</span>
+                      <span className="block text-xs text-[#555b4e] dark:text-[#a3ab98]">{hint}</span>
                     </span>
                     {href === '/admin/orders' && pendingOrders > 0 && (
-                      <span className="rounded-full bg-[#e0a861] px-2 py-0.5 text-xs font-bold text-[#22291b] tabular-nums">
+                      <span className="rounded-full bg-[#e0a861] px-2 py-0.5 text-xs font-semibold text-[#22291b] tabular-nums">
                         {pendingOrders}
                         <span className="sr-only"> waiting</span>
                       </span>

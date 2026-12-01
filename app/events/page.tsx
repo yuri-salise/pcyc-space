@@ -36,9 +36,9 @@ export default async function EventsPage() {
               className="block rounded-[2rem] border border-white/15 bg-white/[0.06] p-8 sm:p-10 space-y-3 transition-transform duration-150 hover:-translate-y-0.5 active:scale-[0.98]"
             >
               <span className="block text-sm font-semibold text-[#e0a861]">Next gathering</span>
-              <span className="block font-serif text-3xl font-semibold leading-tight text-[#fefcf1]">{next.title}</span>
-              <span className="block text-[#f8f4e3]/85">{formatEventSchedule(next.startDate, next.endDate)}</span>
-              <span className="block text-[#f8f4e3]/85">{next.location}</span>
+              <span className="block text-3xl font-semibold leading-tight text-[#fefcf1]">{next.title}</span>
+              <span className="block text-[#f5f2e9]/85">{formatEventSchedule(next.startDate, next.endDate)}</span>
+              <span className="block text-[#f5f2e9]/85">{next.location}</span>
               <span className="inline-flex items-center gap-2 pt-2 font-semibold text-[#e0a861]">
                 View details <ArrowRight weight="bold" className="h-4 w-4" aria-hidden />
               </span>
@@ -61,7 +61,7 @@ export default async function EventsPage() {
       </section>
 
       {/* Events FAQ Section */}
-      <section className="py-28 bg-[#f8f4e3] dark:bg-[#1b2117] border-t border-[#e6dfcb] dark:border-[#323d2b]">
+      <section className="py-28 bg-[#f5f2e9] dark:bg-[#161b15] border-t border-[#e6e1d4] dark:border-[#2c3428]">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <EventsFaq />
         </div>

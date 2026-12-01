@@ -35,7 +35,7 @@ export default async function MerchPage() {
               <QrCode weight="duotone" className="h-8 w-8" />
             </div>
             <div className="space-y-2">
-              <h2 className="font-serif font-bold text-2xl text-[#2c3324] dark:text-[#fefcf1]">How payment works</h2>
+              <h2 className="font-semibold text-2xl text-[#2c3324] dark:text-[#fefcf1]">How payment works</h2>
               <p className="text-[#4d5542] dark:text-[#b5bcab] leading-relaxed">
                 Pay directly through {paymentSettings.platform}, then upload a screenshot of your receipt. A volunteer checks it and prepares your order.
               </p>
@@ -67,13 +67,13 @@ export default async function MerchPage() {
       <section className="py-24 bg-cream">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-12">
           <ScrollReveal className="space-y-3">
-            <span className="text-xs font-bold uppercase tracking-widest text-[#9a6423] dark:text-[#f0be7c] px-3 py-1 rounded-full bg-[#e0a861]/15 border border-[#e0a861]/30">
+            <span className="eyebrow">
               Official Collection
             </span>
-            <h2 className="font-serif text-4xl sm:text-5xl font-bold text-[#2c3324] dark:text-[#fefcf1]">
+            <h2 className="text-4xl sm:text-5xl font-semibold text-[#2c3324] dark:text-[#fefcf1]">
               Apparel & Study Essentials
             </h2>
-            <p className="text-sm sm:text-base text-[#565d4b] dark:text-[#a3ab98] max-w-xl">
+            <p className="text-sm sm:text-base text-[#555b4e] dark:text-[#a3ab98] max-w-xl">
               Quality shirts, tote bags, hoodies, and scripture accessories designed for fellowship and daily life.
             </p>
           </ScrollReveal>
@@ -89,7 +89,7 @@ export default async function MerchPage() {
       </section>
 
       {/* How Ordering Works (Step-by-step Guide) */}
-      <section className="py-28 bg-[#f8f4e3] dark:bg-[#1b2117] border-t border-[#e6dfcb] dark:border-[#323d2b]">
+      <section className="py-28 bg-[#f5f2e9] dark:bg-[#161b15] border-t border-[#e6e1d4] dark:border-[#2c3428]">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <MerchStepGuide paymentSettings={paymentSettings} />
         </div>

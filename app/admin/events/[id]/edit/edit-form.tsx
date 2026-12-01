@@ -96,7 +96,7 @@ export function EditEventForm({ event }: EditEventFormProps) {
   };
 
   return (
-    <Card className="shadow-xl rounded-3xl border border-[#e6dfcb] dark:border-[#323d2b] overflow-hidden bg-white dark:bg-[#1b2117]">
+    <Card className="shadow-xl rounded-3xl border border-[#e6e1d4] dark:border-[#2c3428] overflow-hidden bg-white dark:bg-[#161b15]">
       <form action={formAction}>
         {/* Hidden identifier inputs */}
         <input type="hidden" name="eventId" value={event.id} />
@@ -104,16 +104,16 @@ export function EditEventForm({ event }: EditEventFormProps) {
         <input type="hidden" name="existingBannerUrl" value={event.bannerUrl || ''} />
 
         {/* Header Banner */}
-        <CardHeader className="border-b border-[#e6dfcb] dark:border-[#323d2b] bg-[#f8f4e3]/60 dark:bg-[#252e1f]/60 p-6 sm:p-8">
+        <CardHeader className="border-b border-[#e6e1d4] dark:border-[#2c3428] bg-[#f5f2e9]/60 dark:bg-[#1f261c]/60 p-6 sm:p-8">
           <div className="flex items-center gap-3">
             <div className="h-10 w-10 rounded-2xl bg-[#2c3324] text-[#e0a861] flex items-center justify-center shadow-xs">
               <Calendar className="h-5 w-5" />
             </div>
             <div>
-              <CardTitle className="font-serif text-2xl sm:text-3xl font-bold text-[#2c3324] dark:text-[#fefcf1]">
+              <CardTitle className="text-2xl sm:text-3xl font-semibold text-[#2c3324] dark:text-[#fefcf1]">
                 Edit Gathering: {event.title}
               </CardTitle>
-              <CardDescription className="text-xs sm:text-sm text-[#565d4b] dark:text-[#a3ab98] mt-1">
+              <CardDescription className="text-xs sm:text-sm text-[#555b4e] dark:text-[#a3ab98] mt-1">
                 Update schedules, itinerary sessions, delegate packing lists, venue, and admissions.
               </CardDescription>
             </div>
@@ -126,7 +126,7 @@ export function EditEventForm({ event }: EditEventFormProps) {
             <div className="p-4 rounded-2xl bg-[#fdf2f2] dark:bg-[#2d1815] border border-[#f5c6cb] dark:border-[#4d201b] text-[#c0392b] dark:text-[#ef5350] text-xs sm:text-sm flex items-start gap-3 animate-shake">
               <AlertCircle className="h-5 w-5 shrink-0 mt-0.5" />
               <div className="space-y-0.5">
-                <strong className="block font-bold">Unable to Save Changes</strong>
+                <strong className="block font-semibold">Unable to Save Changes</strong>
                 <span>{state.error}</span>
               </div>
             </div>
@@ -136,9 +136,9 @@ export function EditEventForm({ event }: EditEventFormProps) {
           {/* SECTION 1: ESSENTIAL DETAILS */}
           {/* ======================================================== */}
           <div className="space-y-4 pt-2">
-            <div className="flex items-center gap-2 pb-2 border-b border-[#e6dfcb]/60 dark:border-[#323d2b]/60">
+            <div className="flex items-center gap-2 pb-2 border-b border-[#e6e1d4]/60 dark:border-[#2c3428]/60">
               <FileText className="h-4 w-4 text-[#e0a861]" />
-              <h3 className="text-sm font-bold uppercase tracking-wider text-[#2c3324] dark:text-[#fefcf1]">
+              <h3 className="text-sm font-semibold text-[#2c3324] dark:text-[#fefcf1]">
                 1. Gathering Essentials
               </h3>
             </div>
@@ -154,21 +154,21 @@ export function EditEventForm({ event }: EditEventFormProps) {
                   required
                   error={state?.fieldErrors?.title?.[0]}
                 />
-                <p className="text-[11px] text-[#565d4b] dark:text-[#a3ab98]">
+                <p className="text-xs text-[#555b4e] dark:text-[#a3ab98]">
                   Public gathering title shown across the website.
                 </p>
               </div>
 
               <div className="space-y-1">
                 <div className="flex items-center justify-between">
-                  <label className="block text-xs font-semibold text-[#2c3324] dark:text-[#fefcf1] uppercase tracking-wider">
+                  <label className="block text-xs font-semibold text-[#2c3324] dark:text-[#fefcf1]">
                     Web address <span className="text-[#c0392b]">*</span>
                   </label>
                   {isManuallyEdited && (
                     <button
                       type="button"
                       onClick={handleRegenerateSlug}
-                      className="inline-flex items-center gap-1 text-[11px] text-[#9a6423] dark:text-[#f0be7c] hover:underline font-bold"
+                      className="inline-flex items-center gap-1 text-xs text-[#775a26] dark:text-[#e2c08d] hover:underline font-semibold"
                     >
                       <Wand2 className="h-3 w-3" />
                       <span>Re-sync with Title</span>
@@ -183,8 +183,8 @@ export function EditEventForm({ event }: EditEventFormProps) {
                   required
                   error={state?.fieldErrors?.slug?.[0]}
                 />
-                <p className="text-[11px] text-[#565d4b] dark:text-[#a3ab98] truncate">
-                  Preview: <span className="font-mono text-[#9a6423] dark:text-[#f0be7c]">/events/{slug}</span>
+                <p className="text-xs text-[#555b4e] dark:text-[#a3ab98] truncate">
+                  Preview: <span className="tabular-nums text-[#775a26] dark:text-[#e2c08d]">/events/{slug}</span>
                 </p>
               </div>
             </div>
@@ -198,7 +198,7 @@ export function EditEventForm({ event }: EditEventFormProps) {
                 placeholder="e.g. Anchored in Hope: Laying Hold on Eternal Life (Hebrews 6:19)"
                 error={state?.fieldErrors?.theme?.[0]}
               />
-              <p className="text-[11px] text-[#565d4b] dark:text-[#a3ab98]">
+              <p className="text-xs text-[#555b4e] dark:text-[#a3ab98]">
                 Scripture theme displayed with quote marks on the hero banner.
               </p>
             </div>
@@ -214,7 +214,7 @@ export function EditEventForm({ event }: EditEventFormProps) {
                 rows={4}
                 error={state?.fieldErrors?.description?.[0]}
               />
-              <p className="text-[11px] text-[#565d4b] dark:text-[#a3ab98]">
+              <p className="text-xs text-[#555b4e] dark:text-[#a3ab98]">
                 Full event description displayed in the &quot;About This Gathering&quot; section.
               </p>
             </div>
@@ -224,16 +224,16 @@ export function EditEventForm({ event }: EditEventFormProps) {
           {/* SECTION 2: BANNER IMAGE */}
           {/* ======================================================== */}
           <div className="space-y-4 pt-2">
-            <div className="flex items-center gap-2 pb-2 border-b border-[#e6dfcb]/60 dark:border-[#323d2b]/60">
+            <div className="flex items-center gap-2 pb-2 border-b border-[#e6e1d4]/60 dark:border-[#2c3428]/60">
               <Sparkles className="h-4 w-4 text-[#e0a861]" />
-              <h3 className="text-sm font-bold uppercase tracking-wider text-[#2c3324] dark:text-[#fefcf1]">
+              <h3 className="text-sm font-semibold text-[#2c3324] dark:text-[#fefcf1]">
                 2. Event Banner Image
               </h3>
             </div>
 
             {event.bannerUrl && (
-              <div className="p-3.5 rounded-2xl bg-[#f8f4e3] dark:bg-[#252e1f] border border-[#e6dfcb] dark:border-[#323d2b] flex items-center gap-4">
-                <div className="relative h-16 w-28 rounded-xl overflow-hidden border border-[#e6dfcb] dark:border-[#323d2b] bg-white dark:bg-[#1b2117] shrink-0">
+              <div className="p-3.5 rounded-2xl bg-[#f5f2e9] dark:bg-[#1f261c] border border-[#e6e1d4] dark:border-[#2c3428] flex items-center gap-4">
+                <div className="relative h-16 w-28 rounded-xl overflow-hidden border border-[#e6e1d4] dark:border-[#2c3428] bg-white dark:bg-[#161b15] shrink-0">
                   <Image
                     src={event.bannerUrl}
                     alt="Current Banner"
@@ -242,8 +242,8 @@ export function EditEventForm({ event }: EditEventFormProps) {
                   />
                 </div>
                 <div className="text-xs space-y-0.5">
-                  <strong className="block text-[#2c3324] dark:text-[#fefcf1] font-bold">Current Active Banner</strong>
-                  <p className="text-[#565d4b] dark:text-[#a3ab98]">
+                  <strong className="block text-[#2c3324] dark:text-[#fefcf1] font-semibold">Current Active Banner</strong>
+                  <p className="text-[#555b4e] dark:text-[#a3ab98]">
                     To change this photo, choose a new image file below. If omitted, the current banner will be preserved.
                   </p>
                 </div>
@@ -262,17 +262,17 @@ export function EditEventForm({ event }: EditEventFormProps) {
           {/* SECTION 3: SCHEDULE DATES & TIMES */}
           {/* ======================================================== */}
           <div className="space-y-4 pt-2">
-            <div className="flex items-center gap-2 pb-2 border-b border-[#e6dfcb]/60 dark:border-[#323d2b]/60">
+            <div className="flex items-center gap-2 pb-2 border-b border-[#e6e1d4]/60 dark:border-[#2c3428]/60">
               <Clock className="h-4 w-4 text-[#e0a861]" />
-              <h3 className="text-sm font-bold uppercase tracking-wider text-[#2c3324] dark:text-[#fefcf1]">
+              <h3 className="text-sm font-semibold text-[#2c3324] dark:text-[#fefcf1]">
                 3. Dates & Timetable
               </h3>
             </div>
 
             <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
               {/* Start Date & Time */}
-              <div className="p-4 rounded-2xl bg-[#f8f4e3]/40 dark:bg-[#252e1f]/40 border border-[#e6dfcb] dark:border-[#323d2b] space-y-3">
-                <span className="text-xs font-bold uppercase tracking-wider text-[#9a6423] dark:text-[#f0be7c] block">
+              <div className="p-4 rounded-2xl bg-[#f5f2e9]/40 dark:bg-[#1f261c]/40 border border-[#e6e1d4] dark:border-[#2c3428] space-y-3">
+                <span className="text-xs font-semibold text-[#775a26] dark:text-[#e2c08d] block">
                   Check-in & Opening Session
                 </span>
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
@@ -297,8 +297,8 @@ export function EditEventForm({ event }: EditEventFormProps) {
               </div>
 
               {/* End Date & Time */}
-              <div className="p-4 rounded-2xl bg-[#f8f4e3]/40 dark:bg-[#252e1f]/40 border border-[#e6dfcb] dark:border-[#323d2b] space-y-3">
-                <span className="text-xs font-bold uppercase tracking-wider text-[#9a6423] dark:text-[#f0be7c] block">
+              <div className="p-4 rounded-2xl bg-[#f5f2e9]/40 dark:bg-[#1f261c]/40 border border-[#e6e1d4] dark:border-[#2c3428] space-y-3">
+                <span className="text-xs font-semibold text-[#775a26] dark:text-[#e2c08d] block">
                   Dismissal & Closing Session
                 </span>
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
@@ -323,8 +323,8 @@ export function EditEventForm({ event }: EditEventFormProps) {
               </div>
 
               {/* Registration Deadline */}
-              <div className="p-4 rounded-2xl bg-[#f8f4e3]/40 dark:bg-[#252e1f]/40 border border-[#e6dfcb] dark:border-[#323d2b] space-y-3 md:col-span-2">
-                <span className="text-xs font-bold uppercase tracking-wider text-[#9a6423] dark:text-[#f0be7c] block">
+              <div className="p-4 rounded-2xl bg-[#f5f2e9]/40 dark:bg-[#1f261c]/40 border border-[#e6e1d4] dark:border-[#2c3428] space-y-3 md:col-span-2">
+                <span className="text-xs font-semibold text-[#775a26] dark:text-[#e2c08d] block">
                   Registration Cut-off Deadline (Optional)
                 </span>
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 items-center">
@@ -336,7 +336,7 @@ export function EditEventForm({ event }: EditEventFormProps) {
                     onChange={(e) => setRegistrationDeadline(e.target.value)}
                     error={state?.fieldErrors?.registrationDeadline?.[0]}
                   />
-                  <p className="text-[11px] text-[#565d4b] dark:text-[#a3ab98] pt-1">
+                  <p className="text-xs text-[#555b4e] dark:text-[#a3ab98] pt-1">
                     Last day delegates can sign up on PCYC Space. Leave blank if registration remains open until the gathering begins.
                   </p>
                 </div>
@@ -348,9 +348,9 @@ export function EditEventForm({ event }: EditEventFormProps) {
           {/* SECTION 4: LOCATION & REGISTRATION ADMISSION */}
           {/* ======================================================== */}
           <div className="space-y-4 pt-2">
-            <div className="flex items-center gap-2 pb-2 border-b border-[#e6dfcb]/60 dark:border-[#323d2b]/60">
+            <div className="flex items-center gap-2 pb-2 border-b border-[#e6e1d4]/60 dark:border-[#2c3428]/60">
               <MapPin className="h-4 w-4 text-[#e0a861]" />
-              <h3 className="text-sm font-bold uppercase tracking-wider text-[#2c3324] dark:text-[#fefcf1]">
+              <h3 className="text-sm font-semibold text-[#2c3324] dark:text-[#fefcf1]">
                 4. Venue, Capacity & Registration Fee
               </h3>
             </div>
@@ -365,7 +365,7 @@ export function EditEventForm({ event }: EditEventFormProps) {
                   required
                   error={state?.fieldErrors?.location?.[0]}
                 />
-                <p className="text-[11px] text-[#565d4b] dark:text-[#a3ab98]">
+                <p className="text-xs text-[#555b4e] dark:text-[#a3ab98]">
                   Venue address or campsite location.
                 </p>
               </div>
@@ -383,9 +383,9 @@ export function EditEventForm({ event }: EditEventFormProps) {
                   required
                   error={state?.fieldErrors?.registrationFee?.[0]}
                 />
-                <p className="text-[11px] text-[#565d4b] dark:text-[#a3ab98]">
+                <p className="text-xs text-[#555b4e] dark:text-[#a3ab98]">
                   {Number(fee) === 0 ? (
-                    <span className="text-[#2e7d32] dark:text-[#66bb6a] font-bold">✓ Free Fellowship Event</span>
+                    <span className="text-[#2e7d32] dark:text-[#66bb6a] font-semibold">✓ Free Fellowship Event</span>
                   ) : (
                     <span>Paid ticketing (settled online / at venue desk)</span>
                   )}
@@ -402,7 +402,7 @@ export function EditEventForm({ event }: EditEventFormProps) {
                   placeholder="e.g. 150 (leave blank for unlimited)"
                   error={state?.fieldErrors?.maxAttendees?.[0]}
                 />
-                <p className="text-[11px] text-[#565d4b] dark:text-[#a3ab98]">
+                <p className="text-xs text-[#555b4e] dark:text-[#a3ab98]">
                   Caps registrations once capacity is reached.
                 </p>
               </div>
@@ -412,7 +412,7 @@ export function EditEventForm({ event }: EditEventFormProps) {
           {/* ======================================================== */}
           {/* SECTION 5: DYNAMIC ITINERARY BUILDER */}
           {/* ======================================================== */}
-          <div className="p-5 sm:p-6 rounded-3xl border border-[#e6dfcb] dark:border-[#323d2b] bg-[#f8f4e3]/30 dark:bg-[#1b2117]/30">
+          <div className="p-5 sm:p-6 rounded-3xl border border-[#e6e1d4] dark:border-[#2c3428] bg-[#f5f2e9]/30 dark:bg-[#161b15]/30">
             <AdminScheduleBuilder
               initialSchedule={(state?.payload?.schedule ? state.payload.schedule : event.schedule) as ScheduleItem[] | null}
               startDate={startDate}
@@ -423,7 +423,7 @@ export function EditEventForm({ event }: EditEventFormProps) {
           {/* ======================================================== */}
           {/* SECTION 6: DYNAMIC PACKING CHECKLIST BUILDER */}
           {/* ======================================================== */}
-          <div className="p-5 sm:p-6 rounded-3xl border border-[#e6dfcb] dark:border-[#323d2b] bg-[#f8f4e3]/30 dark:bg-[#1b2117]/30">
+          <div className="p-5 sm:p-6 rounded-3xl border border-[#e6e1d4] dark:border-[#2c3428] bg-[#f5f2e9]/30 dark:bg-[#161b15]/30">
             <AdminChecklistBuilder initialChecklist={(state?.payload?.checklist ? state.payload.checklist : event.checklist) as string[] | null} />
           </div>
 
@@ -431,9 +431,9 @@ export function EditEventForm({ event }: EditEventFormProps) {
           {/* SECTION 7: STATUS & PUBLICATION CONTROLS */}
           {/* ======================================================== */}
           <div className="space-y-4 pt-2">
-            <div className="flex items-center gap-2 pb-2 border-b border-[#e6dfcb]/60 dark:border-[#323d2b]/60">
+            <div className="flex items-center gap-2 pb-2 border-b border-[#e6e1d4]/60 dark:border-[#2c3428]/60">
               <Info className="h-4 w-4 text-[#e0a861]" />
-              <h3 className="text-sm font-bold uppercase tracking-wider text-[#2c3324] dark:text-[#fefcf1]">
+              <h3 className="text-sm font-semibold text-[#2c3324] dark:text-[#fefcf1]">
                 7. Status & Portal Visibility
               </h3>
             </div>
@@ -452,12 +452,12 @@ export function EditEventForm({ event }: EditEventFormProps) {
                 ]}
               />
 
-              <div className="p-4 rounded-2xl bg-[#f8f4e3] dark:bg-[#252e1f] border border-[#e6dfcb] dark:border-[#323d2b] flex items-center justify-between">
+              <div className="p-4 rounded-2xl bg-[#f5f2e9] dark:bg-[#1f261c] border border-[#e6e1d4] dark:border-[#2c3428] flex items-center justify-between">
                 <div className="space-y-0.5">
-                  <strong className="block text-xs font-bold text-[#2c3324] dark:text-[#fefcf1]">
+                  <strong className="block text-xs font-semibold text-[#2c3324] dark:text-[#fefcf1]">
                     Published on Website
                   </strong>
-                  <span className="text-[11px] text-[#565d4b] dark:text-[#a3ab98] block">
+                  <span className="text-xs text-[#555b4e] dark:text-[#a3ab98] block">
                     When active, event is visible to public visitors.
                   </span>
                 </div>
@@ -465,7 +465,7 @@ export function EditEventForm({ event }: EditEventFormProps) {
                   type="checkbox"
                   name="isPublished"
                   defaultChecked={event.isPublished}
-                  className="h-5 w-5 rounded-lg border-[#e6dfcb] dark:border-[#323d2b] text-[#2c3324] dark:text-[#e0a861] focus:ring-[#e0a861] cursor-pointer"
+                  className="h-5 w-5 rounded-lg border-[#e6e1d4] dark:border-[#2c3428] text-[#2c3324] dark:text-[#e0a861] focus:ring-[#e0a861] cursor-pointer"
                 />
               </div>
             </div>
@@ -473,7 +473,7 @@ export function EditEventForm({ event }: EditEventFormProps) {
         </CardContent>
 
         {/* Form Action Footer */}
-        <CardFooter className="flex items-center justify-between gap-4 border-t border-[#e6dfcb] dark:border-[#323d2b] bg-[#f8f4e3]/40 dark:bg-[#252e1f]/40 p-6 sm:p-8">
+        <CardFooter className="flex items-center justify-between gap-4 border-t border-[#e6e1d4] dark:border-[#2c3428] bg-[#f5f2e9]/40 dark:bg-[#1f261c]/40 p-6 sm:p-8">
           <Link href="/admin/events">
             <Button type="button" variant="outline" size="md" className="rounded-xl px-5">
               <span>Cancel</span>
@@ -485,7 +485,7 @@ export function EditEventForm({ event }: EditEventFormProps) {
             variant="primary"
             size="md"
             isLoading={isPending}
-            className="gap-2 rounded-xl px-7 shadow-md font-bold text-sm"
+            className="gap-2 rounded-xl px-7 shadow-md font-semibold text-sm"
           >
             <Save className="h-4 w-4" />
             <span>Save Gathering Changes</span>

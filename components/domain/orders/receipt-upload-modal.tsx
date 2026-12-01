@@ -49,10 +49,10 @@ export function ReceiptUploadModal({
           <div className="h-12 w-12 rounded-full bg-[#e8f5e9] text-[#2e7d32] dark:text-[#66bb6a] mx-auto flex items-center justify-center">
             <CheckCircle2 className="h-7 w-7" />
           </div>
-          <h3 className="font-serif text-lg font-bold text-[#2c3324] dark:text-[#fefcf1]">
+          <h3 className="text-lg font-semibold text-[#2c3324] dark:text-[#fefcf1]">
             Payment Receipt Submitted!
           </h3>
-          <p className="text-xs text-[#505748] dark:text-[#a3ab98] leading-relaxed">
+          <p className="text-xs text-[#4a5143] dark:text-[#a3ab98] leading-relaxed">
             {state.message || 'Your proof of payment has been queued for verification.'}
           </p>
           <div className="pt-2">
@@ -79,25 +79,25 @@ export function ReceiptUploadModal({
           )}
 
           {/* Account Instruction */}
-          <div className="p-3.5 rounded-xl bg-[#f8f4e3] dark:bg-[#1b2117] border border-[#e6dfcb] dark:border-[#323d2b] space-y-2 text-xs">
+          <div className="p-3.5 rounded-xl bg-[#f5f2e9] dark:bg-[#161b15] border border-[#e6e1d4] dark:border-[#2c3428] space-y-2 text-xs">
             <div className="flex items-center justify-between">
-              <span className="font-bold text-[#2c3324] dark:text-[#fefcf1]">Total Payable:</span>
-              <span className="font-serif font-bold text-sm text-[#9a6423] dark:text-[#f0be7c]">
+              <span className="font-semibold text-[#2c3324] dark:text-[#fefcf1]">Total Payable:</span>
+              <span className="font-semibold text-sm text-[#775a26] dark:text-[#e2c08d]">
                 {formatCurrency(Number(amount))}
               </span>
             </div>
-            <div className="border-t border-[#e6dfcb]/80 dark:border-[#323d2b]/80 pt-2 flex items-center justify-between">
-              <span className="text-[#565d4b] dark:text-[#a3ab98]">{paymentSettings.platform} Account:</span>
-              <span className="font-mono font-bold text-[#2c3324] dark:text-[#fefcf1]">
+            <div className="border-t border-[#e6e1d4]/80 dark:border-[#2c3428]/80 pt-2 flex items-center justify-between">
+              <span className="text-[#555b4e] dark:text-[#a3ab98]">{paymentSettings.platform} Account:</span>
+              <span className="tabular-nums font-semibold text-[#2c3324] dark:text-[#fefcf1]">
                 {paymentSettings.accountNumber} ({paymentSettings.accountName})
               </span>
             </div>
           </div>
 
           <input type="hidden" name="paymentPlatform" value={paymentSettings.platform} />
-          <div className="p-3 rounded-xl bg-white dark:bg-[#1b2117] border border-[#d3dec2] flex items-center justify-between text-xs">
-            <span className="text-[#565d4b] dark:text-[#a3ab98]">Payment Method:</span>
-            <span className="font-bold text-[#2c3324] dark:text-[#fefcf1]">
+          <div className="p-3 rounded-xl bg-white dark:bg-[#161b15] border border-[#d3dec2] flex items-center justify-between text-xs">
+            <span className="text-[#555b4e] dark:text-[#a3ab98]">Payment Method:</span>
+            <span className="font-semibold text-[#2c3324] dark:text-[#fefcf1]">
               {paymentSettings.platform} ({paymentSettings.accountNumber})
             </span>
           </div>
@@ -124,7 +124,7 @@ export function ReceiptUploadModal({
             helperText="Upload the confirmation screenshot saved from your payment app."
           />
 
-          <div className="flex justify-end gap-2 pt-2 border-t border-[#e6dfcb] dark:border-[#323d2b]">
+          <div className="flex justify-end gap-2 pt-2 border-t border-[#e6e1d4] dark:border-[#2c3428]">
             <Button type="button" variant="outline" size="md" onClick={onClose}>
               <span>Cancel</span>
             </Button>

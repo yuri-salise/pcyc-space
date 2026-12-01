@@ -19,17 +19,17 @@ export async function Footer() {
       : 'Nationwide Philippine Ecclesias';
 
   return (
-    <footer className="bg-[#2c3324] text-[#fefcf1] border-t border-[#3d4632] mt-auto">
+    <footer className="bg-[#2c3324] text-[#fefcf1] border-t border-[#3a4432] mt-auto">
       {/* Top Banner / Scripture Inspiration */}
-      <div className="border-b border-[#3d4632] bg-[#22281c] py-6 px-4">
+      <div className="border-b border-[#3a4432] bg-[#22281c] py-6 px-4">
         <div className="max-w-7xl mx-auto flex flex-col md:flex-row items-center justify-between gap-4 text-center md:text-left">
           <div className="flex items-center gap-3">
             <span className="h-2 w-2 rounded-full bg-[#e0a861] animate-pulse" />
-            <p className="text-sm font-serif italic text-[#f8f4e3]/90">
+            <p className="scripture text-base text-[#f5f2e9]/90">
               &ldquo;Remember now thy Creator in the days of thy youth&rdquo;
             </p>
           </div>
-          <span className="text-xs tracking-wider uppercase text-[#e0a861] font-semibold">
+          <span className="text-xs text-[#e0a861] font-semibold">
             Ecclesiastes 12:1
           </span>
         </div>
@@ -50,11 +50,11 @@ export async function Footer() {
                   className="object-contain"
                 />
               </div>
-              <span className="font-serif font-bold text-xl text-[#fefcf1]">
+              <span className="font-semibold text-xl text-[#fefcf1]">
                 PCYC Space
               </span>
             </div>
-            <p className="text-sm text-[#f8f4e3]/75 max-w-md leading-relaxed">
+            <p className="text-sm text-[#f5f2e9]/75 max-w-md leading-relaxed">
               Philippine Christadelphian Youth Circle is the united fellowship of
               brothers, sisters, and friends across the Philippine ecclesias. We gather
               to study the Scriptures, build lifelong friendships, and serve in Christ.
@@ -67,10 +67,10 @@ export async function Footer() {
 
           {/* Col 2: Navigation Links */}
           <div className="space-y-3">
-            <h4 className="font-serif font-semibold text-sm uppercase tracking-wider text-[#e0a861]">
+            <h4 className="font-semibold text-sm text-[#e0a861]">
               Explore
             </h4>
-            <ul className="space-y-2 text-sm text-[#f8f4e3]/80">
+            <ul className="space-y-2 text-sm text-[#f5f2e9]/80">
               <li>
                 <Link href="/" className="hover:text-[#e0a861] transition-colors">
                   Home
@@ -96,10 +96,10 @@ export async function Footer() {
 
           {/* Col 3: Community & Connect */}
           <div className="space-y-3">
-            <h4 className="font-serif font-semibold text-sm uppercase tracking-wider text-[#e0a861]">
+            <h4 className="font-semibold text-sm text-[#e0a861]">
               Community
             </h4>
-            <ul className="space-y-2 text-sm text-[#f8f4e3]/80">
+            <ul className="space-y-2 text-sm text-[#f5f2e9]/80">
               <li>
                 <Link href="/register" className="hover:text-[#e0a861] transition-colors">
                   Join as Member / Friend
@@ -124,7 +124,7 @@ export async function Footer() {
         </div>
 
         {/* Bottom Bar */}
-        <div className="mt-12 pt-8 border-t border-[#3d4632] flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-[#f8f4e3]/60">
+        <div className="mt-12 pt-8 border-t border-[#3a4432] flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-[#f5f2e9]/60">
           <p>© {new Date().getFullYear()} Philippine Christadelphian Youth Circle. All rights reserved.</p>
           <p className="flex items-center gap-1">
             Built with <Heart className="h-3 w-3 text-[#e0a861] fill-current" /> for the brotherhood

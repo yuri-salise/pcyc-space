@@ -62,27 +62,27 @@ export default async function ProductDetailPage({ params }: ProductDetailPagePro
   return (
     <div className="flex flex-col w-full bg-cream min-h-screen overflow-hidden">
       {/* Top Editorial Breadcrumbs Bar */}
-      <div className="bg-[#f8f4e3] dark:bg-[#1b2117] py-3.5 border-b border-[#e6dfcb] dark:border-[#323d2b]">
+      <div className="bg-[#f5f2e9] dark:bg-[#161b15] py-3.5 border-b border-[#e6e1d4] dark:border-[#2c3428]">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <nav className="flex items-center gap-2 text-xs font-medium text-[#565d4b] dark:text-[#a3ab98] overflow-x-auto whitespace-nowrap">
+          <nav className="flex items-center gap-2 text-xs font-medium text-[#555b4e] dark:text-[#a3ab98] overflow-x-auto whitespace-nowrap">
             <Link
               href="/"
               className="hover:text-[#2c3324] dark:hover:text-[#fefcf1] transition-colors"
             >
               Home
             </Link>
-            <span className="text-[#c5ccc0] dark:text-[#5a634e]">/</span>
+            <span className="text-[#c5ccc0] dark:text-[#555b4e]">/</span>
             <Link
               href="/merch"
               className="hover:text-[#2c3324] dark:hover:text-[#fefcf1] transition-colors"
             >
               Merch Store
             </Link>
-            <span className="text-[#c5ccc0] dark:text-[#5a634e]">/</span>
-            <span className="text-[#9a6423] dark:text-[#f0be7c] font-semibold">
+            <span className="text-[#c5ccc0] dark:text-[#555b4e]">/</span>
+            <span className="text-[#775a26] dark:text-[#e2c08d] font-semibold">
               {product.category}
             </span>
-            <span className="text-[#c5ccc0] dark:text-[#5a634e]">/</span>
+            <span className="text-[#c5ccc0] dark:text-[#555b4e]">/</span>
             <span className="text-[#2c3324] dark:text-[#fefcf1] font-semibold truncate max-w-[240px]">
               {product.name}
             </span>
@@ -107,27 +107,27 @@ export default async function ProductDetailPage({ params }: ProductDetailPagePro
               {/* 3D Bento Features Pods */}
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 {/* Mission Impact Pod */}
-                <InteractiveCard className="h-full p-5 rounded-3xl bg-white dark:bg-[#1b2117] border border-[#e6dfcb] dark:border-[#323d2b] shadow-xs hover:border-[#e0a861]/60 transition-all space-y-2">
-                  <div className="h-10 w-10 rounded-2xl bg-[#fbf1e2] dark:bg-[#252e1f] text-[#e0a861] flex items-center justify-center shadow-xs">
-                    <HandHeart weight="duotone" className="h-5 w-5 text-[#9a6423] dark:text-[#f0be7c]" />
+                <InteractiveCard className="h-full p-5 rounded-3xl bg-white dark:bg-[#161b15] border border-[#e6e1d4] dark:border-[#2c3428] shadow-xs hover:border-[#e0a861]/60 transition-all space-y-2">
+                  <div className="h-10 w-10 rounded-2xl bg-[#f3eddf] dark:bg-[#1f261c] text-[#e0a861] flex items-center justify-center shadow-xs">
+                    <HandHeart weight="duotone" className="h-5 w-5 text-[#775a26] dark:text-[#e2c08d]" />
                   </div>
-                  <strong className="block font-serif text-base text-[#2c3324] dark:text-[#fefcf1]">
+                  <strong className="block text-base text-[#2c3324] dark:text-[#fefcf1]">
                     100% Mission Funded
                   </strong>
-                  <p className="text-xs text-[#565d4b] dark:text-[#a3ab98] leading-relaxed">
+                  <p className="text-xs text-[#555b4e] dark:text-[#a3ab98] leading-relaxed">
                     Every purchase directly subsidizes boat & bus fares for provincial youth delegates.
                   </p>
                 </InteractiveCard>
 
                 {/* Fulfillment Pod */}
-                <InteractiveCard className="h-full p-5 rounded-3xl bg-white dark:bg-[#1b2117] border border-[#e6dfcb] dark:border-[#323d2b] shadow-xs hover:border-[#e0a861]/60 transition-all space-y-2">
-                  <div className="h-10 w-10 rounded-2xl bg-[#fbf1e2] dark:bg-[#252e1f] text-[#e0a861] flex items-center justify-center shadow-xs">
-                    <Truck weight="duotone" className="h-5 w-5 text-[#9a6423] dark:text-[#f0be7c]" />
+                <InteractiveCard className="h-full p-5 rounded-3xl bg-white dark:bg-[#161b15] border border-[#e6e1d4] dark:border-[#2c3428] shadow-xs hover:border-[#e0a861]/60 transition-all space-y-2">
+                  <div className="h-10 w-10 rounded-2xl bg-[#f3eddf] dark:bg-[#1f261c] text-[#e0a861] flex items-center justify-center shadow-xs">
+                    <Truck weight="duotone" className="h-5 w-5 text-[#775a26] dark:text-[#e2c08d]" />
                   </div>
-                  <strong className="block font-serif text-base text-[#2c3324] dark:text-[#fefcf1]">
+                  <strong className="block text-base text-[#2c3324] dark:text-[#fefcf1]">
                     Camp Pickup or Door Ship
                   </strong>
-                  <p className="text-xs text-[#565d4b] dark:text-[#a3ab98] leading-relaxed">
+                  <p className="text-xs text-[#555b4e] dark:text-[#a3ab98] leading-relaxed">
                     Free pickup at nationwide camp check-in, or door-to-door courier anywhere in PH.
                   </p>
                 </InteractiveCard>
@@ -139,8 +139,8 @@ export default async function ProductDetailPage({ params }: ProductDetailPagePro
               {/* Product Header & Pricing */}
               <div className="space-y-3">
                 {/* Category & Availability Bar */}
-                <div className="flex flex-wrap items-center gap-2.5 text-xs font-bold uppercase tracking-wider">
-                  <span className="px-3 py-1 rounded-full bg-[#e0a861]/15 text-[#9a6423] dark:text-[#f0be7c] border border-[#e0a861]/30">
+                <div className="flex flex-wrap items-center gap-2.5 text-xs font-semibold">
+                  <span className="px-3 py-1 rounded-full bg-[#e0a861]/15 text-[#775a26] dark:text-[#e2c08d] border border-[#e0a861]/30">
                     {product.category}
                   </span>
                   {product.isAvailable ? (
@@ -149,21 +149,21 @@ export default async function ProductDetailPage({ params }: ProductDetailPagePro
                       In Stock & Ready
                     </span>
                   ) : (
-                    <span className="px-3 py-1 rounded-full bg-[#707666]/10 text-[#565d4b] dark:text-[#a3ab98] border border-[#707666]/20 text-xs font-semibold">
+                    <span className="px-3 py-1 rounded-full bg-[#555b4e]/10 text-[#555b4e] dark:text-[#a3ab98] border border-[#555b4e]/20 text-xs font-semibold">
                       Made-to-Order Batch
                     </span>
                   )}
                 </div>
                 
                 {/* Product Title */}
-                <h1 className="font-serif text-3xl sm:text-4xl lg:text-5xl font-bold text-[#2c3324] dark:text-[#fefcf1] tracking-tight leading-[1.1]">
+                <h1 className="text-3xl sm:text-4xl lg:text-5xl font-semibold text-[#2c3324] dark:text-[#fefcf1] tracking-tight leading-[1.1]">
                   {product.name}
                 </h1>
                 
                 {/* Price & Support Notice */}
                 <div className="flex flex-wrap items-baseline gap-3 pt-1">
-                  <PriceTag price={product.price} className="text-3xl sm:text-4xl text-[#9a6423] dark:text-[#f0be7c] font-serif font-bold" />
-                  <span className="text-xs text-[#565d4b] dark:text-[#a3ab98] font-medium">
+                  <PriceTag price={product.price} className="text-3xl sm:text-4xl text-[#775a26] dark:text-[#e2c08d] font-semibold" />
+                  <span className="text-xs text-[#555b4e] dark:text-[#a3ab98] font-medium">
                     • 100% Proceeds Fund Youth Ministry Camps
                   </span>
                 </div>
@@ -171,9 +171,9 @@ export default async function ProductDetailPage({ params }: ProductDetailPagePro
 
               {/* Available Sizes Overview & Size Guide */}
               {sizes.length > 0 && (
-                <div className="pt-2 pb-1 space-y-3 border-t border-[#e6dfcb] dark:border-[#323d2b]">
+                <div className="pt-2 pb-1 space-y-3 border-t border-[#e6e1d4] dark:border-[#2c3428]">
                   <div className="flex items-center justify-between">
-                    <span className="text-xs font-bold uppercase tracking-wider text-[#2c3324] dark:text-[#fefcf1]">
+                    <span className="text-xs font-semibold text-[#2c3324] dark:text-[#fefcf1]">
                       Manufactured Sizes
                     </span>
                     {product.category === 'Apparel' && <ProductSizeGuideModal />}
@@ -182,7 +182,7 @@ export default async function ProductDetailPage({ params }: ProductDetailPagePro
                     {sizes.map((s) => (
                       <span
                         key={s}
-                        className="px-3.5 py-1.5 text-xs font-bold rounded-xl bg-white dark:bg-[#1b2117] border border-[#e6dfcb] dark:border-[#323d2b] text-[#2c3324] dark:text-[#fefcf1] shadow-2xs"
+                        className="px-3.5 py-1.5 text-xs font-semibold rounded-xl bg-white dark:bg-[#161b15] border border-[#e6e1d4] dark:border-[#2c3428] text-[#2c3324] dark:text-[#fefcf1] shadow-2xs"
                       >
                         {s}
                       </span>
@@ -195,35 +195,35 @@ export default async function ProductDetailPage({ params }: ProductDetailPagePro
               <div>
                 {profile && (profile.role === 'ADMIN' || profile.role === 'SUPERADMIN') ? (
                   /* Admin View */
-                  <div className="p-8 sm:p-10 rounded-[2.5rem] bg-[#f8f4e3] dark:bg-[#1b2117] border border-[#e6dfcb] dark:border-[#323d2b] space-y-6 shadow-sm">
+                  <div className="p-8 sm:p-10 rounded-[2.5rem] bg-[#f5f2e9] dark:bg-[#161b15] border border-[#e6e1d4] dark:border-[#2c3428] space-y-6 shadow-sm">
                     <div className="flex items-center gap-4">
                       <div className="h-12 w-12 rounded-2xl bg-[#2c3324] text-[#e0a861] flex items-center justify-center shadow-md">
                         <ShieldCheck weight="duotone" className="h-6 w-6" />
                       </div>
                       <div>
-                        <h3 className="font-serif text-2xl font-bold text-[#2c3324] dark:text-[#fefcf1]">
+                        <h3 className="text-2xl font-semibold text-[#2c3324] dark:text-[#fefcf1]">
                           Admin Product CMS
                         </h3>
-                        <p className="text-xs text-[#565d4b] dark:text-[#a3ab98]">
+                        <p className="text-xs text-[#555b4e] dark:text-[#a3ab98]">
                           Logged in as {profile.email} ({profile.role})
                         </p>
                       </div>
                     </div>
 
-                    <div className="p-4 rounded-2xl bg-white/60 dark:bg-[#20271c] border border-[#e6dfcb] dark:border-[#323d2b] space-y-1 text-xs">
+                    <div className="p-4 rounded-2xl bg-white/60 dark:bg-[#191f17] border border-[#e6e1d4] dark:border-[#2c3428] space-y-1 text-xs">
                       <div className="flex justify-between">
-                        <span className="text-[#565d4b] dark:text-[#a3ab98]">Stock Count:</span>
-                        <strong className="text-[#2c3324] dark:text-[#fefcf1] font-mono">{product.stockQuantity} units</strong>
+                        <span className="text-[#555b4e] dark:text-[#a3ab98]">Stock Count:</span>
+                        <strong className="text-[#2c3324] dark:text-[#fefcf1] tabular-nums">{product.stockQuantity} units</strong>
                       </div>
                       <div className="flex justify-between">
-                        <span className="text-[#565d4b] dark:text-[#a3ab98]">Catalog Status:</span>
+                        <span className="text-[#555b4e] dark:text-[#a3ab98]">Catalog Status:</span>
                         <strong className="text-emerald-700 dark:text-emerald-400">
                           {product.isAvailable ? 'Publicly Listed' : 'Hidden from Catalog'}
                         </strong>
                       </div>
                     </div>
 
-                    <p className="text-sm text-[#5a634e] dark:text-[#a3ab98] leading-relaxed">
+                    <p className="text-sm text-[#555b4e] dark:text-[#a3ab98] leading-relaxed">
                       You are previewing this product as an administrator. To purchase this item for personal use, please use a standard member account.
                     </p>
 
@@ -243,27 +243,27 @@ export default async function ProductDetailPage({ params }: ProductDetailPagePro
                   </div>
                 ) : profile ? (
                   /* Authenticated Member View */
-                  <div className="rounded-[2.5rem] bg-white dark:bg-[#1b2117] border border-[#e6dfcb] dark:border-[#323d2b] shadow-2xl shadow-[#e0a861]/10 overflow-hidden">
+                  <div className="rounded-[2.5rem] bg-white dark:bg-[#161b15] border border-[#e6e1d4] dark:border-[#2c3428] shadow-2xl shadow-[#e0a861]/10 overflow-hidden">
                     <ProductOrderForm product={product} user={profile} paymentSettings={paymentSettings} />
                   </div>
                 ) : (
                   /* Guest View */
-                  <div className="p-8 sm:p-10 rounded-[2.5rem] bg-white dark:bg-[#1b2117] border border-[#e6dfcb] dark:border-[#323d2b] shadow-xl text-center space-y-6">
+                  <div className="p-8 sm:p-10 rounded-[2.5rem] bg-white dark:bg-[#161b15] border border-[#e6e1d4] dark:border-[#2c3428] shadow-xl text-center space-y-6">
                     <div className="h-16 w-16 rounded-2xl bg-[#2c3324] text-[#e0a861] mx-auto flex items-center justify-center shadow-lg">
                       <Tote weight="duotone" className="h-8 w-8" />
                     </div>
 
                     <div className="space-y-2">
-                      <h3 className="font-serif text-2xl sm:text-3xl font-bold text-[#2c3324] dark:text-[#fefcf1]">
+                      <h3 className="text-2xl sm:text-3xl font-semibold text-[#2c3324] dark:text-[#fefcf1]">
                         Member Checkout
                       </h3>
-                      <p className="text-xs text-[#5a634e] dark:text-[#a3ab98] max-w-sm mx-auto leading-relaxed">
+                      <p className="text-xs text-[#555b4e] dark:text-[#a3ab98] max-w-sm mx-auto leading-relaxed">
                         Sign in with your PCYC account to select sizes, choose camp pickup or courier delivery, and complete your order.
                       </p>
                     </div>
 
                     {/* Quick Features List */}
-                    <div className="p-4 rounded-2xl bg-[#f8f4e3] dark:bg-[#20271c] border border-[#e6dfcb] dark:border-[#323d2b] text-left text-xs space-y-2">
+                    <div className="p-4 rounded-2xl bg-[#f5f2e9] dark:bg-[#191f17] border border-[#e6e1d4] dark:border-[#2c3428] text-left text-xs space-y-2">
                       <div className="flex items-center gap-2 text-[#2c3324] dark:text-[#fefcf1]">
                         <span className="h-1.5 w-1.5 rounded-full bg-[#e0a861]" />
                         <span>Secure {paymentSettings.platform} receipt verification by treasury</span>
@@ -280,14 +280,14 @@ export default async function ProductDetailPage({ params }: ProductDetailPagePro
 
                     <div className="flex flex-col gap-3 pt-2">
                       <Link href={`/login?redirectTo=/merch/${product.slug}`} className="w-full">
-                        <Button variant="primary" size="lg" className="w-full gap-2 rounded-full py-5 shadow-md bg-[#2c3324] text-white hover:bg-[#3d4632] dark:bg-[#e0a861] dark:text-[#131710]">
+                        <Button variant="primary" size="lg" className="w-full gap-2 rounded-full py-5 shadow-md bg-[#2c3324] text-white hover:bg-[#3a4432] dark:bg-[#e0a861] dark:text-[#0f130e]">
                           <SignIn weight="bold" className="h-4 w-4" />
                           <span className="text-sm font-semibold">Sign In to Order</span>
                         </Button>
                       </Link>
 
                       <Link href="/register" className="w-full">
-                        <Button variant="outline" size="lg" className="w-full gap-2 rounded-full py-5 border-[#e6dfcb] dark:border-[#323d2b]">
+                        <Button variant="outline" size="lg" className="w-full gap-2 rounded-full py-5 border-[#e6e1d4] dark:border-[#2c3428]">
                           <UserCirclePlus weight="bold" className="h-4 w-4" />
                           <span className="text-sm font-semibold">Register New Account</span>
                         </Button>
@@ -298,11 +298,11 @@ export default async function ProductDetailPage({ params }: ProductDetailPagePro
               </div>
 
               {/* Description Markdown */}
-              <div className="p-6 sm:p-8 rounded-3xl bg-white dark:bg-[#1b2117] border border-[#e6dfcb] dark:border-[#323d2b] space-y-3 shadow-2xs">
-                <h3 className="text-xs font-bold uppercase tracking-wider text-[#2c3324] dark:text-[#fefcf1]">
+              <div className="p-6 sm:p-8 rounded-3xl bg-white dark:bg-[#161b15] border border-[#e6e1d4] dark:border-[#2c3428] space-y-3 shadow-2xs">
+                <h3 className="text-xs font-semibold text-[#2c3324] dark:text-[#fefcf1]">
                   Product Story & Specifications
                 </h3>
-                <div className="prose prose-sm sm:prose-base dark:prose-invert prose-p:leading-relaxed prose-li:my-1 text-[#5a634e] dark:text-[#a3ab98] font-serif">
+                <div className="prose prose-sm sm:prose-base dark:prose-invert prose-p:leading-relaxed prose-li:my-1 text-[#555b4e] dark:text-[#a3ab98]">
                   <ReactMarkdown remarkPlugins={[remarkGfm]}>
                     {product.description}
                   </ReactMarkdown>

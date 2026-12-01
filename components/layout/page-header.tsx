@@ -15,7 +15,7 @@ export function PageHeader({
   children,
 }: PageHeaderProps) {
   return (
-    <div className="relative overflow-hidden bg-[#2c3324] text-[#fefcf1] py-16 sm:py-20 lg:py-24 border-b border-[#3d4632]">
+    <div className="relative overflow-hidden bg-[#2c3324] text-[#fefcf1] py-16 sm:py-20 lg:py-24 border-b border-[#3a4432]">
       {/* Subtle background glow */}
       <div className="absolute inset-0 opacity-20 bg-[radial-gradient(ellipse_at_top,_var(--tw-gradient-stops))] from-[#e0a861] via-transparent to-transparent pointer-events-none" />
 
@@ -26,11 +26,11 @@ export function PageHeader({
               {badge}
             </Badge>
           )}
-          <h1 className="font-serif text-3xl sm:text-4xl lg:text-5xl font-bold tracking-tight text-[#fefcf1]">
+          <h1 className="text-3xl sm:text-4xl lg:text-5xl font-semibold tracking-tight text-[#fefcf1]">
             {title}
           </h1>
           {description && (
-            <p className="text-base sm:text-lg text-[#f8f4e3]/80 leading-relaxed">
+            <p className="text-base sm:text-lg text-[#f5f2e9]/80 leading-relaxed">
               {description}
             </p>
           )}

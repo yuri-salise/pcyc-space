@@ -91,30 +91,30 @@ export default function NewEventPage() {
       <div className="flex items-center justify-between">
         <Link
           href="/admin/events"
-          className="inline-flex items-center gap-1.5 text-xs text-[#505748] dark:text-[#a3ab98] hover:text-[#2c3324] dark:hover:text-[#fefcf1] font-semibold transition-colors"
+          className="inline-flex items-center gap-1.5 text-xs text-[#4a5143] dark:text-[#a3ab98] hover:text-[#2c3324] dark:hover:text-[#fefcf1] font-semibold transition-colors"
         >
           <ArrowLeft className="h-4 w-4" />
           <span>Back to events</span>
         </Link>
 
-        <span className="text-xs px-3 py-1 rounded-full font-bold uppercase tracking-wider bg-[#e0a861]/15 text-[#9a6423] dark:text-[#f0be7c] border border-[#e0a861]/30">
+        <span className="text-xs px-3 py-1 rounded-full font-semibold bg-[#e0a861]/15 text-[#775a26] dark:text-[#e2c08d] border border-[#e0a861]/30">
           Event
         </span>
       </div>
 
-      <Card className="shadow-xl rounded-3xl border border-[#e6dfcb] dark:border-[#323d2b] overflow-hidden bg-white dark:bg-[#1b2117]">
+      <Card className="shadow-xl rounded-3xl border border-[#e6e1d4] dark:border-[#2c3428] overflow-hidden bg-white dark:bg-[#161b15]">
         <form action={formAction}>
           {/* Header Banner */}
-          <CardHeader className="border-b border-[#e6dfcb] dark:border-[#323d2b] bg-[#f8f4e3]/60 dark:bg-[#252e1f]/60 p-6 sm:p-8">
+          <CardHeader className="border-b border-[#e6e1d4] dark:border-[#2c3428] bg-[#f5f2e9]/60 dark:bg-[#1f261c]/60 p-6 sm:p-8">
             <div className="flex items-center gap-3">
               <div className="h-10 w-10 rounded-2xl bg-[#2c3324] text-[#e0a861] flex items-center justify-center shadow-xs">
                 <Calendar className="h-5 w-5" />
               </div>
               <div>
-                <CardTitle className="font-serif text-2xl sm:text-3xl font-bold text-[#2c3324] dark:text-[#fefcf1]">
+                <CardTitle className="text-2xl sm:text-3xl font-semibold text-[#2c3324] dark:text-[#fefcf1]">
                   Add an event
                 </CardTitle>
-                <CardDescription className="text-xs sm:text-sm text-[#565d4b] dark:text-[#a3ab98] mt-1">
+                <CardDescription className="text-xs sm:text-sm text-[#555b4e] dark:text-[#a3ab98] mt-1">
                   Fill in what you know. You can save it hidden and finish later.
                 </CardDescription>
               </div>
@@ -127,7 +127,7 @@ export default function NewEventPage() {
               <div className="p-4 rounded-2xl bg-[#fdf2f2] dark:bg-[#2d1815] border border-[#f5c6cb] dark:border-[#4d201b] text-[#c0392b] dark:text-[#ef5350] text-xs sm:text-sm flex items-start gap-3 animate-shake">
                 <AlertCircle className="h-5 w-5 shrink-0 mt-0.5" />
                 <div className="space-y-0.5">
-                  <strong className="block font-bold">Submission Incomplete</strong>
+                  <strong className="block font-semibold">Submission Incomplete</strong>
                   <span>{state.error}</span>
                 </div>
               </div>
@@ -137,9 +137,9 @@ export default function NewEventPage() {
             {/* SECTION 1: ESSENTIAL DETAILS */}
             {/* ======================================================== */}
             <div className="space-y-4 pt-2">
-              <div className="flex items-center gap-2 pb-2 border-b border-[#e6dfcb]/60 dark:border-[#323d2b]/60">
+              <div className="flex items-center gap-2 pb-2 border-b border-[#e6e1d4]/60 dark:border-[#2c3428]/60">
                 <FileText className="h-4 w-4 text-[#e0a861]" />
-                <h3 className="text-sm font-bold uppercase tracking-wider text-[#2c3324] dark:text-[#fefcf1]">
+                <h3 className="text-sm font-semibold text-[#2c3324] dark:text-[#fefcf1]">
                   1. Gathering Essentials
                 </h3>
               </div>
@@ -155,21 +155,21 @@ export default function NewEventPage() {
                     required
                     error={state?.fieldErrors?.title?.[0]}
                   />
-                  <p className="text-[11px] text-[#565d4b] dark:text-[#a3ab98]">
+                  <p className="text-xs text-[#555b4e] dark:text-[#a3ab98]">
                     Official public name of the camp or fellowship gathering.
                   </p>
                 </div>
 
                 <div className="space-y-1">
                   <div className="flex items-center justify-between">
-                    <label className="block text-xs font-semibold text-[#2c3324] dark:text-[#fefcf1] uppercase tracking-wider">
+                    <label className="block text-xs font-semibold text-[#2c3324] dark:text-[#fefcf1]">
                       Web address <span className="text-[#c0392b]">*</span>
                     </label>
                     {isManuallyEdited && (
                       <button
                         type="button"
                         onClick={handleRegenerateSlug}
-                        className="inline-flex items-center gap-1 text-[11px] text-[#9a6423] dark:text-[#f0be7c] hover:underline font-bold"
+                        className="inline-flex items-center gap-1 text-xs text-[#775a26] dark:text-[#e2c08d] hover:underline font-semibold"
                       >
                         <Wand2 className="h-3 w-3" />
                         <span>Auto-sync with Title</span>
@@ -184,8 +184,8 @@ export default function NewEventPage() {
                     required
                     error={state?.fieldErrors?.slug?.[0]}
                   />
-                  <p className="text-[11px] text-[#565d4b] dark:text-[#a3ab98] truncate">
-                    Preview: <span className="font-mono text-[#9a6423] dark:text-[#f0be7c]">/events/{slug || '...'}</span>
+                  <p className="text-xs text-[#555b4e] dark:text-[#a3ab98] truncate">
+                    Preview: <span className="tabular-nums text-[#775a26] dark:text-[#e2c08d]">/events/{slug || '...'}</span>
                   </p>
                 </div>
               </div>
@@ -200,7 +200,7 @@ export default function NewEventPage() {
                   placeholder="e.g. Anchored in Hope: Laying Hold on Eternal Life (Hebrews 6:19)"
                   error={state?.fieldErrors?.theme?.[0]}
                 />
-                <p className="text-[11px] text-[#565d4b] dark:text-[#a3ab98]">
+                <p className="text-xs text-[#555b4e] dark:text-[#a3ab98]">
                   Scripture passage or theme highlighted in quotes on the event banner.
                 </p>
               </div>
@@ -217,7 +217,7 @@ export default function NewEventPage() {
                   rows={4}
                   error={state?.fieldErrors?.description?.[0]}
                 />
-                <p className="text-[11px] text-[#565d4b] dark:text-[#a3ab98]">
+                <p className="text-xs text-[#555b4e] dark:text-[#a3ab98]">
                   Detailed overview shown in the &quot;About This Gathering&quot; section.
                 </p>
               </div>
@@ -227,9 +227,9 @@ export default function NewEventPage() {
             {/* SECTION 2: BANNER IMAGE */}
             {/* ======================================================== */}
             <div className="space-y-4 pt-2">
-              <div className="flex items-center gap-2 pb-2 border-b border-[#e6dfcb]/60 dark:border-[#323d2b]/60">
+              <div className="flex items-center gap-2 pb-2 border-b border-[#e6e1d4]/60 dark:border-[#2c3428]/60">
                 <Sparkles className="h-4 w-4 text-[#e0a861]" />
-                <h3 className="text-sm font-bold uppercase tracking-wider text-[#2c3324] dark:text-[#fefcf1]">
+                <h3 className="text-sm font-semibold text-[#2c3324] dark:text-[#fefcf1]">
                   2. Event Banner Image
                 </h3>
               </div>
@@ -246,17 +246,17 @@ export default function NewEventPage() {
             {/* SECTION 3: SCHEDULE DATES & TIMES */}
             {/* ======================================================== */}
             <div className="space-y-4 pt-2">
-              <div className="flex items-center gap-2 pb-2 border-b border-[#e6dfcb]/60 dark:border-[#323d2b]/60">
+              <div className="flex items-center gap-2 pb-2 border-b border-[#e6e1d4]/60 dark:border-[#2c3428]/60">
                 <Clock className="h-4 w-4 text-[#e0a861]" />
-                <h3 className="text-sm font-bold uppercase tracking-wider text-[#2c3324] dark:text-[#fefcf1]">
+                <h3 className="text-sm font-semibold text-[#2c3324] dark:text-[#fefcf1]">
                   3. Dates & Timetable
                 </h3>
               </div>
 
               <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                 {/* Start Date & Time */}
-                <div className="p-4 rounded-2xl bg-[#f8f4e3]/40 dark:bg-[#252e1f]/40 border border-[#e6dfcb] dark:border-[#323d2b] space-y-3">
-                  <span className="text-xs font-bold uppercase tracking-wider text-[#9a6423] dark:text-[#f0be7c] block">
+                <div className="p-4 rounded-2xl bg-[#f5f2e9]/40 dark:bg-[#1f261c]/40 border border-[#e6e1d4] dark:border-[#2c3428] space-y-3">
+                  <span className="text-xs font-semibold text-[#775a26] dark:text-[#e2c08d] block">
                     Check-in & Opening Session
                   </span>
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
@@ -281,8 +281,8 @@ export default function NewEventPage() {
                 </div>
 
                 {/* End Date & Time */}
-                <div className="p-4 rounded-2xl bg-[#f8f4e3]/40 dark:bg-[#252e1f]/40 border border-[#e6dfcb] dark:border-[#323d2b] space-y-3">
-                  <span className="text-xs font-bold uppercase tracking-wider text-[#9a6423] dark:text-[#f0be7c] block">
+                <div className="p-4 rounded-2xl bg-[#f5f2e9]/40 dark:bg-[#1f261c]/40 border border-[#e6e1d4] dark:border-[#2c3428] space-y-3">
+                  <span className="text-xs font-semibold text-[#775a26] dark:text-[#e2c08d] block">
                     Dismissal & Closing Session
                   </span>
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
@@ -307,8 +307,8 @@ export default function NewEventPage() {
                 </div>
 
                 {/* Registration Deadline */}
-                <div className="p-4 rounded-2xl bg-[#f8f4e3]/40 dark:bg-[#252e1f]/40 border border-[#e6dfcb] dark:border-[#323d2b] space-y-3 md:col-span-2">
-                  <span className="text-xs font-bold uppercase tracking-wider text-[#9a6423] dark:text-[#f0be7c] block">
+                <div className="p-4 rounded-2xl bg-[#f5f2e9]/40 dark:bg-[#1f261c]/40 border border-[#e6e1d4] dark:border-[#2c3428] space-y-3 md:col-span-2">
+                  <span className="text-xs font-semibold text-[#775a26] dark:text-[#e2c08d] block">
                     Registration Cut-off Deadline (Optional)
                   </span>
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 items-center">
@@ -320,7 +320,7 @@ export default function NewEventPage() {
                       onChange={(e) => setRegistrationDeadline(e.target.value)}
                       error={state?.fieldErrors?.registrationDeadline?.[0]}
                     />
-                    <p className="text-[11px] text-[#565d4b] dark:text-[#a3ab98] pt-1">
+                    <p className="text-xs text-[#555b4e] dark:text-[#a3ab98] pt-1">
                       Last day delegates can sign up on PCYC Space. Leave blank if registration remains open until the gathering begins.
                     </p>
                   </div>
@@ -332,9 +332,9 @@ export default function NewEventPage() {
             {/* SECTION 4: LOCATION & REGISTRATION ADMISSION */}
             {/* ======================================================== */}
             <div className="space-y-4 pt-2">
-              <div className="flex items-center gap-2 pb-2 border-b border-[#e6dfcb]/60 dark:border-[#323d2b]/60">
+              <div className="flex items-center gap-2 pb-2 border-b border-[#e6e1d4]/60 dark:border-[#2c3428]/60">
                 <MapPin className="h-4 w-4 text-[#e0a861]" />
-                <h3 className="text-sm font-bold uppercase tracking-wider text-[#2c3324] dark:text-[#fefcf1]">
+                <h3 className="text-sm font-semibold text-[#2c3324] dark:text-[#fefcf1]">
                   4. Venue, Capacity & Registration Fee
                 </h3>
               </div>
@@ -350,7 +350,7 @@ export default function NewEventPage() {
                     required
                     error={state?.fieldErrors?.location?.[0]}
                   />
-                  <p className="text-[11px] text-[#565d4b] dark:text-[#a3ab98]">
+                  <p className="text-xs text-[#555b4e] dark:text-[#a3ab98]">
                     Venue address or campsite name.
                   </p>
                 </div>
@@ -368,9 +368,9 @@ export default function NewEventPage() {
                     required
                     error={state?.fieldErrors?.registrationFee?.[0]}
                   />
-                  <p className="text-[11px] text-[#565d4b] dark:text-[#a3ab98]">
+                  <p className="text-xs text-[#555b4e] dark:text-[#a3ab98]">
                     {Number(fee) === 0 ? (
-                      <span className="text-[#2e7d32] dark:text-[#66bb6a] font-bold">✓ Free Fellowship Event</span>
+                      <span className="text-[#2e7d32] dark:text-[#66bb6a] font-semibold">✓ Free Fellowship Event</span>
                     ) : (
                       <span>Paid ticketing (settled online / at venue desk)</span>
                     )}
@@ -388,7 +388,7 @@ export default function NewEventPage() {
                     placeholder="e.g. 150 (leave blank for unlimited)"
                     error={state?.fieldErrors?.maxAttendees?.[0]}
                   />
-                  <p className="text-[11px] text-[#565d4b] dark:text-[#a3ab98]">
+                  <p className="text-xs text-[#555b4e] dark:text-[#a3ab98]">
                     Caps automated registrations once reached.
                   </p>
                 </div>
@@ -398,7 +398,7 @@ export default function NewEventPage() {
             {/* ======================================================== */}
             {/* SECTION 5: DYNAMIC ITINERARY BUILDER */}
             {/* ======================================================== */}
-            <div className="p-5 sm:p-6 rounded-3xl border border-[#e6dfcb] dark:border-[#323d2b] bg-[#f8f4e3]/30 dark:bg-[#1b2117]/30">
+            <div className="p-5 sm:p-6 rounded-3xl border border-[#e6e1d4] dark:border-[#2c3428] bg-[#f5f2e9]/30 dark:bg-[#161b15]/30">
               <AdminScheduleBuilder
                 initialSchedule={state?.payload?.schedule}
                 startDate={startDate}
@@ -409,7 +409,7 @@ export default function NewEventPage() {
             {/* ======================================================== */}
             {/* SECTION 6: DYNAMIC PACKING CHECKLIST BUILDER */}
             {/* ======================================================== */}
-            <div className="p-5 sm:p-6 rounded-3xl border border-[#e6dfcb] dark:border-[#323d2b] bg-[#f8f4e3]/30 dark:bg-[#1b2117]/30">
+            <div className="p-5 sm:p-6 rounded-3xl border border-[#e6e1d4] dark:border-[#2c3428] bg-[#f5f2e9]/30 dark:bg-[#161b15]/30">
               <AdminChecklistBuilder initialChecklist={state?.payload?.checklist} />
             </div>
 
@@ -417,9 +417,9 @@ export default function NewEventPage() {
             {/* SECTION 7: STATUS & PUBLICATION CONTROLS */}
             {/* ======================================================== */}
             <div className="space-y-4 pt-2">
-              <div className="flex items-center gap-2 pb-2 border-b border-[#e6dfcb]/60 dark:border-[#323d2b]/60">
+              <div className="flex items-center gap-2 pb-2 border-b border-[#e6e1d4]/60 dark:border-[#2c3428]/60">
                 <Info className="h-4 w-4 text-[#e0a861]" />
-                <h3 className="text-sm font-bold uppercase tracking-wider text-[#2c3324] dark:text-[#fefcf1]">
+                <h3 className="text-sm font-semibold text-[#2c3324] dark:text-[#fefcf1]">
                   7. Status & Portal Visibility
                 </h3>
               </div>
@@ -438,12 +438,12 @@ export default function NewEventPage() {
                   ]}
                 />
 
-                <div className="p-4 rounded-2xl bg-[#f8f4e3] dark:bg-[#252e1f] border border-[#e6dfcb] dark:border-[#323d2b] flex items-center justify-between">
+                <div className="p-4 rounded-2xl bg-[#f5f2e9] dark:bg-[#1f261c] border border-[#e6e1d4] dark:border-[#2c3428] flex items-center justify-between">
                   <div className="space-y-0.5">
-                    <strong className="block text-xs font-bold text-[#2c3324] dark:text-[#fefcf1]">
+                    <strong className="block text-xs font-semibold text-[#2c3324] dark:text-[#fefcf1]">
                       Publish to Public Website
                     </strong>
-                    <span className="text-[11px] text-[#565d4b] dark:text-[#a3ab98] block">
+                    <span className="text-xs text-[#555b4e] dark:text-[#a3ab98] block">
                       Make this gathering immediately discoverable on PCYC Space.
                     </span>
                   </div>
@@ -451,7 +451,7 @@ export default function NewEventPage() {
                     type="checkbox"
                     name="isPublished"
                     defaultChecked
-                    className="h-5 w-5 rounded-lg border-[#e6dfcb] dark:border-[#323d2b] text-[#2c3324] dark:text-[#e0a861] focus:ring-[#e0a861] cursor-pointer"
+                    className="h-5 w-5 rounded-lg border-[#e6e1d4] dark:border-[#2c3428] text-[#2c3324] dark:text-[#e0a861] focus:ring-[#e0a861] cursor-pointer"
                   />
                 </div>
               </div>
@@ -459,7 +459,7 @@ export default function NewEventPage() {
           </CardContent>
 
           {/* Form Action Footer */}
-          <CardFooter className="flex items-center justify-between gap-4 border-t border-[#e6dfcb] dark:border-[#323d2b] bg-[#f8f4e3]/40 dark:bg-[#252e1f]/40 p-6 sm:p-8">
+          <CardFooter className="flex items-center justify-between gap-4 border-t border-[#e6e1d4] dark:border-[#2c3428] bg-[#f5f2e9]/40 dark:bg-[#1f261c]/40 p-6 sm:p-8">
             <Link href="/admin/events">
               <Button type="button" variant="outline" size="md" className="rounded-xl px-5">
                 <span>Cancel</span>
@@ -471,7 +471,7 @@ export default function NewEventPage() {
               variant="primary"
               size="md"
               isLoading={isPending}
-              className="gap-2 rounded-xl px-7 shadow-md font-bold text-sm"
+              className="gap-2 rounded-xl px-7 shadow-md font-semibold text-sm"
             >
               <Sparkles className="h-4 w-4" />
               <span>Publish Gathering</span>

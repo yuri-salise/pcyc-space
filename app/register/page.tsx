@@ -30,10 +30,10 @@ export default async function RegisterPage() {
               />
             </div>
           </Link>
-          <h1 className="font-serif text-2xl sm:text-3xl font-bold text-[#2c3324] dark:text-[#fefcf1]">
+          <h1 className="text-2xl sm:text-3xl font-semibold text-[#2c3324] dark:text-[#fefcf1]">
             Join PCYC Fellowship
           </h1>
-          <p className="text-xs sm:text-sm text-[#565d4b] dark:text-[#a3ab98]">
+          <p className="text-xs sm:text-sm text-[#555b4e] dark:text-[#a3ab98]">
             Create your account to register for camps, study circles, and stay connected.
           </p>
         </div>

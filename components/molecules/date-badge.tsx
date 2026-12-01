@@ -18,14 +18,14 @@ export function DateBadge({ date, className }: DateBadgeProps) {
   return (
     <div
       className={cn(
-        'flex flex-col items-center justify-center h-12 w-12 rounded-xl bg-white dark:bg-[#1b2117] border border-[#e6dfcb] dark:border-[#323d2b] text-center shadow-xs overflow-hidden shrink-0',
+        'flex flex-col items-center justify-center h-12 w-12 rounded-xl bg-white dark:bg-[#161b15] border border-[#e6e1d4] dark:border-[#2c3428] text-center shadow-xs overflow-hidden shrink-0',
         className
       )}
     >
-      <span className="w-full bg-[#2c3324] dark:bg-[#20271c] text-[10px] font-bold text-[#fefcf1] py-0.5 tracking-wider">
+      <span className="w-full bg-[#2c3324] dark:bg-[#191f17] text-xs font-semibold text-[#fefcf1] py-0.5">
         {month}
       </span>
-      <span className="text-sm font-bold text-[#2c3324] dark:text-[#fefcf1] leading-none py-1">
+      <span className="text-sm font-semibold text-[#2c3324] dark:text-[#fefcf1] leading-none py-1">
         {Number.isFinite(day) ? day : ''}
       </span>
     </div>

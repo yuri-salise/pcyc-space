@@ -12,17 +12,17 @@ const baseStyles =
 
 const variants = {
   primary:
-    'bg-[#e0a861] text-[#2c3324] font-semibold hover:bg-[#d89c50] shadow-[0_4px_14px_rgba(133,83,15,0.22),inset_0_1px_0_rgba(255,255,255,0.4)]',
+    'bg-[#2c3324] text-[#fefcf1] font-semibold hover:bg-[#3a4432] shadow-[0_6px_18px_-6px_rgba(31,38,27,0.5),inset_0_1px_0_rgba(255,255,255,0.12)] dark:bg-[#e0a861] dark:text-[#161b15] dark:hover:bg-[#e9bb7d] dark:shadow-none',
   secondary:
-    'bg-[#2c3324] dark:bg-[#e0a861] text-[#fefcf1] dark:text-[#131710] hover:bg-[#3d4632] dark:hover:bg-[#f0be7c] shadow-sm hover:shadow-md',
+    'bg-[#2c3324] dark:bg-[#e0a861] text-[#fefcf1] dark:text-[#0f130e] hover:bg-[#3a4432] dark:hover:bg-[#e2c08d] shadow-sm hover:shadow-md',
   outline:
-    'border-2 border-[#2c3324]/20 dark:border-[#e6dfcb]/30 text-[#2c3324] dark:text-[#fefcf1] hover:bg-[#2c3324]/5 dark:hover:bg-[#fefcf1]/10 hover:border-[#2c3324]/40 dark:hover:border-[#e6dfcb]/50',
+    'border-2 border-[#2c3324]/20 dark:border-[#e6e1d4]/30 text-[#2c3324] dark:text-[#fefcf1] hover:bg-[#2c3324]/5 dark:hover:bg-[#fefcf1]/10 hover:border-[#2c3324]/40 dark:hover:border-[#e6e1d4]/50',
   ghost:
     'text-[#2c3324] dark:text-[#fefcf1] hover:bg-[#2c3324]/8 dark:hover:bg-[#fefcf1]/10',
   destructive:
     'bg-[#c0392b] dark:bg-[#ef5350] text-white hover:bg-[#a93226] dark:hover:bg-[#e53935]',
   'gold-subtle':
-    'bg-[#fbf1e2] dark:bg-[#2b2315] text-[#915e21] dark:text-[#f0be7c] border border-[#e0a861]/30 dark:border-[#e0a861]/30 hover:bg-[#f5e3ca] dark:hover:bg-[#352c1a]',
+    'bg-[#f3eddf] dark:bg-[#262015] text-[#915e21] dark:text-[#e2c08d] border border-[#e0a861]/30 dark:border-[#e0a861]/30 hover:bg-[#ebe1cb] dark:hover:bg-[#352c1a]',
 };
 
 const sizes = {

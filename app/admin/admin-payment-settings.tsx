@@ -23,11 +23,11 @@ export function AdminPaymentSettings({ initialPlatform, initialAccountName, init
   const [qrPreview, setQrPreview] = useState(initialQrUrl);
 
   return (
-    <Card className="border-[#e6dfcb] dark:border-[#323d2b]">
+    <Card className="border-[#e6e1d4] dark:border-[#2c3428]">
       <CardHeader>
         <div className="flex items-center gap-2 text-[#2c3324] dark:text-[#fefcf1]">
           <CreditCard className="h-5 w-5 text-[#e0a861]" />
-          <CardTitle className="text-lg font-serif">Payment details</CardTitle>
+          <CardTitle className="text-lg">Payment details</CardTitle>
         </div>
         <CardDescription>
           Where members send money. Check every character: they copy this to pay you.
@@ -74,13 +74,13 @@ export function AdminPaymentSettings({ initialPlatform, initialAccountName, init
               />
             </div>
             
-            <div className="space-y-2 border border-[#e6dfcb] dark:border-[#323d2b] p-4 rounded-xl bg-[#f8f4e3]/30 dark:bg-[#252e1f]/30">
-              <label className="block text-xs font-semibold uppercase tracking-wider text-[#2c3324] dark:text-[#fefcf1]">
+            <div className="space-y-2 border border-[#e6e1d4] dark:border-[#2c3428] p-4 rounded-xl bg-[#f5f2e9]/30 dark:bg-[#1f261c]/30">
+              <label className="block text-xs font-semibold text-[#2c3324] dark:text-[#fefcf1]">
                 Payment QR Code (Optional)
               </label>
               
               {qrPreview && (
-                <div className="relative w-32 h-32 rounded-xl overflow-hidden border border-[#e6dfcb] dark:border-[#323d2b] mb-3">
+                <div className="relative w-32 h-32 rounded-xl overflow-hidden border border-[#e6e1d4] dark:border-[#2c3428] mb-3">
                   <Image src={qrPreview} alt="QR Code" fill className="object-cover" />
                   <input type="hidden" name="existingQr" value={qrPreview} />
                 </div>
@@ -94,7 +94,7 @@ export function AdminPaymentSettings({ initialPlatform, initialAccountName, init
             </div>
           </div>
         </CardContent>
-        <CardFooter className="bg-[#f8f4e3]/40 dark:bg-[#252e1f]/40 border-t border-[#e6dfcb] dark:border-[#323d2b] py-4">
+        <CardFooter className="bg-[#f5f2e9]/40 dark:bg-[#1f261c]/40 border-t border-[#e6e1d4] dark:border-[#2c3428] py-4">
           <Button type="submit" variant="primary" size="md" isLoading={isPending} className="gap-2 ml-auto shadow-xs">
             <Save className="h-4 w-4" />
             <span>Save payment details</span>

@@ -31,23 +31,23 @@ export default function ResetPasswordPage() {
               />
             </div>
           </Link>
-          <h1 className="font-serif text-2xl sm:text-3xl font-bold text-[#2c3324] dark:text-[#fefcf1]">
+          <h1 className="text-2xl sm:text-3xl font-semibold text-[#2c3324] dark:text-[#fefcf1]">
             Reset Password
           </h1>
-          <p className="text-xs sm:text-sm text-[#565d4b] dark:text-[#a3ab98]">
+          <p className="text-xs sm:text-sm text-[#555b4e] dark:text-[#a3ab98]">
             Enter your registered email address to receive a password recovery link.
           </p>
         </div>
 
         {state?.success ? (
-          <Card className="border-[#e6dfcb] dark:border-[#323d2b] shadow-lg p-8 text-center space-y-4">
+          <Card className="border-[#e6e1d4] dark:border-[#2c3428] shadow-lg p-8 text-center space-y-4">
             <div className="h-14 w-14 rounded-full bg-[#e8f5e9] dark:bg-[#152015] text-[#2e7d32] dark:text-[#66bb6a] mx-auto flex items-center justify-center">
               <CheckCircle2 className="h-8 w-8" />
             </div>
-            <h2 className="font-serif text-xl font-bold text-[#2c3324] dark:text-[#fefcf1]">
+            <h2 className="text-xl font-semibold text-[#2c3324] dark:text-[#fefcf1]">
               Recovery Email Dispatched
             </h2>
-            <p className="text-xs sm:text-sm text-[#505748] dark:text-[#a3ab98] leading-relaxed">
+            <p className="text-xs sm:text-sm text-[#4a5143] dark:text-[#a3ab98] leading-relaxed">
               {state.message}
             </p>
             <div className="pt-2">
@@ -59,7 +59,7 @@ export default function ResetPasswordPage() {
             </div>
           </Card>
         ) : (
-          <Card className="border-[#e6dfcb] dark:border-[#323d2b] shadow-lg">
+          <Card className="border-[#e6e1d4] dark:border-[#2c3428] shadow-lg">
             <form action={formAction}>
               <CardHeader className="space-y-1 pb-4">
                 <CardTitle className="text-xl">Request Reset Link</CardTitle>
@@ -101,7 +101,7 @@ export default function ResetPasswordPage() {
                 <div className="text-center pt-2">
                   <Link
                     href="/login"
-                    className="inline-flex items-center gap-1.5 text-xs text-[#505748] dark:text-[#a3ab98] hover:text-[#2c3324] dark:hover:text-[#fefcf1] font-medium"
+                    className="inline-flex items-center gap-1.5 text-xs text-[#4a5143] dark:text-[#a3ab98] hover:text-[#2c3324] dark:hover:text-[#fefcf1] font-medium"
                   >
                     <ArrowLeft className="h-3.5 w-3.5" />
                     <span>Back to Login</span>

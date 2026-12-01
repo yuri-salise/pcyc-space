@@ -22,9 +22,9 @@ export function ProductCard({ product, rating }: ProductCardProps) {
   const primaryImage = product.imageUrls?.[0] || '/images/logo/pcyc-transparent-logo.png';
 
   return (
-    <InteractiveCard className="flex flex-col h-full rounded-3xl border border-[#e6dfcb] dark:border-[#323d2b] hover:border-[#e0a861]/60 hover:shadow-2xl transition-all duration-300 group overflow-hidden bg-white dark:bg-[#1b2117]">
+    <InteractiveCard className="flex flex-col h-full rounded-3xl border border-[#e6e1d4] dark:border-[#2c3428] hover:border-[#e0a861]/60 hover:shadow-2xl transition-all duration-300 group overflow-hidden bg-white dark:bg-[#161b15]">
       {/* Product Image Container */}
-      <div className="relative aspect-square w-full bg-[#f8f4e3] dark:bg-[#131710] flex items-center justify-center overflow-hidden p-6">
+      <div className="relative aspect-square w-full bg-[#f5f2e9] dark:bg-[#0f130e] flex items-center justify-center overflow-hidden p-6">
         <Image
           src={primaryImage}
           alt={product.name}
@@ -46,12 +46,12 @@ export function ProductCard({ product, rating }: ProductCardProps) {
               Out of Stock
             </Badge>
           ) : product.isPreorder ? (
-            <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[10px] font-bold uppercase tracking-wider bg-[#fbf1e2] dark:bg-[#2b2315] text-[#9a6423] dark:text-[#f0be7c] border border-[#e0a861]/40 shadow-xs">
+            <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-xs font-semibold bg-[#f3eddf] dark:bg-[#262015] text-[#775a26] dark:text-[#e2c08d] border border-[#e0a861]/40 shadow-xs">
               <span className="h-1.5 w-1.5 rounded-full bg-[#e0a861] animate-ping" />
               <span>Pre-Order</span>
             </span>
           ) : (
-            <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[10px] font-bold uppercase tracking-wider bg-green-50 dark:bg-green-950/40 text-green-700 dark:text-green-400 border border-green-200 dark:border-green-800 shadow-xs">
+            <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-xs font-semibold bg-green-50 dark:bg-green-950/40 text-green-700 dark:text-green-400 border border-green-200 dark:border-green-800 shadow-xs">
               <span className="h-1.5 w-1.5 rounded-full bg-green-500 animate-pulse" />
               <span>In Stock</span>
             </span>
@@ -60,13 +60,13 @@ export function ProductCard({ product, rating }: ProductCardProps) {
       </div>
 
       <CardHeader className="space-y-1.5 pb-2">
-        <CardTitle className="font-serif text-lg group-hover:text-[#9a6423] dark:group-hover:text-[#f0be7c] transition-colors line-clamp-1 leading-snug">
+        <CardTitle className="text-lg group-hover:text-[#775a26] dark:group-hover:text-[#e2c08d] transition-colors line-clamp-1 leading-snug">
           {product.name}
         </CardTitle>
         {rating && rating.totalReviews > 0 && (
-          <div className="flex items-center gap-1 text-[11px] text-[#565d4b] dark:text-[#a3ab98]">
+          <div className="flex items-center gap-1 text-xs text-[#555b4e] dark:text-[#a3ab98]">
             <Star className="h-3.5 w-3.5 fill-[#e0a861] text-[#e0a861]" />
-            <span className="font-bold text-[#2c3324] dark:text-[#fefcf1]">
+            <span className="font-semibold text-[#2c3324] dark:text-[#fefcf1]">
               {rating.averageRating.toFixed(1)}
             </span>
             <span>({rating.totalReviews})</span>
@@ -75,17 +75,17 @@ export function ProductCard({ product, rating }: ProductCardProps) {
       </CardHeader>
 
       <CardContent className="space-y-3 flex-1 pb-4">
-        <p className="text-xs text-[#565d4b] dark:text-[#a3ab98] line-clamp-2 leading-relaxed">
+        <p className="text-xs text-[#555b4e] dark:text-[#a3ab98] line-clamp-2 leading-relaxed">
           {product.description}
         </p>
 
         {product.availableSizes && product.availableSizes.length > 0 && (
           <div className="flex items-center gap-1.5 flex-wrap pt-1">
-            <span className="text-[11px] text-[#8a9180] dark:text-[#8a9180] font-medium">Sizes:</span>
+            <span className="text-xs text-[#8a9180] dark:text-[#8a9180] font-medium">Sizes:</span>
             {product.availableSizes.map((size) => (
               <span
                 key={size}
-                className="text-[10px] px-2 py-0.5 rounded-lg bg-[#f8f4e3] dark:bg-[#252e1f] border border-[#e6dfcb] dark:border-[#323d2b] text-[#505748] dark:text-[#a3ab98] font-semibold"
+                className="text-xs px-2 py-0.5 rounded-lg bg-[#f5f2e9] dark:bg-[#1f261c] border border-[#e6e1d4] dark:border-[#2c3428] text-[#4a5143] dark:text-[#a3ab98] font-semibold"
               >
                 {size}
               </span>
@@ -94,11 +94,11 @@ export function ProductCard({ product, rating }: ProductCardProps) {
         )}
       </CardContent>
 
-      <CardFooter className="pt-3.5 border-t border-[#e6dfcb]/60 dark:border-[#323d2b]/60 flex items-center justify-between">
+      <CardFooter className="pt-3.5 border-t border-[#e6e1d4]/60 dark:border-[#2c3428]/60 flex items-center justify-between">
         <PriceTag price={product.price} isPreorder={product.isPreorder} />
         <Link
           href={`/merch/${product.slug}`}
-          className="inline-flex items-center gap-1.5 text-xs font-bold text-[#2c3324] dark:text-[#fefcf1] group-hover:text-[#9a6423] dark:group-hover:text-[#f0be7c] transition-colors"
+          className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#2c3324] dark:text-[#fefcf1] group-hover:text-[#775a26] dark:group-hover:text-[#e2c08d] transition-colors"
         >
           <span>Order Now</span>
           <ArrowRight weight="bold" className="h-3.5 w-3.5 transition-transform group-hover:translate-x-1.5" />

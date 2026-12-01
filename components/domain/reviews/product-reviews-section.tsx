@@ -51,14 +51,14 @@ export function ProductReviewsSection({
   };
 
   return (
-    <section className="space-y-8 pt-12 border-t border-[#e6dfcb] dark:border-[#323d2b]">
+    <section className="space-y-8 pt-12 border-t border-[#e6e1d4] dark:border-[#2c3428]">
       {/* Section Header */}
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div>
-          <span className="text-xs font-bold uppercase tracking-widest text-[#e0a861]">
+          <span className="text-xs font-semibold text-[#e0a861]">
             Brethren Feedback
           </span>
-          <h2 className="font-serif text-2xl sm:text-3xl font-bold text-[#2c3324] dark:text-[#fefcf1] mt-1">
+          <h2 className="text-2xl sm:text-3xl font-semibold text-[#2c3324] dark:text-[#fefcf1] mt-1">
             Ratings & Reviews
           </h2>
         </div>
@@ -74,8 +74,8 @@ export function ProductReviewsSection({
       {/* Ratings Overview Banner */}
       <div className="grid grid-cols-1 md:grid-cols-12 gap-6 items-stretch">
         {/* Left Column: Big Average Score */}
-        <div className="md:col-span-5 p-6 rounded-3xl bg-[#f8f4e3] dark:bg-[#1b2117] border border-[#e6dfcb] dark:border-[#323d2b] flex flex-col items-center justify-center text-center space-y-3">
-          <div className="font-serif font-bold text-5xl sm:text-6xl text-[#2c3324] dark:text-[#fefcf1]">
+        <div className="md:col-span-5 p-6 rounded-3xl bg-[#f5f2e9] dark:bg-[#161b15] border border-[#e6e1d4] dark:border-[#2c3428] flex flex-col items-center justify-center text-center space-y-3">
+          <div className="font-semibold text-5xl sm:text-6xl text-[#2c3324] dark:text-[#fefcf1]">
             {averageRating > 0 ? averageRating.toFixed(1) : '—'}
           </div>
 
@@ -86,13 +86,13 @@ export function ProductReviewsSection({
                 className={`h-5 w-5 ${
                   star <= Math.round(averageRating)
                     ? 'fill-[#e0a861] text-[#e0a861]'
-                    : 'text-[#d6ceb8] dark:text-[#3d4632]'
+                    : 'text-[#ddd6c5] dark:text-[#3a4432]'
                 }`}
               />
             ))}
           </div>
 
-          <p className="text-xs font-semibold text-[#565d4b] dark:text-[#a3ab98]">
+          <p className="text-xs font-semibold text-[#555b4e] dark:text-[#a3ab98]">
             {totalReviews > 0
               ? `Based on ${totalReviews} verified ${totalReviews === 1 ? 'review' : 'reviews'}`
               : 'No reviews yet for this product'}
@@ -100,7 +100,7 @@ export function ProductReviewsSection({
         </div>
 
         {/* Right Column: Star Breakdown Bars */}
-        <div className="md:col-span-7 p-6 rounded-3xl bg-white dark:bg-[#1b2117] border border-[#e6dfcb] dark:border-[#323d2b] flex flex-col justify-center space-y-2.5">
+        <div className="md:col-span-7 p-6 rounded-3xl bg-white dark:bg-[#161b15] border border-[#e6e1d4] dark:border-[#2c3428] flex flex-col justify-center space-y-2.5">
           {[5, 4, 3, 2, 1].map((stars) => {
             const count = distribution[stars as keyof typeof distribution] || 0;
             const percentage = totalReviews > 0 ? Math.round((count / totalReviews) * 100) : 0;
@@ -115,18 +115,18 @@ export function ProductReviewsSection({
                   filterRating && !isSelected ? 'opacity-40 hover:opacity-100' : 'opacity-100'
                 }`}
               >
-                <span className="w-8 font-bold text-right text-[#2c3324] dark:text-[#fefcf1]">
+                <span className="w-8 font-semibold text-right text-[#2c3324] dark:text-[#fefcf1]">
                   {stars}★
                 </span>
 
-                <div className="flex-1 h-3 rounded-full bg-[#f8f4e3] dark:bg-[#131710] overflow-hidden border border-[#e6dfcb]/60 dark:border-[#323d2b]">
+                <div className="flex-1 h-3 rounded-full bg-[#f5f2e9] dark:bg-[#0f130e] overflow-hidden border border-[#e6e1d4]/60 dark:border-[#2c3428]">
                   <div
                     className="h-full bg-[#e0a861] transition-all duration-500 rounded-full"
                     style={{ width: `${percentage}%` }}
                   />
                 </div>
 
-                <span className="w-12 text-left font-mono text-[11px] text-[#565d4b] dark:text-[#a3ab98]">
+                <span className="w-12 text-left tabular-nums text-xs text-[#555b4e] dark:text-[#a3ab98]">
                   {count} ({percentage}%)
                 </span>
               </button>
@@ -138,7 +138,7 @@ export function ProductReviewsSection({
               <button
                 type="button"
                 onClick={() => handleRatingFilterChange(null)}
-                className="text-[11px] font-bold text-[#9a6423] dark:text-[#f0be7c] hover:underline"
+                className="text-xs font-semibold text-[#775a26] dark:text-[#e2c08d] hover:underline"
               >
                 Clear {filterRating}★ filter
               </button>
@@ -149,7 +149,7 @@ export function ProductReviewsSection({
 
       {/* Customer Reviews List */}
       <div className="space-y-4">
-        <h3 className="font-serif font-bold text-lg text-[#2c3324] dark:text-[#fefcf1] flex items-center gap-2">
+        <h3 className="font-semibold text-lg text-[#2c3324] dark:text-[#fefcf1] flex items-center gap-2">
           <MessageSquare className="h-4 w-4 text-[#e0a861]" />
           <span>
             {filterRating
@@ -159,8 +159,8 @@ export function ProductReviewsSection({
         </h3>
 
         {filteredReviews.length === 0 ? (
-          <Card className="bg-[#f8f4e3]/50 dark:bg-[#1b2117]/50 border-dashed border-[#e6dfcb] dark:border-[#323d2b] p-8 text-center">
-            <p className="text-xs text-[#565d4b] dark:text-[#a3ab98]">
+          <Card className="bg-[#f5f2e9]/50 dark:bg-[#161b15]/50 border-dashed border-[#e6e1d4] dark:border-[#2c3428] p-8 text-center">
+            <p className="text-xs text-[#555b4e] dark:text-[#a3ab98]">
               {totalReviews === 0
                 ? 'No reviews yet. Brethren who order and receive this item will be able to share their thoughts!'
                 : 'No reviews found matching the selected star filter.'}
@@ -180,7 +180,7 @@ export function ProductReviewsSection({
                 return (
                   <Card
                     key={rev.id}
-                    className="bg-white dark:bg-[#1b2117] border-[#e6dfcb] dark:border-[#323d2b] p-5 space-y-3.5 shadow-xs"
+                    className="bg-white dark:bg-[#161b15] border-[#e6e1d4] dark:border-[#2c3428] p-5 space-y-3.5 shadow-xs"
                   >
                     <div className="flex items-start justify-between gap-3">
                       <div className="flex items-center gap-3">
@@ -191,16 +191,16 @@ export function ProductReviewsSection({
                           size="sm"
                         />
                         <div>
-                          <div className="flex items-center gap-1.5 font-bold text-xs text-[#2c3324] dark:text-[#fefcf1]">
+                          <div className="flex items-center gap-1.5 font-semibold text-xs text-[#2c3324] dark:text-[#fefcf1]">
                             <span>
                               {prefix} {rev.user.firstName} {rev.user.lastName.charAt(0)}.
                             </span>
-                            <span className="inline-flex items-center gap-0.5 text-[10px] text-[#2e7d32] font-semibold">
+                            <span className="inline-flex items-center gap-0.5 text-xs text-[#2e7d32] font-semibold">
                               <CheckCircle2 className="h-3 w-3" />
                               <span>Verified Buyer</span>
                             </span>
                           </div>
-                          <p className="text-[10px] text-[#565d4b] dark:text-[#a3ab98]">
+                          <p className="text-xs text-[#555b4e] dark:text-[#a3ab98]">
                             {rev.user.ecclesia || 'Philippine Ecclesias'} &bull;{' '}
                             {new Date(rev.createdAt).toLocaleDateString()}
                           </p>
@@ -215,7 +215,7 @@ export function ProductReviewsSection({
                             className={`h-3.5 w-3.5 ${
                               star <= rev.rating
                                 ? 'fill-[#e0a861] text-[#e0a861]'
-                                : 'text-[#d6ceb8] dark:text-[#3d4632]'
+                                : 'text-[#ddd6c5] dark:text-[#3a4432]'
                             }`}
                           />
                         ))}
@@ -223,7 +223,7 @@ export function ProductReviewsSection({
                     </div>
 
                     {/* Review Text */}
-                    <p className="text-xs text-[#505748] dark:text-[#c4cbb8] leading-relaxed italic">
+                    <p className="text-xs text-[#4a5143] dark:text-[#c4cbb8] leading-relaxed">
                       &ldquo;{rev.comment}&rdquo;
                     </p>
                   </Card>

@@ -65,12 +65,12 @@ export default async function AdminDashboardPage() {
             <CheckCircle weight="duotone" className="h-10 w-10 shrink-0 text-[#e0a861]" aria-hidden />
           )}
           <div>
-            <h2 className="font-serif text-2xl font-semibold">
+            <h2 className="text-2xl font-semibold">
               {waiting > 0
                 ? `${waiting} ${waiting === 1 ? 'order is' : 'orders are'} waiting`
                 : 'No orders are waiting'}
             </h2>
-            <p className="text-[#f8f4e3]/85">
+            <p className="text-[#f5f2e9]/85">
               {waiting > 0
                 ? 'These orders are not paid yet, or have a receipt to check.'
                 : 'New orders will appear here when members place them.'}
@@ -78,14 +78,14 @@ export default async function AdminDashboardPage() {
           </div>
         </div>
         {waiting > 0 && (
-          <Link href="/admin/orders" className={buttonClass({ size: 'lg', className: 'shrink-0' })}>
+          <Link href="/admin/orders" className={buttonClass({ size: 'lg', className: 'shrink-0 bg-[#e0a861] text-[#161b15] hover:bg-[#e9bb7d]' })}>
             Check orders
           </Link>
         )}
       </section>
 
       <section aria-labelledby="tasks-heading" className="space-y-4">
-        <h2 id="tasks-heading" className="font-serif text-2xl font-semibold">What would you like to do?</h2>
+        <h2 id="tasks-heading" className="text-2xl font-semibold">What would you like to do?</h2>
         <ul className="grid gap-5 sm:grid-cols-2">
           {TASKS.map(({ href, title, text, icon: TaskIcon }) => (
             <li key={href}>
@@ -98,7 +98,7 @@ export default async function AdminDashboardPage() {
                 </span>
                 <span className="min-w-0 flex-1">
                   <span className="block font-semibold">{title}</span>
-                  <span className="block text-sm text-[#565d4b] dark:text-[#a3ab98]">{text}</span>
+                  <span className="block text-sm text-[#555b4e] dark:text-[#a3ab98]">{text}</span>
                 </span>
                 <CaretRight weight="bold" className="h-4 w-4 shrink-0 text-gold-ink" aria-hidden />
               </Link>
@@ -110,11 +110,11 @@ export default async function AdminDashboardPage() {
       <div className="grid gap-8 xl:grid-cols-[1.6fr_1fr]">
         <section aria-labelledby="events-heading" className="neu-sm rounded-3xl p-6">
           <div className="flex items-center justify-between gap-4 pb-4">
-            <h2 id="events-heading" className="font-serif text-xl font-semibold">Coming up</h2>
+            <h2 id="events-heading" className="text-xl font-semibold">Coming up</h2>
             <Link href="/admin/events" className="text-sm font-semibold text-gold-ink hover:underline">All events</Link>
           </div>
           {upcoming.length === 0 ? (
-            <p className="text-[#565d4b] dark:text-[#a3ab98]">No upcoming events. Add one to show it on the website.</p>
+            <p className="text-[#555b4e] dark:text-[#a3ab98]">No upcoming events. Add one to show it on the website.</p>
           ) : (
             <ul className="divide-y divide-[var(--border)]">
               {upcoming.map((event) => (
@@ -125,7 +125,7 @@ export default async function AdminDashboardPage() {
                   >
                     <span className="min-w-0">
                       <span className="block font-semibold truncate">{event.title}</span>
-                      <span className="block text-sm text-[#565d4b] dark:text-[#a3ab98]">
+                      <span className="block text-sm text-[#555b4e] dark:text-[#a3ab98]">
                         {formatEventSchedule(event.startDate, event.endDate)}
                       </span>
                     </span>
@@ -140,13 +140,13 @@ export default async function AdminDashboardPage() {
         </section>
 
         <section aria-labelledby="totals-heading" className="neu-sm rounded-3xl p-6">
-          <h2 id="totals-heading" className="font-serif text-xl font-semibold pb-4">At a glance</h2>
+          <h2 id="totals-heading" className="text-xl font-semibold pb-4">At a glance</h2>
           <ul className="grid grid-cols-2 gap-4">
             {totals.map(({ href, label, value }) => (
               <li key={href}>
                 <Link href={href} className="neu-inset block rounded-2xl p-4">
-                  <span className="block font-serif text-3xl font-semibold tabular-nums">{value}</span>
-                  <span className="block text-sm text-[#565d4b] dark:text-[#a3ab98]">{label}</span>
+                  <span className="block text-3xl font-semibold tabular-nums">{value}</span>
+                  <span className="block text-sm text-[#555b4e] dark:text-[#a3ab98]">{label}</span>
                 </Link>
               </li>
             ))}
