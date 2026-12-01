@@ -27,7 +27,7 @@ export const Input = React.forwardRef<HTMLInputElement, InputProps>(
           id={inputId}
           ref={ref}
           className={cn(
-            'flex h-11 w-full rounded-xl border border-[#e6dfcb] dark:border-[#323d2b] bg-[#fefcf1]/70 dark:bg-[#1b2117] px-3.5 py-2 text-sm text-[#2c3324] dark:text-[#fefcf1] placeholder:text-[#8a9180] dark:placeholder:text-[#6e7564] transition-colors focus:border-[#e0a861] dark:focus:border-[#e0a861] focus:bg-white dark:focus:bg-[#20271c] focus:outline-none focus:ring-2 focus:ring-[#e0a861]/20 disabled:cursor-not-allowed disabled:opacity-50',
+            'flex h-11 w-full rounded-xl border border-[#e6e1d4] dark:border-[#2c3428] bg-[#fefcf1]/70 dark:bg-[#161b15] px-3.5 py-2 text-sm text-[#2c3324] dark:text-[#fefcf1] placeholder:text-[#6b7261] dark:placeholder:text-[#6e7564] transition-colors focus:border-[#e0a861] dark:focus:border-[#e0a861] focus:bg-white dark:focus:bg-[#191f17] focus:outline-none focus:ring-2 focus:ring-[#e0a861]/20 disabled:cursor-not-allowed disabled:opacity-50',
             error && 'border-[#c0392b] dark:border-[#ef5350] focus:border-[#c0392b] focus:ring-[#c0392b]/20 bg-[#fdf2f2] dark:bg-[#2d1815]',
             className
           )}
@@ -35,7 +35,7 @@ export const Input = React.forwardRef<HTMLInputElement, InputProps>(
         />
         {error && <p className="text-xs font-medium text-[#c0392b] dark:text-[#ef5350]">{error}</p>}
         {!error && helperText && (
-          <p className="text-xs text-[#707666] dark:text-[#a3ab98]">{helperText}</p>
+          <p className="text-xs text-[#555b4e] dark:text-[#a3ab98]">{helperText}</p>
         )}
       </div>
     );

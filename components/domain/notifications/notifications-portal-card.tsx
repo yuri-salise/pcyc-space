@@ -88,24 +88,24 @@ export function NotificationsPortalCard({
       case 'ACCOUNT':
         return <Sparkles className="h-4 w-4 text-[#e0a861]" />;
       default:
-        return <AlertCircle className="h-4 w-4 text-[#707666] dark:text-[#a3ab98]" />;
+        return <AlertCircle className="h-4 w-4 text-[#555b4e] dark:text-[#a3ab98]" />;
     }
   };
 
   return (
-    <div className="rounded-3xl border border-[#e6dfcb] dark:border-[#323d2b] bg-white dark:bg-[#1b2117] shadow-sm overflow-hidden">
+    <div className="rounded-3xl border border-[#e6e1d4] dark:border-[#2c3428] bg-white dark:bg-[#161b15] shadow-sm overflow-hidden">
       
       {/* Header */}
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 p-6 border-b border-[#e6dfcb] dark:border-[#323d2b] bg-[#f8f4e3]/60 dark:bg-[#20271c]">
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 p-6 border-b border-[#e6e1d4] dark:border-[#2c3428] bg-[#f5f2e9]/60 dark:bg-[#191f17]">
         <div className="flex items-center gap-3">
-          <div className="flex h-10 w-10 items-center justify-center rounded-2xl bg-[#e0a861]/15 text-[#9a6423] dark:text-[#f0be7c]">
+          <div className="flex h-10 w-10 items-center justify-center rounded-2xl bg-[#e0a861]/15 text-[#775a26] dark:text-[#e2c08d]">
             <Bell className="h-5 w-5" />
           </div>
           <div>
-            <h3 className="font-serif text-lg font-bold text-[#2c3324] dark:text-[#fefcf1]">
+            <h3 className="text-lg font-semibold text-[#2c3324] dark:text-[#fefcf1]">
               Activity & Notifications
             </h3>
-            <p className="text-xs text-[#707666] dark:text-[#a3ab98]">
+            <p className="text-xs text-[#555b4e] dark:text-[#a3ab98]">
               Updates on your event tickets, merch orders, and payment reviews
             </p>
           </div>
@@ -116,7 +116,7 @@ export function NotificationsPortalCard({
             type="button"
             onClick={handleMarkAllAsRead}
             disabled={isPending}
-            className="self-start sm:self-auto flex items-center gap-1.5 px-3 py-1.5 rounded-xl border border-[#e0a861]/40 bg-[#fbf1e2] dark:bg-[#2b2315] text-xs font-semibold text-[#9a6423] dark:text-[#f0be7c] hover:bg-[#f5e3ca] dark:hover:bg-[#352c1a] transition-all disabled:opacity-50"
+            className="self-start sm:self-auto flex items-center gap-1.5 px-3 py-1.5 rounded-xl border border-[#e0a861]/40 bg-[#f3eddf] dark:bg-[#262015] text-xs font-semibold text-[#775a26] dark:text-[#e2c08d] hover:bg-[#ebe1cb] dark:hover:bg-[#352c1a] transition-all disabled:opacity-50"
           >
             <CheckCheck className="h-4 w-4" />
             <span>Mark all as read ({unreadCount})</span>
@@ -125,8 +125,8 @@ export function NotificationsPortalCard({
       </div>
 
       {/* Filter Tabs */}
-      <div className="flex items-center gap-1.5 px-6 py-3 border-b border-[#e6dfcb] dark:border-[#323d2b] overflow-x-auto text-xs bg-white dark:bg-[#1b2117]">
-        <span className="flex items-center gap-1 font-semibold text-[#707666] dark:text-[#a3ab98] mr-2 shrink-0">
+      <div className="flex items-center gap-1.5 px-6 py-3 border-b border-[#e6e1d4] dark:border-[#2c3428] overflow-x-auto text-xs bg-white dark:bg-[#161b15]">
+        <span className="flex items-center gap-1 font-semibold text-[#555b4e] dark:text-[#a3ab98] mr-2 shrink-0">
           <Filter className="h-3 w-3" /> Filter:
         </span>
         {[
@@ -142,8 +142,8 @@ export function NotificationsPortalCard({
             onClick={() => setActiveFilter(tab.id)}
             className={`px-3 py-1.5 rounded-full font-medium transition-all shrink-0 ${
               activeFilter === tab.id
-                ? 'bg-[#2c3324] dark:bg-[#e0a861] text-[#fefcf1] dark:text-[#131710] font-bold shadow-sm'
-                : 'text-[#505748] dark:text-[#a3ab98] hover:bg-[#f8f4e3] dark:hover:bg-[#252e1f]'
+                ? 'bg-[#2c3324] dark:bg-[#e0a861] text-[#fefcf1] dark:text-[#0f130e] font-semibold shadow-sm'
+                : 'text-[#4a5143] dark:text-[#a3ab98] hover:bg-[#f5f2e9] dark:hover:bg-[#1f261c]'
             }`}
           >
             {tab.label}
@@ -152,16 +152,16 @@ export function NotificationsPortalCard({
       </div>
 
       {/* Feed List */}
-      <div className="divide-y divide-[#e6dfcb] dark:divide-[#323d2b]">
+      <div className="divide-y divide-[#e6e1d4] dark:divide-[#2c3428]">
         {filteredNotifications.length === 0 ? (
           <div className="p-12 text-center">
-            <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-2xl bg-[#f8f4e3] dark:bg-[#20271c] text-[#707666] dark:text-[#a3ab98] mb-3">
+            <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-2xl bg-[#f5f2e9] dark:bg-[#191f17] text-[#555b4e] dark:text-[#a3ab98] mb-3">
               <Bell className="h-6 w-6" />
             </div>
             <p className="text-sm font-semibold text-[#2c3324] dark:text-[#fefcf1]">
               No notifications found
             </p>
-            <p className="text-xs text-[#707666] dark:text-[#a3ab98] mt-1">
+            <p className="text-xs text-[#555b4e] dark:text-[#a3ab98] mt-1">
               You are all caught up on your PCYC Space updates!
             </p>
           </div>
@@ -171,11 +171,11 @@ export function NotificationsPortalCard({
               key={item.id}
               className={`p-5 transition-colors flex gap-4 items-start ${
                 item.isRead
-                  ? 'bg-transparent hover:bg-[#f8f4e3]/40 dark:hover:bg-[#20271c]/50'
-                  : 'bg-[#fbf1e2]/40 dark:bg-[#2b2315]/40 hover:bg-[#fbf1e2]/70 dark:hover:bg-[#2b2315]/60'
+                  ? 'bg-transparent hover:bg-[#f5f2e9]/40 dark:hover:bg-[#191f17]/50'
+                  : 'bg-[#f3eddf]/40 dark:bg-[#262015]/40 hover:bg-[#f3eddf]/70 dark:hover:bg-[#262015]/60'
               }`}
             >
-              <div className="p-2.5 rounded-2xl bg-[#f8f4e3] dark:bg-[#252e1f] border border-[#e6dfcb] dark:border-[#323d2b] shrink-0">
+              <div className="p-2.5 rounded-2xl bg-[#f5f2e9] dark:bg-[#1f261c] border border-[#e6e1d4] dark:border-[#2c3428] shrink-0">
                 {getIcon(item.type)}
               </div>
 
@@ -185,18 +185,18 @@ export function NotificationsPortalCard({
                     {item.title}
                   </h4>
                   {!item.isRead && (
-                    <span className="px-2 py-0.5 rounded-full bg-[#fbf1e2] dark:bg-[#2b2315] border border-[#e0a861]/40 text-[#9a6423] dark:text-[#f0be7c] text-[10px] font-bold uppercase tracking-wider">
+                    <span className="px-2 py-0.5 rounded-full bg-[#f3eddf] dark:bg-[#262015] border border-[#e0a861]/40 text-[#775a26] dark:text-[#e2c08d] text-xs font-semibold">
                       New
                     </span>
                   )}
                 </div>
 
-                <p className="text-xs text-[#505748] dark:text-[#a3ab98] leading-relaxed">
+                <p className="text-xs text-[#4a5143] dark:text-[#a3ab98] leading-relaxed">
                   {item.message}
                 </p>
 
                 <div className="flex flex-wrap items-center gap-4 mt-2.5 text-xs">
-                  <span className="text-[11px] text-[#707666] dark:text-[#8a9180]">
+                  <span className="text-xs text-[#555b4e] dark:text-[#8a9180]">
                     {formatTimeAgo(item.createdAt)}
                   </span>
 
@@ -204,7 +204,7 @@ export function NotificationsPortalCard({
                     <Link
                       href={item.linkUrl}
                       onClick={() => !item.isRead && handleMarkAsRead(item.id)}
-                      className="inline-flex items-center gap-1 font-semibold text-[#9a6423] dark:text-[#f0be7c] hover:underline"
+                      className="inline-flex items-center gap-1 font-semibold text-[#775a26] dark:text-[#e2c08d] hover:underline"
                     >
                       <span>View Details</span>
                       <ExternalLink className="h-3 w-3" />
@@ -216,7 +216,7 @@ export function NotificationsPortalCard({
                       type="button"
                       onClick={() => handleMarkAsRead(item.id)}
                       disabled={isPending}
-                      className="text-[11px] text-[#707666] dark:text-[#a3ab98] hover:text-[#2c3324] dark:hover:text-[#fefcf1] underline"
+                      className="text-xs text-[#555b4e] dark:text-[#a3ab98] hover:text-[#2c3324] dark:hover:text-[#fefcf1] underline"
                     >
                       Mark as read
                     </button>
@@ -230,7 +230,7 @@ export function NotificationsPortalCard({
                 onClick={() => handleDelete(item.id, !item.isRead)}
                 disabled={isPending}
                 aria-label="Delete notification"
-                className="p-1.5 text-[#707666] dark:text-[#a3ab98] hover:text-[#c0392b] dark:hover:text-[#ef5350] rounded-lg hover:bg-[#f8f4e3] dark:hover:bg-[#252e1f] transition-colors shrink-0"
+                className="p-1.5 text-[#555b4e] dark:text-[#a3ab98] hover:text-[#c0392b] dark:hover:text-[#ef5350] rounded-lg hover:bg-[#f5f2e9] dark:hover:bg-[#1f261c] transition-colors shrink-0"
               >
                 <Trash2 className="h-4 w-4" />
               </button>

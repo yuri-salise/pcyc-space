@@ -90,7 +90,7 @@ export function Sheet({
               dragElastic={0.2}
               onDragEnd={handleDragEnd}
               className={cn(
-                'relative flex flex-col bg-[#fefcf1] dark:bg-[#1b2117] border-[#e6dfcb] dark:border-[#323d2b] shadow-2xl text-[#2c3324] dark:text-[#fefcf1]',
+                'relative flex flex-col bg-[#fefcf1] dark:bg-[#161b15] border-[#e6e1d4] dark:border-[#2c3428] shadow-2xl text-[#2c3324] dark:text-[#fefcf1]',
                 isBottom
                   ? 'w-full rounded-t-3xl border-t p-6'
                   : 'w-screen max-w-md border-l p-6 h-full',
@@ -107,7 +107,7 @@ export function Sheet({
                 type="button"
                 onClick={onClose}
                 aria-label="Close sheet"
-                className="absolute right-4 top-4 rounded-xl p-1.5 text-[#707666] dark:text-[#a3ab98] hover:bg-[#2c3324]/10 dark:hover:bg-[#fefcf1]/10 hover:text-[#2c3324] dark:hover:text-[#fefcf1] transition-colors"
+                className="absolute right-4 top-4 rounded-xl p-1.5 text-[#555b4e] dark:text-[#a3ab98] hover:bg-[#2c3324]/10 dark:hover:bg-[#fefcf1]/10 hover:text-[#2c3324] dark:hover:text-[#fefcf1] transition-colors"
               >
                 <X className="h-5 w-5" />
               </button>
@@ -115,11 +115,11 @@ export function Sheet({
               {/* Header */}
               {title && (
                 <div className="mb-5 pr-8">
-                  <h3 className="font-serif text-2xl font-bold tracking-tight text-[#2c3324] dark:text-[#fefcf1]">
+                  <h3 className="text-2xl font-semibold tracking-tight text-[#2c3324] dark:text-[#fefcf1]">
                     {title}
                   </h3>
                   {description && (
-                    <p className="mt-1 text-sm text-[#707666] dark:text-[#a3ab98]">
+                    <p className="mt-1 text-sm text-[#555b4e] dark:text-[#a3ab98]">
                       {description}
                     </p>
                   )}

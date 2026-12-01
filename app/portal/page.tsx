@@ -1,4 +1,5 @@
 import React from 'react';
+import { receiptHref } from '@/lib/receipts';
 import Link from 'next/link';
 import { redirect } from 'next/navigation';
 import { PageHeader } from '@/components/layout/page-header';
@@ -61,22 +62,22 @@ export default async function PortalPage() {
       <section className="py-12 sm:py-16 bg-cream">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-10">
           {/* Profile Summary Card */}
-          <div className="p-6 sm:p-8 rounded-3xl bg-white dark:bg-[#1b2117] border border-[#e6dfcb] dark:border-[#323d2b] shadow-sm flex flex-col sm:flex-row items-start sm:items-center justify-between gap-6">
+          <div className="p-6 sm:p-8 rounded-3xl bg-white dark:bg-[#161b15] border border-[#e6e1d4] dark:border-[#2c3428] shadow-sm flex flex-col sm:flex-row items-start sm:items-center justify-between gap-6">
             <div className="flex items-center gap-4">
-              <div className="h-16 w-16 rounded-2xl bg-[#2c3324] dark:bg-[#252e1f] text-[#e0a861] border border-[#e0a861]/40 flex items-center justify-center font-serif font-bold text-2xl shadow-sm">
+              <div className="h-16 w-16 rounded-2xl bg-[#2c3324] dark:bg-[#1f261c] text-[#e0a861] border border-[#e0a861]/40 flex items-center justify-center font-semibold text-2xl shadow-sm">
                 {profile.firstName.charAt(0)}
                 {profile.lastName.charAt(0)}
               </div>
               <div className="space-y-1">
                 <div className="flex items-center gap-2">
-                  <h2 className="font-serif font-bold text-xl sm:text-2xl text-[#2c3324] dark:text-[#fefcf1]">
+                  <h2 className="font-semibold text-xl sm:text-2xl text-[#2c3324] dark:text-[#fefcf1]">
                     {prefix} {profile.firstName} {profile.lastName}
                   </h2>
                   <Badge variant={profile.designation === 'FRIEND' ? 'cream' : 'gold'} size="sm">
                     {profile.designation}
                   </Badge>
                 </div>
-                <div className="flex items-center gap-3 text-xs text-[#707666] dark:text-[#a3ab98]">
+                <div className="flex items-center gap-3 text-xs text-[#555b4e] dark:text-[#a3ab98]">
                   <span className="flex items-center gap-1">
                     <MapPin className="h-3.5 w-3.5 text-[#e0a861]" />
                     <span>{profile.ecclesia || 'Philippine Ecclesias'}</span>
@@ -106,11 +107,11 @@ export default async function PortalPage() {
           {/* Grid of Sections: Active Registrations & Orders */}
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
             {/* Event Registrations */}
-            <Card className="border-[#e6dfcb] dark:border-[#323d2b] bg-white dark:bg-[#1b2117]">
+            <Card className="border-[#e6e1d4] dark:border-[#2c3428] bg-white dark:bg-[#161b15]">
               <CardHeader className="flex flex-row items-center justify-between pb-4">
                 <div>
                   <CardTitle className="text-xl text-[#2c3324] dark:text-[#fefcf1]">My Gathering Registrations</CardTitle>
-                  <CardDescription className="text-[#707666] dark:text-[#a3ab98]">Upcoming youth conferences and fellowship camps.</CardDescription>
+                  <CardDescription className="text-[#555b4e] dark:text-[#a3ab98]">Upcoming youth conferences and fellowship camps.</CardDescription>
                 </div>
                 <Calendar className="h-5 w-5 text-[#e0a861]" />
               </CardHeader>
@@ -132,17 +133,17 @@ export default async function PortalPage() {
                       return (
                         <div
                           key={reg.id}
-                          className="p-4 rounded-2xl border border-[#e6dfcb] dark:border-[#323d2b] bg-[#f8f4e3]/50 dark:bg-[#20271c] hover:bg-[#f8f4e3] dark:hover:bg-[#252e1f] transition-colors space-y-3"
+                          className="p-4 rounded-2xl border border-[#e6e1d4] dark:border-[#2c3428] bg-[#f5f2e9]/50 dark:bg-[#191f17] hover:bg-[#f5f2e9] dark:hover:bg-[#1f261c] transition-colors space-y-3"
                         >
                           <div className="flex items-start justify-between gap-3">
                             <div>
                               <Link
                                 href={`/events/${event.slug}`}
-                                className="font-serif font-bold text-base text-[#2c3324] dark:text-[#fefcf1] hover:text-[#ca914a] transition-colors"
+                                className="font-semibold text-base text-[#2c3324] dark:text-[#fefcf1] hover:text-[#b98a4c] transition-colors"
                               >
                                 {event.title}
                               </Link>
-                              <p className="text-xs text-[#707666] dark:text-[#a3ab98] flex items-center gap-1.5 mt-0.5">
+                              <p className="text-xs text-[#555b4e] dark:text-[#a3ab98] flex items-center gap-1.5 mt-0.5">
                                 <Clock className="h-3.5 w-3.5 text-[#e0a861]" />
                                 <span>{formatEventSchedule(event.startDate, event.endDate)}</span>
                               </p>
@@ -169,14 +170,14 @@ export default async function PortalPage() {
                             </Badge>
                           </div>
 
-                          <div className="pt-2 border-t border-[#e6dfcb]/60 dark:border-[#323d2b] flex items-center justify-between text-xs">
-                            <span className="text-[#707666] dark:text-[#a3ab98] flex items-center gap-1">
+                          <div className="pt-2 border-t border-[#e6e1d4]/60 dark:border-[#2c3428] flex items-center justify-between text-xs">
+                            <span className="text-[#555b4e] dark:text-[#a3ab98] flex items-center gap-1">
                               <MapPin className="h-3.5 w-3.5 text-[#e0a861]" />
                               <span>{event.location}</span>
                             </span>
                             <div className="flex items-center gap-2">
-                              <span className="text-[#707666] dark:text-[#a3ab98]">Registration Fee:</span>
-                              <span className="font-bold text-[#2c3324] dark:text-[#fefcf1]">
+                              <span className="text-[#555b4e] dark:text-[#a3ab98]">Registration Fee:</span>
+                              <span className="font-semibold text-[#2c3324] dark:text-[#fefcf1]">
                                 {Number(reg.amountPaid || 0) === 0 ? 'Free' : formatPHP(Number(reg.amountPaid))}
                               </span>
                             </div>
@@ -190,11 +191,11 @@ export default async function PortalPage() {
             </Card>
 
             {/* Merchandise Orders & Receipts */}
-            <Card className="border-[#e6dfcb] dark:border-[#323d2b] bg-white dark:bg-[#1b2117]">
+            <Card className="border-[#e6e1d4] dark:border-[#2c3428] bg-white dark:bg-[#161b15]">
               <CardHeader className="flex flex-row items-center justify-between pb-4">
                 <div>
                   <CardTitle className="text-xl text-[#2c3324] dark:text-[#fefcf1]">Merch Orders & Receipts</CardTitle>
-                  <CardDescription className="text-[#707666] dark:text-[#a3ab98]">Status of your fundraising apparel orders.</CardDescription>
+                  <CardDescription className="text-[#555b4e] dark:text-[#a3ab98]">Status of your fundraising apparel orders.</CardDescription>
                 </div>
                 <ShoppingBag className="h-5 w-5 text-[#e0a861]" />
               </CardHeader>
@@ -226,7 +227,7 @@ export default async function PortalPage() {
                           status={ord.status}
                           paymentMethod={ord.receipt?.paymentMethod || paymentSettings.platform}
                           referenceNumber={ord.receipt?.referenceNumber || undefined}
-                          receiptUrl={ord.receipt?.receiptImageUrl || undefined}
+                          receiptUrl={ord.receipt ? receiptHref(ord.receipt.id) : undefined}
                           verificationNotes={ord.receipt?.verificationNotes || undefined}
                           createdAt={ord.createdAt}
                           itemsSummary={summary}

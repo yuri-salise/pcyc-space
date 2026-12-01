@@ -3,9 +3,10 @@ import Link from 'next/link';
 import { redirect } from 'next/navigation';
 import { getCurrentUserProfile, getPaginatedUsersForAdmin } from '@/lib/db/queries/users';
 import { getAllEcclesias } from '@/lib/db/queries/ecclesias';
+import { AdminPageHeader } from '../admin-page-header';
 import { AdminUsersList } from './admin-users-list';
-import { Button } from '@/components/ui/button';
-import { Plus, UserCheck, ShieldCheck, Lock } from 'lucide-react';
+import { buttonClass } from '@/components/ui/button';
+import { Plus } from 'lucide-react';
 
 export const dynamic = 'force-dynamic';
 
@@ -47,32 +48,16 @@ export default async function AdminUsersPage({
 
   return (
     <div className="space-y-6">
-      {/* Top Header */}
-      <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
-        <div>
-          <div className="flex items-center gap-2">
-            <h1 className="font-serif text-3xl font-bold text-[#2c3324] dark:text-[#fefcf1]">
-              User Directory & Access Control
-            </h1>
-            <span className="inline-flex items-center gap-1 text-[11px] font-semibold px-2 py-0.5 rounded-full bg-[#2e7d32]/15 text-[#2e7d32] border border-[#2e7d32]/30">
-              <Lock className="h-3 w-3" />
-              Privacy Shield Active
-            </span>
-          </div>
-          <p className="text-sm text-[#707666] dark:text-[#a3ab98] mt-1">
-            Manage church membership, role designations, Ecclesia affiliations, and account security.
-          </p>
-        </div>
-
-        <div className="flex items-center gap-3">
-          <Link href="/admin/users/new">
-            <Button variant="primary" size="md" className="gap-2 shadow-xs">
-              <Plus className="h-4 w-4" />
-              <span>Add Member / Admin</span>
-            </Button>
+      <AdminPageHeader
+        title="Members"
+        description="Everyone with an account. Update their details or change what they can do."
+        actions={
+          <Link href="/admin/users/new" className={buttonClass({ className: 'gap-2' })}>
+            <Plus className="h-4 w-4" aria-hidden />
+            Add a member
           </Link>
-        </div>
-      </div>
+        }
+      />
 
       {/* Main Interactive User List */}
       <AdminUsersList

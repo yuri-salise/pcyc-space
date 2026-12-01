@@ -42,7 +42,7 @@ export function ThemeSelector() {
         {[1, 2, 3].map((n) => (
           <div
             key={n}
-            className="h-32 rounded-2xl bg-[#f8f4e3] dark:bg-[#1d2419] border border-[#e6dfcb] dark:border-[#323d2b] animate-pulse"
+            className="h-32 rounded-2xl bg-[#f5f2e9] dark:bg-[#1d2419] border border-[#e6e1d4] dark:border-[#2c3428] animate-pulse"
           />
         ))}
       </div>
@@ -63,15 +63,15 @@ export function ThemeSelector() {
             className={`relative p-5 rounded-2xl text-left transition-all border flex flex-col justify-between group ${
               isSelected
                 ? 'bg-white dark:bg-[#232c1e] border-[#e0a861] ring-2 ring-[#e0a861]/30 shadow-sm'
-                : 'bg-[#f8f4e3]/60 dark:bg-[#1b2117] border-[#e6dfcb] dark:border-[#323d2b] hover:bg-white dark:hover:bg-[#20271c]'
+                : 'bg-[#f5f2e9]/60 dark:bg-[#161b15] border-[#e6e1d4] dark:border-[#2c3428] hover:bg-white dark:hover:bg-[#191f17]'
             }`}
           >
             <div className="flex items-start justify-between w-full">
               <div
                 className={`p-2.5 rounded-xl ${
                   isSelected
-                    ? 'bg-[#2c3324] text-[#e0a861] dark:bg-[#e0a861] dark:text-[#131710]'
-                    : 'bg-[#e6dfcb]/50 dark:bg-[#2c3725] text-[#505748] dark:text-[#a3ab98] group-hover:text-[#2c3324] dark:group-hover:text-[#fefcf1]'
+                    ? 'bg-[#2c3324] text-[#e0a861] dark:bg-[#e0a861] dark:text-[#0f130e]'
+                    : 'bg-[#e6e1d4]/50 dark:bg-[#2c3725] text-[#4a5143] dark:text-[#a3ab98] group-hover:text-[#2c3324] dark:group-hover:text-[#fefcf1]'
                 }`}
               >
                 <Icon className="h-5 w-5" />
@@ -85,10 +85,10 @@ export function ThemeSelector() {
             </div>
 
             <div className="mt-4 space-y-1">
-              <h4 className="font-serif font-bold text-sm text-[#2c3324] dark:text-[#fefcf1]">
+              <h4 className="font-semibold text-sm text-[#2c3324] dark:text-[#fefcf1]">
                 {opt.title}
               </h4>
-              <p className="text-xs text-[#707666] dark:text-[#a3ab98] leading-relaxed">
+              <p className="text-xs text-[#555b4e] dark:text-[#a3ab98] leading-relaxed">
                 {opt.description}
               </p>
             </div>

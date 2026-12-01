@@ -97,8 +97,8 @@ export function ReviewModal({
     >
       <div className="space-y-5">
         {/* Product preview card */}
-        <div className="flex items-center gap-3.5 p-3 rounded-2xl bg-[#f8f4e3] dark:bg-[#131710] border border-[#e6dfcb] dark:border-[#323d2b]">
-          <div className="relative h-12 w-12 rounded-xl bg-white dark:bg-[#1b2117] overflow-hidden shrink-0 border border-[#e6dfcb]/60 dark:border-[#323d2b]">
+        <div className="flex items-center gap-3.5 p-3 rounded-2xl bg-[#f5f2e9] dark:bg-[#0f130e] border border-[#e6e1d4] dark:border-[#2c3428]">
+          <div className="relative h-12 w-12 rounded-xl bg-white dark:bg-[#161b15] overflow-hidden shrink-0 border border-[#e6e1d4]/60 dark:border-[#2c3428]">
             <Image
               src={productImageUrl || '/images/logo/pcyc-transparent-logo.png'}
               alt={productName}
@@ -107,10 +107,10 @@ export function ReviewModal({
             />
           </div>
           <div>
-            <h4 className="font-bold text-sm text-[#2c3324] dark:text-[#fefcf1] line-clamp-1">
+            <h4 className="font-semibold text-sm text-[#2c3324] dark:text-[#fefcf1] line-clamp-1">
               {productName}
             </h4>
-            <p className="text-xs text-[#707666] dark:text-[#a3ab98]">
+            <p className="text-xs text-[#555b4e] dark:text-[#a3ab98]">
               Order #{orderNumber} &bull; Verified Purchase
             </p>
           </div>
@@ -138,7 +138,7 @@ export function ReviewModal({
 
           {/* Star Rating Picker */}
           <div className="space-y-1.5 text-center py-2">
-            <label className="block text-xs font-semibold uppercase tracking-wider text-[#707666] dark:text-[#a3ab98]">
+            <label className="block text-xs font-semibold text-[#555b4e] dark:text-[#a3ab98]">
               Your Star Rating
             </label>
             <div className="flex items-center justify-center gap-2">
@@ -156,7 +156,7 @@ export function ReviewModal({
                     className={`h-8 w-8 transition-colors ${
                       star <= displayRating
                         ? 'fill-[#e0a861] text-[#e0a861] drop-shadow-sm'
-                        : 'text-[#d6ceb8] dark:text-[#3d4632]'
+                        : 'text-[#ddd6c5] dark:text-[#3a4432]'
                     }`}
                   />
                 </button>
@@ -173,7 +173,7 @@ export function ReviewModal({
               <label className="block text-xs font-semibold text-[#2c3324] dark:text-[#fefcf1]">
                 Your Review & Feedback <span className="text-red-500">*</span>
               </label>
-              <span className="text-[11px] text-[#8a9180] font-mono">
+              <span className="text-xs text-[#8a9180] tabular-nums">
                 {comment.length}/1000
               </span>
             </div>
@@ -188,12 +188,12 @@ export function ReviewModal({
               className="resize-none"
             />
             {state.fieldErrors?.comment && (
-              <p className="text-[11px] text-red-500">{state.fieldErrors.comment[0]}</p>
+              <p className="text-xs text-red-500">{state.fieldErrors.comment[0]}</p>
             )}
           </div>
 
           {/* Action Buttons */}
-          <div className="flex items-center justify-end gap-2.5 pt-3 border-t border-[#e6dfcb] dark:border-[#323d2b]">
+          <div className="flex items-center justify-end gap-2.5 pt-3 border-t border-[#e6e1d4] dark:border-[#2c3428]">
             <Button type="button" variant="outline" size="md" onClick={onClose} disabled={isPending}>
               Cancel
             </Button>

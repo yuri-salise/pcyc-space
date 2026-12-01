@@ -1,48 +1,23 @@
 "use client";
 import React from "react";
 import { motion } from "motion/react";
+import { ScrollProgress } from "@/components/scroll/scroll-progress";
+import { cn } from "@/lib/utils";
 
 interface ScrollRevealProps {
   children: React.ReactNode;
+  /** Larger values settle a little later in the scroll, to stagger siblings. */
   delay?: number;
   className?: string;
-  yOffset?: number;
 }
 
-/**
- * ScrollReveal Component
- * 
- * Provides an Apple-style fluid entrance animation triggered when the element scrolls into the viewport.
- * Uses a highly-optimized Framer Motion cubic-bezier curve `[0.16, 1, 0.3, 1]` for a 
- * pronounced "snappy but smooth" deceleration profile.
- * 
- * @param {ScrollRevealProps} props 
- * @param {React.ReactNode} props.children - Content to be animated.
- * @param {number} [props.delay=0] - Stagger delay in seconds before animation begins.
- * @param {string} [props.className] - Optional Tailwind classes to merge onto the wrapper.
- * @param {number} [props.yOffset=24] - Vertical translation offset in pixels.
- * @returns {JSX.Element}
- */
-export function ScrollReveal({
-  children,
-  delay = 0,
-  className = "",
-  yOffset = 24,
-}: ScrollRevealProps) {
+/** Dollies in from depth as it enters the screen, tied to the scroll position. */
+export function ScrollReveal({ children, delay = 0, className }: ScrollRevealProps) {
+  const settle = Math.max(0.62, 0.82 - delay * 0.3);
   return (
-    <motion.div
-      className={className}
-      initial={{ opacity: 0, y: yOffset }}
-      whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, amount: 0.2 }}
-      transition={{
-        duration: 0.6,
-        delay,
-        ease: [0.16, 1, 0.3, 1],
-      }}
-    >
+    <ScrollProgress className={cn("dolly", className)} from={1} to={settle} once>
       {children}
-    </motion.div>
+    </ScrollProgress>
   );
 }
 

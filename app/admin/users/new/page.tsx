@@ -27,16 +27,16 @@ export default async function AdminNewUserPage() {
         <div>
           <Link
             href="/admin/users"
-            className="inline-flex items-center gap-1 text-xs font-semibold text-[#e0a861] hover:text-[#f0be7c] transition-colors mb-2"
+            className="inline-flex items-center gap-1 text-xs font-semibold text-[#e0a861] hover:text-[#e2c08d] transition-colors mb-2"
           >
             <ArrowLeft className="h-3.5 w-3.5" />
             <span>Back to User Directory</span>
           </Link>
-          <h1 className="font-serif text-3xl font-bold text-[#2c3324] dark:text-[#fefcf1] flex items-center gap-2">
+          <h1 className="text-3xl font-semibold text-[#2c3324] dark:text-[#fefcf1] flex items-center gap-2">
             <UserPlus className="h-7 w-7 text-[#e0a861]" />
             <span>Provision Member Account</span>
           </h1>
-          <p className="text-sm text-[#707666] dark:text-[#a3ab98] mt-1">
+          <p className="text-sm text-[#555b4e] dark:text-[#a3ab98] mt-1">
             Create an official membership account with Ecclesia affiliation and role designation.
           </p>
         </div>

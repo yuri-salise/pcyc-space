@@ -36,7 +36,7 @@ export function EditUserForm({ user, ecclesiasList }: EditUserFormProps) {
   );
 
   return (
-    <Card className="bg-white dark:bg-[#1b2117] border-[#e6dfcb] dark:border-[#323d2b]">
+    <Card className="bg-white dark:bg-[#161b15] border-[#e6e1d4] dark:border-[#2c3428]">
       <CardHeader>
         <CardTitle className="text-xl">Edit Member Information</CardTitle>
         <CardDescription>
@@ -78,7 +78,7 @@ export function EditUserForm({ user, ecclesiasList }: EditUserFormProps) {
                 className="h-10"
               />
               {state.fieldErrors?.firstName && (
-                <p className="text-[11px] text-red-500 mt-1">{state.fieldErrors.firstName[0]}</p>
+                <p className="text-xs text-red-500 mt-1">{state.fieldErrors.firstName[0]}</p>
               )}
             </div>
 
@@ -107,7 +107,7 @@ export function EditUserForm({ user, ecclesiasList }: EditUserFormProps) {
                 className="h-10"
               />
               {state.fieldErrors?.lastName && (
-                <p className="text-[11px] text-red-500 mt-1">{state.fieldErrors.lastName[0]}</p>
+                <p className="text-xs text-red-500 mt-1">{state.fieldErrors.lastName[0]}</p>
               )}
             </div>
           </div>
@@ -121,7 +121,7 @@ export function EditUserForm({ user, ecclesiasList }: EditUserFormProps) {
                 name="designation"
                 value={designation}
                 onChange={(e) => setDesignation(e.target.value as UserDesignation)}
-                className="w-full h-10 px-3 rounded-xl bg-white dark:bg-[#131710] border border-[#e6dfcb] dark:border-[#323d2b] text-sm font-medium"
+                className="w-full h-10 px-3 rounded-xl bg-white dark:bg-[#0f130e] border border-[#e6e1d4] dark:border-[#2c3428] text-sm font-medium"
               >
                 <option value="FRIEND">Friend (Interested Visitor)</option>
                 <option value="BROTHER">Brother (Baptized)</option>
@@ -149,7 +149,7 @@ export function EditUserForm({ user, ecclesiasList }: EditUserFormProps) {
               <select
                 name="ecclesia"
                 defaultValue={user.ecclesia || ''}
-                className="w-full h-10 px-3 rounded-xl bg-white dark:bg-[#131710] border border-[#e6dfcb] dark:border-[#323d2b] text-sm font-medium"
+                className="w-full h-10 px-3 rounded-xl bg-white dark:bg-[#0f130e] border border-[#e6e1d4] dark:border-[#2c3428] text-sm font-medium"
               >
                 <option value="">Independent / Not Listed</option>
                 {ecclesiasList.map((ecc) => (
@@ -183,12 +183,12 @@ export function EditUserForm({ user, ecclesiasList }: EditUserFormProps) {
                 type="email"
                 value={user.email}
                 disabled
-                className="h-10 bg-gray-100 dark:bg-gray-800 text-[#707666] cursor-not-allowed"
+                className="h-10 bg-gray-100 dark:bg-gray-800 text-[#555b4e] cursor-not-allowed"
               />
             </div>
           </div>
 
-          <div className="pt-4 flex items-center justify-end gap-3 border-t border-[#e6dfcb] dark:border-[#323d2b]">
+          <div className="pt-4 flex items-center justify-end gap-3 border-t border-[#e6e1d4] dark:border-[#2c3428]">
             <Button type="submit" variant="primary" size="md" disabled={isPending}>
               {isPending ? 'Saving Changes...' : 'Save Profile Changes'}
             </Button>

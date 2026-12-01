@@ -66,7 +66,7 @@ export function SegmentedControl<T extends string = string>({
               'relative flex items-center justify-center font-medium transition-colors duration-150 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#e0a861] disabled:opacity-40 disabled:cursor-not-allowed cursor-pointer',
               itemSizeStyles[size],
               isSelected
-                ? 'text-[#2c3324] dark:text-[#131710] font-semibold'
+                ? 'text-[#2c3324] dark:text-[#0f130e] font-semibold'
                 : 'text-[#5d6355] dark:text-[#c4ccbe] hover:text-[#2c3324] dark:hover:text-[#fefcf1]'
             )}
           >

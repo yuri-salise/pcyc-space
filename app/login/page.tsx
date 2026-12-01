@@ -56,15 +56,15 @@ function LoginForm() {
   const activeError = state?.error || urlError;
 
   return (
-    <Card className="border-[#e6dfcb] dark:border-[#323d2b] shadow-xl rounded-3xl bg-white dark:bg-[#1b2117]">
+    <Card className="border-[#e6e1d4] dark:border-[#2c3428] shadow-xl rounded-3xl bg-white dark:bg-[#161b15]">
       <form action={formAction}>
         {redirectTo && <input type="hidden" name="redirectTo" value={redirectTo} />}
 
         <CardHeader className="space-y-1.5 pb-4">
-          <CardTitle className="font-serif text-2xl text-[#2c3324] dark:text-[#fefcf1]">
+          <CardTitle className="text-2xl text-[#2c3324] dark:text-[#fefcf1]">
             Sign In
           </CardTitle>
-          <CardDescription className="text-xs text-[#707666] dark:text-[#a3ab98]">
+          <CardDescription className="text-xs text-[#555b4e] dark:text-[#a3ab98]">
             Enter your credentials to access your PCYC account.
           </CardDescription>
         </CardHeader>
@@ -80,7 +80,7 @@ function LoginForm() {
                 <div className="pt-1">
                   <Link
                     href="/reset-password"
-                    className="inline-flex items-center gap-1.5 font-bold text-[#c0392b] dark:text-[#ef5350] hover:underline"
+                    className="inline-flex items-center gap-1.5 font-semibold text-[#c0392b] dark:text-[#ef5350] hover:underline"
                   >
                     <ArrowClockwise weight="bold" className="h-3.5 w-3.5" />
                     <span>Request New Reset Link &rarr;</span>
@@ -112,7 +112,7 @@ function LoginForm() {
             <div className="flex justify-end pt-1">
               <Link
                 href="/reset-password"
-                className="text-xs text-[#9a6423] dark:text-[#f0be7c] hover:underline font-medium"
+                className="text-xs text-[#775a26] dark:text-[#e2c08d] hover:underline font-medium"
               >
                 Forgot password?
               </Link>
@@ -125,7 +125,7 @@ function LoginForm() {
             type="submit"
             variant="primary"
             size="lg"
-            className="w-full gap-2 rounded-2xl shadow-md bg-[#2c3324] text-[#fefcf1] hover:bg-[#3d4632] dark:bg-[#e0a861] dark:text-[#131710] dark:hover:bg-[#ca914a]"
+            className="w-full gap-2 rounded-2xl shadow-md bg-[#2c3324] text-[#fefcf1] hover:bg-[#3a4432] dark:bg-[#e0a861] dark:text-[#0f130e] dark:hover:bg-[#b98a4c]"
             disabled={isPending}
           >
             {isPending ? (
@@ -141,11 +141,11 @@ function LoginForm() {
             )}
           </Button>
 
-          <div className="text-center text-xs text-[#707666] dark:text-[#a3ab98] pt-1">
+          <div className="text-center text-xs text-[#555b4e] dark:text-[#a3ab98] pt-1">
             Don&apos;t have an account yet?{' '}
             <Link
               href="/register"
-              className="text-[#9a6423] dark:text-[#f0be7c] font-bold hover:underline"
+              className="text-[#775a26] dark:text-[#e2c08d] font-semibold hover:underline"
             >
               Join PCYC here
             </Link>
@@ -168,7 +168,7 @@ export default function LoginPage() {
         {/* Brand Header */}
         <div className="text-center space-y-3">
           <Link href="/" className="inline-flex items-center justify-center">
-            <div className="h-16 w-16 rounded-2xl bg-[#2c3324] p-2 flex items-center justify-center shadow-lg border border-[#3d4632]">
+            <div className="h-16 w-16 rounded-2xl bg-[#2c3324] p-2 flex items-center justify-center shadow-lg border border-[#3a4432]">
               <Image
                 src="/images/logo/pcyc-transparent-logo.png"
                 alt="PCYC Logo"
@@ -179,16 +179,16 @@ export default function LoginPage() {
             </div>
           </Link>
           <div className="space-y-1">
-            <h1 className="font-serif text-3xl font-bold text-[#2c3324] dark:text-[#fefcf1]">
+            <h1 className="text-3xl font-semibold text-[#2c3324] dark:text-[#fefcf1]">
               Welcome to PCYC Space
             </h1>
-            <p className="text-xs sm:text-sm text-[#707666] dark:text-[#a3ab98]">
+            <p className="text-xs sm:text-sm text-[#555b4e] dark:text-[#a3ab98]">
               Sign in to manage event registrations, orders, and ecclesia profile.
             </p>
           </div>
         </div>
 
-        <Suspense fallback={<div className="h-64 rounded-3xl bg-white dark:bg-[#1b2117] animate-pulse" />}>
+        <Suspense fallback={<div className="h-64 rounded-3xl bg-white dark:bg-[#161b15] animate-pulse" />}>
           <LoginForm />
         </Suspense>
       </motion.div>

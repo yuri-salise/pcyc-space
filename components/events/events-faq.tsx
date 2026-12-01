@@ -9,14 +9,14 @@ export function EventsFaq() {
   return (
     <div className="max-w-4xl mx-auto space-y-8">
       <ScrollReveal className="text-center space-y-4">
-        <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#e0a861]/15 border border-[#e0a861]/30 text-xs font-bold text-[#9a6423] dark:text-[#f0be7c]">
+        <div className="eyebrow">
           <Question weight="bold" className="h-3.5 w-3.5" />
           <span>Youth Camp Guidelines & Questions</span>
         </div>
-        <h2 className="font-serif text-3xl sm:text-4xl font-bold text-[#2c3324] dark:text-[#fefcf1]">
+        <h2 className="text-3xl sm:text-4xl font-semibold text-[#2c3324] dark:text-[#fefcf1]">
           Frequently Asked Questions
         </h2>
-        <p className="text-sm sm:text-base text-[#707666] dark:text-[#a3ab98] max-w-xl mx-auto">
+        <p className="text-sm sm:text-base text-[#555b4e] dark:text-[#a3ab98] max-w-xl mx-auto">
           Everything you need to know about attending our annual youth camps, regional study weekends, and ecclesia circles.
         </p>
       </ScrollReveal>

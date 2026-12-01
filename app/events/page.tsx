@@ -1,10 +1,12 @@
 import React from 'react';
+import Link from 'next/link';
+import { formatEventSchedule } from '@/lib/utils';
 import { EventGrid } from '@/components/domain/events/event-grid';
 import { EventsFaq } from '@/components/events/events-faq';
 import { getCachedPublishedEvents } from '@/lib/db/queries/cached';
-import { WarningCircle, Clock, CalendarCheck, Sparkle, MapPin, Compass, BookOpen } from '@phosphor-icons/react/dist/ssr';
+import { ArrowRight } from '@phosphor-icons/react/dist/ssr';
 import { ScrollReveal } from '@/components/ui/scroll-reveal';
-import { HeroGlow } from '@/components/ui/hero-glow';
+import { PageHero } from '@/components/layout/page-hero';
 
 export const metadata = {
   title: 'PCYC Events & Youth Gatherings',
@@ -14,50 +16,36 @@ export const metadata = {
 
 export default async function EventsPage() {
   const events = await getCachedPublishedEvents();
+  const now = new Date();
+  const next = events.find((event) => event.status !== 'CANCELLED' && new Date(event.endDate) >= now);
 
   return (
-    <div className="flex flex-col w-full overflow-hidden">
+    <div className="flex flex-col w-full overflow-x-clip">
 
 
-      {/* Bold Invitation Header */}
-      <section className="bg-[#2c3324] text-[#fefcf1] py-28 sm:py-36 border-b border-[#3d4632] relative overflow-hidden">
-        <HeroGlow />
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
-            <ScrollReveal className="lg:col-span-8 space-y-6">
-              <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#e0a861]/20 border border-[#e0a861]/40 text-xs font-bold text-[#e0a861]">
-                <CalendarCheck weight="fill" className="h-3.5 w-3.5" />
-                <span>Annual Youth Camps & Study Gatherings</span>
-              </div>
-              <h1 className="font-serif text-5xl sm:text-6xl lg:text-7xl font-bold leading-[1.08] tracking-tight">
-                Gather with <br />
-                <span className="text-[#e0a861] italic shimmer-text">the Brotherhood.</span>
-              </h1>
-              <p className="text-lg sm:text-xl text-[#f8f4e3]/85 leading-relaxed max-w-xl font-light">
-                Discover upcoming nationwide camps, regional study weekends, and local ecclesia youth circles across Luzon, Visayas, and Mindanao.
-              </p>
-            </ScrollReveal>
-
-            {/* Quick Filter Tag Cloud */}
-            <ScrollReveal delay={0.2} className="lg:col-span-4 flex flex-wrap gap-2.5 lg:justify-end">
-              {[
-                { label: 'National Bible Camps', icon: Sparkle },
-                { label: 'Regional Study Days', icon: BookOpen },
-                { label: 'Ecclesia Youth Circles', icon: Compass },
-                { label: 'Online Zoom Studies', icon: MapPin },
-              ].map((tag, idx) => (
-                <div
-                  key={idx}
-                  className="px-4 py-2.5 rounded-2xl bg-white/10 dark:bg-black/30 border border-white/15 backdrop-blur-md text-xs font-semibold text-[#fefcf1] flex items-center gap-2 shadow-xs"
-                >
-                  <Sparkle weight="fill" className="h-3.5 w-3.5 text-[#e0a861]" />
-                  <span>{tag.label}</span>
-                </div>
-              ))}
-            </ScrollReveal>
-          </div>
-        </div>
-      </section>
+      <PageHero
+        tone="forest"
+        eyebrow="Youth camps and study gatherings"
+        title="Gather with"
+        accent="the Brotherhood."
+        description="Discover upcoming nationwide camps, regional study weekends, and local ecclesia youth circles across Luzon, Visayas, and Mindanao."
+        aside={
+          next ? (
+            <Link
+              href={`/events/${next.slug}`}
+              className="block rounded-[2rem] border border-white/15 bg-white/[0.06] p-8 sm:p-10 space-y-3 transition-transform duration-150 hover:-translate-y-0.5 active:scale-[0.98]"
+            >
+              <span className="block text-sm font-semibold text-[#e0a861]">Next gathering</span>
+              <span className="block text-3xl font-semibold leading-tight text-[#fefcf1]">{next.title}</span>
+              <span className="block text-[#f5f2e9]/85">{formatEventSchedule(next.startDate, next.endDate)}</span>
+              <span className="block text-[#f5f2e9]/85">{next.location}</span>
+              <span className="inline-flex items-center gap-2 pt-2 font-semibold text-[#e0a861]">
+                View details <ArrowRight weight="bold" className="h-4 w-4" aria-hidden />
+              </span>
+            </Link>
+          ) : undefined
+        }
+      />
 
       {/* Event Grid Section */}
       <section className="py-28 bg-cream">
@@ -73,7 +61,7 @@ export default async function EventsPage() {
       </section>
 
       {/* Events FAQ Section */}
-      <section className="py-28 bg-[#f8f4e3] dark:bg-[#1b2117] border-t border-[#e6dfcb] dark:border-[#323d2b]">
+      <section className="py-28 bg-[#f5f2e9] dark:bg-[#161b15] border-t border-[#e6e1d4] dark:border-[#2c3428]">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <EventsFaq />
         </div>

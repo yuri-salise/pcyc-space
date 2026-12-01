@@ -87,8 +87,8 @@ export function AdminEcclesiasList({ ecclesias }: AdminEcclesiasListProps) {
   return (
     <div className="space-y-4">
       {/* Tabs & Search Filter Bar */}
-      <div className="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3 bg-white dark:bg-[#1b2117] p-2.5 rounded-2xl border border-[#e6dfcb] dark:border-[#323d2b] shadow-2xs">
-        <div className="flex items-center gap-1.5 p-1 bg-[#f8f4e3] dark:bg-[#252e1f] rounded-xl overflow-x-auto">
+      <div className="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3 bg-white dark:bg-[#161b15] p-2.5 rounded-2xl border border-[#e6e1d4] dark:border-[#2c3428] shadow-2xs">
+        <div className="flex items-center gap-1.5 p-1 bg-[#f5f2e9] dark:bg-[#1f261c] rounded-xl overflow-x-auto">
           {(
             [
               { key: 'ALL', label: `All Regions (${totalCount})` },
@@ -101,10 +101,10 @@ export function AdminEcclesiasList({ ecclesias }: AdminEcclesiasListProps) {
               key={tab.key}
               type="button"
               onClick={() => handleRegionChange(tab.key)}
-              className={`relative px-3.5 py-1.5 rounded-lg text-xs font-bold transition-colors whitespace-nowrap z-10 ${
+              className={`relative px-3.5 py-1.5 rounded-lg text-xs font-semibold transition-colors whitespace-nowrap z-10 ${
                 filterRegion === tab.key
-                  ? 'text-white dark:text-[#1b2117]'
-                  : 'text-[#505748] dark:text-[#a3ab98] hover:text-[#2c3324] dark:hover:text-[#fefcf1]'
+                  ? 'text-white dark:text-[#161b15]'
+                  : 'text-[#4a5143] dark:text-[#a3ab98] hover:text-[#2c3324] dark:hover:text-[#fefcf1]'
               }`}
             >
               {filterRegion === tab.key && (
@@ -122,14 +122,14 @@ export function AdminEcclesiasList({ ecclesias }: AdminEcclesiasListProps) {
         <div className="relative w-full sm:w-64">
           <MagnifyingGlass
             weight="bold"
-            className="absolute left-3 top-1/2 -translate-y-1/2 h-3.5 w-3.5 text-[#707666] dark:text-[#a3ab98]"
+            className="absolute left-3 top-1/2 -translate-y-1/2 h-3.5 w-3.5 text-[#555b4e] dark:text-[#a3ab98]"
           />
           <input
             type="text"
             placeholder="Search ecclesias..."
             value={searchQuery}
             onChange={(e) => handleSearchChange(e.target.value)}
-            className="w-full pl-9 pr-3 py-1.5 text-xs rounded-xl border border-[#e6dfcb] dark:border-[#323d2b] bg-[#f8f4e3]/50 dark:bg-[#131710] focus:bg-white dark:focus:bg-[#1b2117] dark:text-[#fefcf1] focus:outline-none focus:ring-1 focus:ring-[#2c3324] dark:focus:ring-[#e0a861]"
+            className="w-full pl-9 pr-3 py-1.5 text-xs rounded-xl border border-[#e6e1d4] dark:border-[#2c3428] bg-[#f5f2e9]/50 dark:bg-[#0f130e] focus:bg-white dark:focus:bg-[#161b15] dark:text-[#fefcf1] focus:outline-none focus:ring-1 focus:ring-[#2c3324] dark:focus:ring-[#e0a861]"
           />
         </div>
       </div>
@@ -139,7 +139,7 @@ export function AdminEcclesiasList({ ecclesias }: AdminEcclesiasListProps) {
         <CardHeader className="pb-3">
           <div className="flex items-center justify-between">
             <div>
-              <CardTitle className="text-lg font-serif">
+              <CardTitle className="text-lg">
                 Philippine Ecclesias Directory ({filteredEcclesias.length})
               </CardTitle>
               <CardDescription>
@@ -155,13 +155,13 @@ export function AdminEcclesiasList({ ecclesias }: AdminEcclesiasListProps) {
               <p className="text-sm font-semibold text-[#2c3324] dark:text-[#fefcf1]">
                 {searchQuery ? 'No matching ecclesias found' : 'No ecclesias in this category'}
               </p>
-              <p className="text-xs text-[#707666] dark:text-[#a3ab98]">
+              <p className="text-xs text-[#555b4e] dark:text-[#a3ab98]">
                 {searchQuery ? 'Try adjusting your search terms.' : 'Add a new ecclesia to the directory.'}
               </p>
             </div>
           ) : (
             <div className="space-y-4">
-              <div className="divide-y divide-[#e6dfcb] dark:divide-[#323d2b]">
+              <div className="divide-y divide-[#e6e1d4] dark:divide-[#2c3428]">
                 <AnimatePresence mode="popLayout">
                   {paginatedEcclesias.map((ecc) => (
                     <motion.div
@@ -170,11 +170,11 @@ export function AdminEcclesiasList({ ecclesias }: AdminEcclesiasListProps) {
                       initial={{ opacity: 0, y: 8 }}
                       animate={{ opacity: 1, y: 0 }}
                       exit={{ opacity: 0, scale: 0.96 }}
-                      className="py-4 flex flex-col md:flex-row items-start md:items-center justify-between gap-4 hover:bg-[#f8f4e3]/50 dark:hover:bg-[#252e1f]/50 transition-colors px-3 rounded-xl"
+                      className="py-4 flex flex-col md:flex-row items-start md:items-center justify-between gap-4 hover:bg-[#f5f2e9]/50 dark:hover:bg-[#1f261c]/50 transition-colors px-3 rounded-xl"
                     >
                       <div className="space-y-1.5 min-w-0 flex-1">
                         <div className="flex flex-wrap items-center gap-2">
-                          <span className="font-serif font-bold text-base text-[#2c3324] dark:text-[#fefcf1]">
+                          <span className="font-semibold text-base text-[#2c3324] dark:text-[#fefcf1]">
                             {ecc.name}
                           </span>
                           <Badge
@@ -191,7 +191,7 @@ export function AdminEcclesiasList({ ecclesias }: AdminEcclesiasListProps) {
                           </Badge>
                         </div>
 
-                        <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs text-[#505748] dark:text-[#a3ab98]">
+                        <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs text-[#4a5143] dark:text-[#a3ab98]">
                           <div className="flex items-start gap-1.5">
                             <MapPin weight="duotone" className="h-3.5 w-3.5 text-[#e0a861] shrink-0 mt-0.5" />
                             <span>{ecc.address}</span>
@@ -214,7 +214,7 @@ export function AdminEcclesiasList({ ecclesias }: AdminEcclesiasListProps) {
                           <Button
                             variant="outline"
                             size="sm"
-                            className="gap-1.5 border-[#e6dfcb] dark:border-[#323d2b] text-[#505748] dark:text-[#a3ab98] hover:text-[#2c3324] dark:hover:text-[#fefcf1] dark:hover:bg-[#252e1f] rounded-xl"
+                            className="gap-1.5 border-[#e6e1d4] dark:border-[#2c3428] text-[#4a5143] dark:text-[#a3ab98] hover:text-[#2c3324] dark:hover:text-[#fefcf1] dark:hover:bg-[#1f261c] rounded-xl"
                           >
                             <PencilSimple weight="duotone" className="h-3.5 w-3.5" />
                             <span>Edit</span>
@@ -266,7 +266,7 @@ export function AdminEcclesiasList({ ecclesias }: AdminEcclesiasListProps) {
               animate={{ opacity: 1, scale: 1, y: 0 }}
               exit={{ opacity: 0, scale: 0.95, y: 10 }}
               transition={{ type: 'spring', damping: 25, stiffness: 350 }}
-              className="relative z-10 bg-[#fefcf1] dark:bg-[#1b2117] border-2 border-[#c0392b]/30 dark:border-[#c0392b]/50 rounded-3xl max-w-md w-full p-6 shadow-2xl space-y-5"
+              className="relative z-10 bg-[#fefcf1] dark:bg-[#161b15] border-2 border-[#c0392b]/30 dark:border-[#c0392b]/50 rounded-3xl max-w-md w-full p-6 shadow-2xl space-y-5"
             >
               <div className="flex items-start justify-between">
                 <div className="flex items-center gap-3">
@@ -274,10 +274,10 @@ export function AdminEcclesiasList({ ecclesias }: AdminEcclesiasListProps) {
                     <Warning weight="fill" className="h-6 w-6" />
                   </div>
                   <div>
-                    <h3 className="font-serif font-bold text-xl text-[#2c3324] dark:text-[#fefcf1]">
+                    <h3 className="font-semibold text-xl text-[#2c3324] dark:text-[#fefcf1]">
                       Delete Ecclesia Listing?
                     </h3>
-                    <p className="text-xs text-[#707666] dark:text-[#a3ab98]">
+                    <p className="text-xs text-[#555b4e] dark:text-[#a3ab98]">
                       Permanent directory action
                     </p>
                   </div>
@@ -286,16 +286,16 @@ export function AdminEcclesiasList({ ecclesias }: AdminEcclesiasListProps) {
                   type="button"
                   disabled={isDeleting}
                   onClick={() => setDeleteEcclesiaTarget(null)}
-                  className="text-[#707666] dark:text-[#a3ab98] hover:text-[#2c3324] dark:hover:text-[#fefcf1] p-1.5 rounded-xl hover:bg-black/5 dark:hover:bg-white/5 transition-colors disabled:opacity-50"
+                  className="text-[#555b4e] dark:text-[#a3ab98] hover:text-[#2c3324] dark:hover:text-[#fefcf1] p-1.5 rounded-xl hover:bg-black/5 dark:hover:bg-white/5 transition-colors disabled:opacity-50"
                 >
                   <X weight="bold" className="h-5 w-5" />
                 </button>
               </div>
 
-              <div className="p-4 rounded-2xl bg-white dark:bg-[#252e1f] border border-[#e6dfcb] dark:border-[#323d2b] text-xs text-[#505748] dark:text-[#a3ab98] space-y-3">
+              <div className="p-4 rounded-2xl bg-white dark:bg-[#1f261c] border border-[#e6e1d4] dark:border-[#2c3428] text-xs text-[#4a5143] dark:text-[#a3ab98] space-y-3">
                 <p>
                   You are about to permanently delete{' '}
-                  <strong className="text-[#2c3324] dark:text-[#fefcf1] font-bold">
+                  <strong className="text-[#2c3324] dark:text-[#fefcf1] font-semibold">
                     {deleteEcclesiaTarget.name}
                   </strong>
                   .

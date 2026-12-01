@@ -29,10 +29,10 @@ export function QrZoom({ src, platform, thumbClass = 'h-32 w-32' }: QrZoomProps)
         <img
           src={src}
           alt={`${platform} QR Code`}
-          className={`${thumbClass} rounded-xl object-contain border border-[#e6dfcb] bg-white p-1.5 transition-all group-hover:brightness-90 group-hover:scale-[1.03] cursor-zoom-in`}
+          className={`${thumbClass} rounded-xl object-contain border border-[#e6e1d4] bg-white p-1.5 transition-all group-hover:brightness-90 group-hover:scale-[1.03] cursor-zoom-in`}
         />
         {/* Hover badge */}
-        <span className="absolute bottom-1.5 right-1.5 flex items-center gap-1 bg-[#2c3324]/80 text-[#e0a861] text-[10px] font-semibold px-1.5 py-0.5 rounded-full opacity-0 group-hover:opacity-100 transition-opacity pointer-events-none">
+        <span className="absolute bottom-1.5 right-1.5 flex items-center gap-1 bg-[#2c3324]/80 text-[#e0a861] text-xs font-semibold px-1.5 py-0.5 rounded-full opacity-0 group-hover:opacity-100 transition-opacity pointer-events-none">
           <ScanQrCode className="h-2.5 w-2.5" />
           Expand
         </span>
@@ -49,11 +49,11 @@ export function QrZoom({ src, platform, thumbClass = 'h-32 w-32' }: QrZoomProps)
           <img
             src={src}
             alt={`${platform} QR Code full size`}
-            className="w-full rounded-2xl object-contain border border-[#e6dfcb] bg-white p-4 shadow-sm"
+            className="w-full rounded-2xl object-contain border border-[#e6e1d4] bg-white p-4 shadow-sm"
           />
         </div>
-        <p className="mt-3 text-center text-xs text-[#707666] dark:text-[#a3ab98]">
-          Tap outside or press <kbd className="font-mono px-1 py-0.5 rounded bg-[#e6dfcb] dark:bg-[#323d2b] text-[#2c3324] dark:text-[#fefcf1]">Esc</kbd> to close.
+        <p className="mt-3 text-center text-xs text-[#555b4e] dark:text-[#a3ab98]">
+          Tap outside or press <kbd className="tabular-nums px-1 py-0.5 rounded bg-[#e6e1d4] dark:bg-[#2c3428] text-[#2c3324] dark:text-[#fefcf1]">Esc</kbd> to close.
         </p>
       </Modal>
     </>

@@ -22,7 +22,7 @@ export function ProductSizeGuideModal() {
       <button
         type="button"
         onClick={() => setIsOpen(true)}
-        className="inline-flex items-center gap-1.5 text-xs font-bold text-[#9a6423] dark:text-[#f0be7c] hover:underline"
+        className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#775a26] dark:text-[#e2c08d] hover:underline"
       >
         <Ruler weight="bold" className="h-3.5 w-3.5" />
         <span>View Size Chart & Measurements</span>
@@ -31,20 +31,20 @@ export function ProductSizeGuideModal() {
       {isOpen && (
         <div className="fixed inset-0 z-[9999] flex items-center justify-center p-4 bg-black/60 backdrop-blur-md animate-fadeIn">
           <div
-            className="w-full max-w-lg rounded-3xl bg-white dark:bg-[#1b2117] border border-[#e6dfcb] dark:border-[#323d2b] p-6 sm:p-8 shadow-2xl space-y-6 relative"
+            className="w-full max-w-lg rounded-3xl bg-white dark:bg-[#161b15] border border-[#e6e1d4] dark:border-[#2c3428] p-6 sm:p-8 shadow-2xl space-y-6 relative"
             onClick={(e) => e.stopPropagation()}
           >
             {/* Header */}
             <div className="flex items-center justify-between">
               <div className="flex items-center gap-2.5">
-                <div className="h-10 w-10 rounded-xl bg-[#fbf1e2] dark:bg-[#252e1f] text-[#e0a861] flex items-center justify-center">
-                  <Ruler weight="duotone" className="h-5 w-5 text-[#9a6423] dark:text-[#f0be7c]" />
+                <div className="h-10 w-10 rounded-xl bg-[#f3eddf] dark:bg-[#1f261c] text-[#e0a861] flex items-center justify-center">
+                  <Ruler weight="duotone" className="h-5 w-5 text-[#775a26] dark:text-[#e2c08d]" />
                 </div>
                 <div>
-                  <h3 className="font-serif font-bold text-xl text-[#2c3324] dark:text-[#fefcf1]">
+                  <h3 className="font-semibold text-xl text-[#2c3324] dark:text-[#fefcf1]">
                     Apparel Size Chart
                   </h3>
-                  <p className="text-xs text-[#707666] dark:text-[#a3ab98]">
+                  <p className="text-xs text-[#555b4e] dark:text-[#a3ab98]">
                     Standard unisex comfort fit dimensions
                   </p>
                 </div>
@@ -53,7 +53,7 @@ export function ProductSizeGuideModal() {
               <button
                 type="button"
                 onClick={() => setIsOpen(false)}
-                className="p-1.5 rounded-full hover:bg-black/5 dark:hover:bg-white/5 text-[#707666] transition-colors"
+                className="p-1.5 rounded-full hover:bg-black/5 dark:hover:bg-white/5 text-[#555b4e] transition-colors"
               >
                 <X weight="bold" className="h-4 w-4" />
               </button>
@@ -61,12 +61,12 @@ export function ProductSizeGuideModal() {
 
             {/* Unit Switcher */}
             <div className="flex items-center justify-end gap-1 text-xs">
-              <span className="text-[#707666] mr-2">Unit:</span>
+              <span className="text-[#555b4e] mr-2">Unit:</span>
               <button
                 type="button"
                 onClick={() => setUnit('cm')}
-                className={`px-3 py-1 rounded-lg font-bold transition-all ${
-                  unit === 'cm' ? 'bg-[#2c3324] text-[#fefcf1]' : 'bg-black/5 text-[#707666]'
+                className={`px-3 py-1 rounded-lg font-semibold transition-all ${
+                  unit === 'cm' ? 'bg-[#2c3324] text-[#fefcf1]' : 'bg-black/5 text-[#555b4e]'
                 }`}
               >
                 CM
@@ -74,8 +74,8 @@ export function ProductSizeGuideModal() {
               <button
                 type="button"
                 onClick={() => setUnit('in')}
-                className={`px-3 py-1 rounded-lg font-bold transition-all ${
-                  unit === 'in' ? 'bg-[#2c3324] text-[#fefcf1]' : 'bg-black/5 text-[#707666]'
+                className={`px-3 py-1 rounded-lg font-semibold transition-all ${
+                  unit === 'in' ? 'bg-[#2c3324] text-[#fefcf1]' : 'bg-black/5 text-[#555b4e]'
                 }`}
               >
                 Inches
@@ -83,19 +83,19 @@ export function ProductSizeGuideModal() {
             </div>
 
             {/* Table */}
-            <div className="overflow-x-auto rounded-2xl border border-[#e6dfcb] dark:border-[#323d2b]">
+            <div className="overflow-x-auto rounded-2xl border border-[#e6e1d4] dark:border-[#2c3428]">
               <table className="w-full text-xs text-left">
-                <thead className="bg-[#f8f4e3] dark:bg-[#131710] text-[#2c3324] dark:text-[#fefcf1] font-bold border-b border-[#e6dfcb] dark:border-[#323d2b]">
+                <thead className="bg-[#f5f2e9] dark:bg-[#0f130e] text-[#2c3324] dark:text-[#fefcf1] font-semibold border-b border-[#e6e1d4] dark:border-[#2c3428]">
                   <tr>
                     <th className="p-3">Size</th>
                     <th className="p-3">Chest Width</th>
                     <th className="p-3">Body Length</th>
                   </tr>
                 </thead>
-                <tbody className="divide-y divide-[#e6dfcb]/50 dark:divide-[#323d2b]/50 text-[#505748] dark:text-[#a3ab98]">
+                <tbody className="divide-y divide-[#e6e1d4]/50 dark:divide-[#2c3428]/50 text-[#4a5143] dark:text-[#a3ab98]">
                   {SIZE_CHART.map((row) => (
                     <tr key={row.size} className="hover:bg-black/[0.02] dark:hover:bg-white/[0.02]">
-                      <td className="p-3 font-bold text-[#2c3324] dark:text-[#fefcf1]">{row.size}</td>
+                      <td className="p-3 font-semibold text-[#2c3324] dark:text-[#fefcf1]">{row.size}</td>
                       <td className="p-3">{unit === 'cm' ? row.widthCm : row.widthIn}</td>
                       <td className="p-3">{unit === 'cm' ? row.lengthCm : row.lengthIn}</td>
                     </tr>
@@ -105,7 +105,7 @@ export function ProductSizeGuideModal() {
             </div>
 
             {/* Tip */}
-            <div className="p-3.5 rounded-xl bg-[#f8f4e3] dark:bg-[#131710] border border-[#e6dfcb] dark:border-[#323d2b] flex items-start gap-2.5 text-xs text-[#707666] dark:text-[#a3ab98]">
+            <div className="p-3.5 rounded-xl bg-[#f5f2e9] dark:bg-[#0f130e] border border-[#e6e1d4] dark:border-[#2c3428] flex items-start gap-2.5 text-xs text-[#555b4e] dark:text-[#a3ab98]">
               <Info weight="duotone" className="h-4 w-4 text-[#e0a861] shrink-0 mt-0.5" />
               <span>For an oversized aesthetic, we recommend ordering one size larger than your usual fit.</span>
             </div>
@@ -113,7 +113,7 @@ export function ProductSizeGuideModal() {
             <button
               type="button"
               onClick={() => setIsOpen(false)}
-              className="w-full py-2.5 rounded-2xl bg-[#2c3324] dark:bg-[#e0a861] text-[#fefcf1] dark:text-[#131710] font-bold text-xs shadow-md"
+              className="w-full py-2.5 rounded-2xl bg-[#2c3324] dark:bg-[#e0a861] text-[#fefcf1] dark:text-[#0f130e] font-semibold text-xs shadow-md"
             >
               Close Size Guide
             </button>

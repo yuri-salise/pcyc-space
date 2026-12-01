@@ -39,7 +39,7 @@ export function CreateUserForm({ ecclesiasList, isSuperAdmin }: CreateUserFormPr
   );
 
   return (
-    <Card className="bg-white dark:bg-[#1b2117] border-[#e6dfcb] dark:border-[#323d2b] shadow-sm">
+    <Card className="bg-white dark:bg-[#161b15] border-[#e6e1d4] dark:border-[#2c3428] shadow-sm">
       <CardHeader>
         <CardTitle className="text-xl">Member Registration Form</CardTitle>
         <CardDescription>
@@ -68,7 +68,7 @@ export function CreateUserForm({ ecclesiasList, isSuperAdmin }: CreateUserFormPr
         <form action={formAction} className="space-y-6">
           {/* Identity Section */}
           <div className="space-y-4">
-            <h3 className="text-sm font-bold uppercase tracking-wider text-[#707666] dark:text-[#a3ab98] border-b border-[#e6dfcb] dark:border-[#323d2b] pb-1">
+            <h3 className="text-sm font-semibold text-[#555b4e] dark:text-[#a3ab98] border-b border-[#e6e1d4] dark:border-[#2c3428] pb-1">
               Personal Information
             </h3>
 
@@ -85,7 +85,7 @@ export function CreateUserForm({ ecclesiasList, isSuperAdmin }: CreateUserFormPr
                   className="h-10"
                 />
                 {state.fieldErrors?.firstName && (
-                  <p className="text-[11px] text-red-500 mt-1">{state.fieldErrors.firstName[0]}</p>
+                  <p className="text-xs text-red-500 mt-1">{state.fieldErrors.firstName[0]}</p>
                 )}
               </div>
 
@@ -113,7 +113,7 @@ export function CreateUserForm({ ecclesiasList, isSuperAdmin }: CreateUserFormPr
                   className="h-10"
                 />
                 {state.fieldErrors?.lastName && (
-                  <p className="text-[11px] text-red-500 mt-1">{state.fieldErrors.lastName[0]}</p>
+                  <p className="text-xs text-red-500 mt-1">{state.fieldErrors.lastName[0]}</p>
                 )}
               </div>
             </div>
@@ -121,7 +121,7 @@ export function CreateUserForm({ ecclesiasList, isSuperAdmin }: CreateUserFormPr
 
           {/* Fellowship & Faith Section */}
           <div className="space-y-4">
-            <h3 className="text-sm font-bold uppercase tracking-wider text-[#707666] dark:text-[#a3ab98] border-b border-[#e6dfcb] dark:border-[#323d2b] pb-1">
+            <h3 className="text-sm font-semibold text-[#555b4e] dark:text-[#a3ab98] border-b border-[#e6e1d4] dark:border-[#2c3428] pb-1">
               Ecclesial Fellowship & Baptism
             </h3>
 
@@ -134,7 +134,7 @@ export function CreateUserForm({ ecclesiasList, isSuperAdmin }: CreateUserFormPr
                   name="designation"
                   value={designation}
                   onChange={(e) => setDesignation(e.target.value as UserDesignation)}
-                  className="w-full h-10 px-3 rounded-xl bg-white dark:bg-[#131710] border border-[#e6dfcb] dark:border-[#323d2b] text-sm font-medium"
+                  className="w-full h-10 px-3 rounded-xl bg-white dark:bg-[#0f130e] border border-[#e6e1d4] dark:border-[#2c3428] text-sm font-medium"
                 >
                   <option value="FRIEND">Friend (Interested Visitor / Inquirer)</option>
                   <option value="BROTHER">Brother (Baptized Christadelphian)</option>
@@ -153,7 +153,7 @@ export function CreateUserForm({ ecclesiasList, isSuperAdmin }: CreateUserFormPr
                   className="h-10"
                 />
                 {state.fieldErrors?.baptismDate && (
-                  <p className="text-[11px] text-red-500 mt-1">{state.fieldErrors.baptismDate[0]}</p>
+                  <p className="text-xs text-red-500 mt-1">{state.fieldErrors.baptismDate[0]}</p>
                 )}
               </div>
 
@@ -163,7 +163,7 @@ export function CreateUserForm({ ecclesiasList, isSuperAdmin }: CreateUserFormPr
                 </label>
                 <select
                   name="ecclesia"
-                  className="w-full h-10 px-3 rounded-xl bg-white dark:bg-[#131710] border border-[#e6dfcb] dark:border-[#323d2b] text-sm font-medium"
+                  className="w-full h-10 px-3 rounded-xl bg-white dark:bg-[#0f130e] border border-[#e6e1d4] dark:border-[#2c3428] text-sm font-medium"
                 >
                   <option value="">Independent / Not Listed</option>
                   {ecclesiasList.map((ecc) => (
@@ -178,7 +178,7 @@ export function CreateUserForm({ ecclesiasList, isSuperAdmin }: CreateUserFormPr
 
           {/* Contact & Credentials Section */}
           <div className="space-y-4">
-            <h3 className="text-sm font-bold uppercase tracking-wider text-[#707666] dark:text-[#a3ab98] border-b border-[#e6dfcb] dark:border-[#323d2b] pb-1">
+            <h3 className="text-sm font-semibold text-[#555b4e] dark:text-[#a3ab98] border-b border-[#e6e1d4] dark:border-[#2c3428] pb-1">
               Account Credentials & Security
             </h3>
 
@@ -195,7 +195,7 @@ export function CreateUserForm({ ecclesiasList, isSuperAdmin }: CreateUserFormPr
                   className="h-10"
                 />
                 {state.fieldErrors?.email && (
-                  <p className="text-[11px] text-red-500 mt-1">{state.fieldErrors.email[0]}</p>
+                  <p className="text-xs text-red-500 mt-1">{state.fieldErrors.email[0]}</p>
                 )}
               </div>
 
@@ -222,7 +222,7 @@ export function CreateUserForm({ ecclesiasList, isSuperAdmin }: CreateUserFormPr
                   className="h-10"
                 />
                 {state.fieldErrors?.password && (
-                  <p className="text-[11px] text-red-500 mt-1">{state.fieldErrors.password[0]}</p>
+                  <p className="text-xs text-red-500 mt-1">{state.fieldErrors.password[0]}</p>
                 )}
               </div>
 
@@ -235,7 +235,7 @@ export function CreateUserForm({ ecclesiasList, isSuperAdmin }: CreateUserFormPr
                     name="role"
                     value={role}
                     onChange={(e) => setRole(e.target.value as UserRole)}
-                    className="w-full h-10 px-3 rounded-xl bg-white dark:bg-[#131710] border border-[#e6dfcb] dark:border-[#323d2b] text-sm font-semibold text-[#e0a861]"
+                    className="w-full h-10 px-3 rounded-xl bg-white dark:bg-[#0f130e] border border-[#e6e1d4] dark:border-[#2c3428] text-sm font-semibold text-[#e0a861]"
                   >
                     <option value="MEMBER">MEMBER (Standard Brethren Access)</option>
                     <option value="ADMIN">ADMIN (Events & Store Management)</option>
@@ -246,7 +246,7 @@ export function CreateUserForm({ ecclesiasList, isSuperAdmin }: CreateUserFormPr
             </div>
           </div>
 
-          <div className="pt-4 flex items-center justify-end gap-3 border-t border-[#e6dfcb] dark:border-[#323d2b]">
+          <div className="pt-4 flex items-center justify-end gap-3 border-t border-[#e6e1d4] dark:border-[#2c3428]">
             <Button
               type="button"
               variant="outline"

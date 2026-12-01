@@ -2,9 +2,11 @@
 
 import React, { useState, useEffect } from 'react';
 import Link from 'next/link';
-import Image from 'next/image';
+import { PcycLogo } from '@/components/brand/pcyc-logo';
 import { usePathname } from 'next/navigation';
 import { Menu, User, LogIn, ShoppingBag } from 'lucide-react';
+import { motion } from 'motion/react';
+import { springs } from '@/lib/motion';
 import { Button } from '@/components/ui/button';
 import { MobileNav } from '@/components/layout/mobile-nav';
 import { NavUserMenu } from '@/components/layout/nav-user-menu';
@@ -32,7 +34,7 @@ export function NavbarClient({
     const handleScroll = () => {
       setIsScrolled(window.scrollY > 10);
     };
-    window.addEventListener('scroll', handleScroll);
+    window.addEventListener('scroll', handleScroll, { passive: true });
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
 
@@ -48,7 +50,7 @@ export function NavbarClient({
       <header
         className={`sticky top-0 z-40 w-full transition-all duration-300 ${
           isScrolled
-            ? 'bg-[var(--background)]/90 backdrop-blur-md border-b border-[var(--border)] shadow-xs py-3'
+            ? 'glass-bar border-b border-[var(--border)] py-3'
             : 'bg-[var(--background)] py-4'
         }`}
       >
@@ -60,27 +62,20 @@ export function NavbarClient({
               className="flex items-center gap-3 group focus:outline-none"
             >
               <div className="relative h-10 w-10 sm:h-11 sm:w-11 rounded-2xl overflow-hidden bg-[#2c3324] dark:bg-[#1f271a] p-1.5 flex items-center justify-center shadow-sm border border-transparent dark:border-[#38452f] group-hover:scale-105 transition-transform duration-200">
-                <Image
-                  src="/images/logo/pcyc-transparent-logo.png"
-                  alt="PCYC Logo"
-                  width={36}
-                  height={36}
-                  className="object-contain"
-                  priority
-                />
+                <PcycLogo className="h-full w-full" />
               </div>
               <div className="flex flex-col">
-                <span className="font-serif font-bold text-lg sm:text-xl text-[#2c3324] dark:text-[#fefcf1] leading-tight tracking-tight">
+                <span className="font-semibold text-lg sm:text-xl text-[#2c3324] dark:text-[#fefcf1] leading-tight tracking-tight">
                   PCYC Space
                 </span>
-                <span className="text-[10px] sm:text-[11px] font-medium text-[#707666] dark:text-[#a3ab98] tracking-wider uppercase">
+                <span className="text-xs sm:text-xs font-medium text-[#555b4e] dark:text-[#a3ab98]">
                   Philippine Christadelphians
                 </span>
               </div>
             </Link>
 
             {/* Desktop Navigation Links */}
-            <nav className="hidden md:flex items-center gap-1 bg-[#f8f4e3] dark:bg-[#1b2117] px-3 py-1.5 rounded-2xl border border-[#e6dfcb] dark:border-[#323d2b]">
+            <nav className="hidden md:flex items-center gap-1 neu-inset px-1.5 py-1.5 rounded-2xl">
               {navLinks.map((link) => {
                 const isActive =
                   pathname === link.href ||
@@ -90,12 +85,20 @@ export function NavbarClient({
                   <Link
                     key={link.href}
                     href={link.href}
-                    className={`px-4 py-1.5 rounded-xl text-sm font-medium transition-all ${
+                    aria-current={isActive ? 'page' : undefined}
+                    className={`relative isolate px-4 py-1.5 rounded-xl text-sm font-medium transition-colors ${
                       isActive
-                        ? 'bg-white dark:bg-[#252e1f] text-[#2c3324] dark:text-[#fefcf1] shadow-xs font-semibold'
-                        : 'text-[#5f6654] dark:text-[#a3ab98] hover:text-[#2c3324] dark:hover:text-[#fefcf1] hover:bg-white/50 dark:hover:bg-[#20271c]'
+                        ? 'text-[#2c3324] dark:text-[#fefcf1] font-semibold'
+                        : 'text-[#5f6654] dark:text-[#a3ab98] hover:text-[#2c3324] dark:hover:text-[#fefcf1] hover:bg-white/50 dark:hover:bg-[#191f17]'
                     }`}
                   >
+                    {isActive && (
+                      <motion.span
+                        layoutId="nav-pill"
+                        transition={springs.default}
+                        className="absolute inset-0 -z-10 rounded-xl bg-white dark:bg-[#2b3524] shadow-sm"
+                      />
+                    )}
                     {link.label}
                   </Link>
                 );
@@ -123,7 +126,7 @@ export function NavbarClient({
                 <span className="sr-only">My Orders</span>
               </Link>
 
-              <div className="h-5 w-px bg-[#e6dfcb] dark:bg-[#323d2b]" />
+              <div className="h-5 w-px bg-[#e6e1d4] dark:bg-[#2c3428]" />
 
               {/* Dynamic Auth State */}
               {profile ? (

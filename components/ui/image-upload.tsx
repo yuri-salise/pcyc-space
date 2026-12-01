@@ -155,7 +155,7 @@ export const ImageUpload: React.FC<ImageUploadProps> = ({
   return (
     <div className="space-y-2">
       {label && (
-        <label className="block text-xs font-semibold text-[#2c3324] dark:text-[#fefcf1] uppercase tracking-wider">
+        <label className="block text-xs font-semibold text-[#2c3324] dark:text-[#fefcf1]">
           {label} {required && <span className="text-[#c0392b] dark:text-[#ef5350]">*</span>}
         </label>
       )}
@@ -173,10 +173,10 @@ export const ImageUpload: React.FC<ImageUploadProps> = ({
 
       {/* Upload Zone or Preview Card */}
       {preview ? (
-        <div className="relative rounded-2xl border-2 border-[#e6dfcb] dark:border-[#323d2b] bg-[#f8f4e3]/40 dark:bg-[#1b2117] p-4 transition-all duration-200 hover:border-[#e0a861]">
+        <div className="relative rounded-2xl border-2 border-[#e6e1d4] dark:border-[#2c3428] bg-[#f5f2e9]/40 dark:bg-[#161b15] p-4 transition-all duration-200 hover:border-[#e0a861]">
           <div className="flex flex-col sm:flex-row items-center gap-4">
             {/* Thumbnail */}
-            <div className="relative h-28 w-28 shrink-0 overflow-hidden rounded-xl border border-[#e6dfcb] dark:border-[#323d2b] bg-white dark:bg-[#131710] shadow-xs">
+            <div className="relative h-28 w-28 shrink-0 overflow-hidden rounded-xl border border-[#e6e1d4] dark:border-[#2c3428] bg-white dark:bg-[#0f130e] shadow-xs">
               <img
                 src={preview}
                 alt="Upload preview"
@@ -195,11 +195,11 @@ export const ImageUpload: React.FC<ImageUploadProps> = ({
                 <span className="truncate">{fileDetails?.name || 'Attached Image'}</span>
               </div>
               {fileDetails && (
-                <p className="text-[11px] text-[#707666] dark:text-[#a3ab98]">
+                <p className="text-xs text-[#555b4e] dark:text-[#a3ab98]">
                   Optimized size: {fileDetails.size}
                 </p>
               )}
-              <p className="text-[11px] text-[#505748] dark:text-[#a3ab98]">
+              <p className="text-xs text-[#4a5143] dark:text-[#a3ab98]">
                 Ready to be uploaded with this submission.
               </p>
 
@@ -207,7 +207,7 @@ export const ImageUpload: React.FC<ImageUploadProps> = ({
                 <button
                   type="button"
                   onClick={() => fileInputRef.current?.click()}
-                  className="px-3 py-1 text-xs font-medium text-[#2c3324] dark:text-[#fefcf1] bg-white dark:bg-[#20271c] border border-[#e6dfcb] dark:border-[#323d2b] rounded-lg hover:bg-[#fefcf1] dark:hover:bg-[#252e1f] transition-colors"
+                  className="px-3 py-1 text-xs font-medium text-[#2c3324] dark:text-[#fefcf1] bg-white dark:bg-[#191f17] border border-[#e6e1d4] dark:border-[#2c3428] rounded-lg hover:bg-[#fefcf1] dark:hover:bg-[#1f261c] transition-colors"
                 >
                   Change Image
                 </button>
@@ -234,12 +234,12 @@ export const ImageUpload: React.FC<ImageUploadProps> = ({
           className={clsx(
             'group relative flex flex-col items-center justify-center rounded-2xl border-2 border-dashed p-6 text-center cursor-pointer transition-all duration-200',
             isDragging
-              ? 'border-[#e0a861] bg-[#f8f4e3] dark:bg-[#252e1f]'
-              : 'border-[#e6dfcb] dark:border-[#323d2b] bg-[#fefcf1]/70 dark:bg-[#1b2117]/80 hover:border-[#e0a861] hover:bg-[#f8f4e3]/50 dark:hover:bg-[#252e1f]/50',
+              ? 'border-[#e0a861] bg-[#f5f2e9] dark:bg-[#1f261c]'
+              : 'border-[#e6e1d4] dark:border-[#2c3428] bg-[#fefcf1]/70 dark:bg-[#161b15]/80 hover:border-[#e0a861] hover:bg-[#f5f2e9]/50 dark:hover:bg-[#1f261c]/50',
             activeError && 'border-[#f5c6cb] dark:border-[#ef5350] bg-[#fdf2f2]/40 dark:bg-[#2d1815]/40'
           )}
         >
-          <div className="h-12 w-12 rounded-full bg-white dark:bg-[#20271c] border border-[#e6dfcb] dark:border-[#323d2b] flex items-center justify-center shadow-xs text-[#e0a861] group-hover:scale-110 transition-transform">
+          <div className="h-12 w-12 rounded-full bg-white dark:bg-[#191f17] border border-[#e6e1d4] dark:border-[#2c3428] flex items-center justify-center shadow-xs text-[#e0a861] group-hover:scale-110 transition-transform">
             {isProcessing ? (
               <Loader2 className="h-6 w-6 animate-spin" />
             ) : (
@@ -249,9 +249,9 @@ export const ImageUpload: React.FC<ImageUploadProps> = ({
 
           <div className="mt-3 space-y-1">
             <p className="text-xs font-semibold text-[#2c3324] dark:text-[#fefcf1]">
-              Click to browse from your device <span className="text-[#707666] dark:text-[#a3ab98] font-normal">or drag & drop</span>
+              Click to browse from your device <span className="text-[#555b4e] dark:text-[#a3ab98] font-normal">or drag & drop</span>
             </p>
-            <p className="text-[11px] text-[#707666] dark:text-[#a3ab98]">{helperText}</p>
+            <p className="text-xs text-[#555b4e] dark:text-[#a3ab98]">{helperText}</p>
           </div>
         </div>
       )}

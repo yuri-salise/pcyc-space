@@ -1,5 +1,6 @@
 'use client';
 
+import { receiptHref } from '@/lib/receipts';
 import React, { useState, useMemo } from 'react';
 import { useFormStatus } from 'react-dom';
 import Image from 'next/image';
@@ -14,6 +15,7 @@ import { useDebounce } from '@/lib/hooks/use-debounce';
 import { verifyReceiptAction, adminBulkUpdateOrderStatusAction } from '@/app/actions/orders';
 import { formatDate, formatCurrency } from '@/lib/utils';
 import type { OrderWithDetails } from '@/lib/db/queries/orders';
+import { ORDER_STATUS_LABELS, isWaiting } from '@/lib/order-status';
 import type { OrderStatus } from '@/lib/db/schema/orders';
 import {
   Receipt,
@@ -89,9 +91,7 @@ export function AdminOrdersList({ orders, paymentSettings }: AdminOrdersListProp
 
   // Compute counts
   const totalCount = orders.length;
-  const pendingCount = orders.filter(
-    (o) => o.receipt?.verificationStatus === 'PENDING'
-  ).length;
+  const pendingCount = orders.filter((o) => isWaiting(o.status)).length;
   const approvedCount = orders.filter(
     (o) => o.status === 'PAID' || o.receipt?.verificationStatus === 'APPROVED'
   ).length;
@@ -104,7 +104,7 @@ export function AdminOrdersList({ orders, paymentSettings }: AdminOrdersListProp
     return orders.filter((ord) => {
       const vStatus = ord.receipt?.verificationStatus;
 
-      if (filterTab === 'PENDING' && vStatus !== 'PENDING') return false;
+      if (filterTab === 'PENDING' && !isWaiting(ord.status)) return false;
       if (filterTab === 'APPROVED' && ord.status !== 'PAID' && vStatus !== 'APPROVED') return false;
       if (filterTab === 'REJECTED' && vStatus !== 'REJECTED') return false;
 
@@ -232,15 +232,15 @@ export function AdminOrdersList({ orders, paymentSettings }: AdminOrdersListProp
   return (
     <div className="space-y-4">
       {/* Tabs & Search Filter Bar */}
-      <div className="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3 bg-white dark:bg-[#1b2117] p-2.5 rounded-2xl border border-[#e6dfcb] dark:border-[#323d2b] shadow-2xs">
-        <div className="flex items-center gap-1.5 p-1 bg-[#f8f4e3] dark:bg-[#252e1f] rounded-xl overflow-x-auto">
+      <div className="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3 bg-white dark:bg-[#161b15] p-2.5 rounded-2xl border border-[#e6e1d4] dark:border-[#2c3428] shadow-2xs">
+        <div className="flex items-center gap-1.5 p-1 bg-[#f5f2e9] dark:bg-[#1f261c] rounded-xl overflow-x-auto">
           <button
             type="button"
             onClick={() => handleTabChange('ALL')}
-            className={`px-3 py-1.5 rounded-lg text-xs font-bold transition-all whitespace-nowrap ${
+            className={`px-3 py-1.5 rounded-lg text-xs font-semibold transition-all whitespace-nowrap ${
               filterTab === 'ALL'
-                ? 'bg-[#2c3324] dark:bg-[#e0a861] text-white dark:text-[#1b2117] shadow-xs'
-                : 'text-[#505748] dark:text-[#a3ab98] hover:text-[#2c3324] dark:hover:text-[#fefcf1] hover:bg-[#e6dfcb]/50 dark:hover:bg-[#323d2b]'
+                ? 'bg-[#2c3324] dark:bg-[#e0a861] text-white dark:text-[#161b15] shadow-xs'
+                : 'text-[#4a5143] dark:text-[#a3ab98] hover:text-[#2c3324] dark:hover:text-[#fefcf1] hover:bg-[#e6e1d4]/50 dark:hover:bg-[#2c3428]'
             }`}
           >
             All ({totalCount})
@@ -248,21 +248,21 @@ export function AdminOrdersList({ orders, paymentSettings }: AdminOrdersListProp
           <button
             type="button"
             onClick={() => handleTabChange('PENDING')}
-            className={`px-3 py-1.5 rounded-lg text-xs font-bold transition-all whitespace-nowrap ${
+            className={`px-3 py-1.5 rounded-lg text-xs font-semibold transition-all whitespace-nowrap ${
               filterTab === 'PENDING'
-                ? 'bg-[#2c3324] dark:bg-[#e0a861] text-white dark:text-[#1b2117] shadow-xs'
-                : 'text-[#505748] dark:text-[#a3ab98] hover:text-[#2c3324] dark:hover:text-[#fefcf1] hover:bg-[#e6dfcb]/50 dark:hover:bg-[#323d2b]'
+                ? 'bg-[#2c3324] dark:bg-[#e0a861] text-white dark:text-[#161b15] shadow-xs'
+                : 'text-[#4a5143] dark:text-[#a3ab98] hover:text-[#2c3324] dark:hover:text-[#fefcf1] hover:bg-[#e6e1d4]/50 dark:hover:bg-[#2c3428]'
             }`}
           >
-            Pending Verification ({pendingCount})
+            Waiting ({pendingCount})
           </button>
           <button
             type="button"
             onClick={() => handleTabChange('APPROVED')}
-            className={`px-3 py-1.5 rounded-lg text-xs font-bold transition-all whitespace-nowrap ${
+            className={`px-3 py-1.5 rounded-lg text-xs font-semibold transition-all whitespace-nowrap ${
               filterTab === 'APPROVED'
-                ? 'bg-[#2c3324] dark:bg-[#e0a861] text-white dark:text-[#1b2117] shadow-xs'
-                : 'text-[#505748] dark:text-[#a3ab98] hover:text-[#2c3324] dark:hover:text-[#fefcf1] hover:bg-[#e6dfcb]/50 dark:hover:bg-[#323d2b]'
+                ? 'bg-[#2c3324] dark:bg-[#e0a861] text-white dark:text-[#161b15] shadow-xs'
+                : 'text-[#4a5143] dark:text-[#a3ab98] hover:text-[#2c3324] dark:hover:text-[#fefcf1] hover:bg-[#e6e1d4]/50 dark:hover:bg-[#2c3428]'
             }`}
           >
             Approved ({approvedCount})
@@ -270,10 +270,10 @@ export function AdminOrdersList({ orders, paymentSettings }: AdminOrdersListProp
           <button
             type="button"
             onClick={() => handleTabChange('REJECTED')}
-            className={`px-3 py-1.5 rounded-lg text-xs font-bold transition-all whitespace-nowrap ${
+            className={`px-3 py-1.5 rounded-lg text-xs font-semibold transition-all whitespace-nowrap ${
               filterTab === 'REJECTED'
-                ? 'bg-[#2c3324] dark:bg-[#e0a861] text-white dark:text-[#1b2117] shadow-xs'
-                : 'text-[#505748] dark:text-[#a3ab98] hover:text-[#2c3324] dark:hover:text-[#fefcf1] hover:bg-[#e6dfcb]/50 dark:hover:bg-[#323d2b]'
+                ? 'bg-[#2c3324] dark:bg-[#e0a861] text-white dark:text-[#161b15] shadow-xs'
+                : 'text-[#4a5143] dark:text-[#a3ab98] hover:text-[#2c3324] dark:hover:text-[#fefcf1] hover:bg-[#e6e1d4]/50 dark:hover:bg-[#2c3428]'
             }`}
           >
             Rejected ({rejectedCount})
@@ -281,13 +281,14 @@ export function AdminOrdersList({ orders, paymentSettings }: AdminOrdersListProp
         </div>
 
         <div className="relative w-full sm:w-64">
-          <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-3.5 w-3.5 text-[#707666] dark:text-[#a3ab98]" />
+          <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-3.5 w-3.5 text-[#555b4e] dark:text-[#a3ab98]" />
           <input
             type="text"
+            aria-label="Search orders"
             placeholder="Search orders, ref, name..."
             value={searchQuery}
             onChange={(e) => handleSearchChange(e.target.value)}
-            className="w-full pl-9 pr-3 py-1.5 text-xs rounded-xl border border-[#e6dfcb] dark:border-[#323d2b] bg-[#f8f4e3]/50 dark:bg-[#131710] focus:bg-white dark:focus:bg-[#1b2117] dark:text-[#fefcf1] focus:outline-none focus:ring-1 focus:ring-[#2c3324] dark:focus:ring-[#e0a861]"
+            className="w-full pl-9 pr-3 py-1.5 text-xs rounded-xl border border-[#e6e1d4] dark:border-[#2c3428] bg-[#f5f2e9]/50 dark:bg-[#0f130e] focus:bg-white dark:focus:bg-[#161b15] dark:text-[#fefcf1] focus:outline-none focus:ring-1 focus:ring-[#2c3324] dark:focus:ring-[#e0a861]"
           />
         </div>
       </div>
@@ -296,7 +297,7 @@ export function AdminOrdersList({ orders, paymentSettings }: AdminOrdersListProp
       {selectedOrderIds.length > 0 && (
         <div className="sticky top-20 z-30 p-3 rounded-2xl bg-[#2c3324] dark:bg-[#1f271a] text-[#fefcf1] border border-[#e0a861]/40 shadow-lg flex flex-wrap items-center justify-between gap-3 animate-in slide-in-from-top-2 duration-200">
           <div className="flex items-center gap-2.5">
-            <span className="h-6 px-2.5 rounded-full bg-[#e0a861] text-[#131710] font-bold text-xs flex items-center justify-center">
+            <span className="h-6 px-2.5 rounded-full bg-[#e0a861] text-[#0f130e] font-semibold text-xs flex items-center justify-center">
               {selectedOrderIds.length}
             </span>
             <span className="text-xs font-semibold">Orders Selected</span>
@@ -304,7 +305,7 @@ export function AdminOrdersList({ orders, paymentSettings }: AdminOrdersListProp
               type="button"
               variant="outline"
               size="sm"
-              className="h-7 px-2 text-[11px] text-[#e0a861] border-[#e0a861]/40 hover:bg-white/10"
+              className="h-7 px-2 text-xs text-[#e0a861] border-[#e0a861]/40 hover:bg-white/10"
               onClick={() => setSelectedOrderIds([])}
             >
               Clear
@@ -321,7 +322,7 @@ export function AdminOrdersList({ orders, paymentSettings }: AdminOrdersListProp
               onClick={() => handleBulkStatusChange('PAID')}
             >
               <Check className="h-3.5 w-3.5 mr-1" />
-              <span>Bulk Accept & Verify</span>
+              <span>Approve payments</span>
             </Button>
 
             <Button
@@ -333,7 +334,7 @@ export function AdminOrdersList({ orders, paymentSettings }: AdminOrdersListProp
               onClick={() => handleBulkStatusChange('SHIPPED')}
             >
               <Truck className="h-3.5 w-3.5 mr-1 text-[#e0a861]" />
-              <span>Bulk In Transit</span>
+              <span>Mark on the way</span>
             </Button>
 
             <Button
@@ -345,7 +346,7 @@ export function AdminOrdersList({ orders, paymentSettings }: AdminOrdersListProp
               onClick={() => handleBulkStatusChange('COMPLETED')}
             >
               <CheckCircle className="h-3.5 w-3.5 mr-1 text-[#81c784]" />
-              <span>Bulk Complete</span>
+              <span>Mark completed</span>
             </Button>
 
             <Button
@@ -357,7 +358,7 @@ export function AdminOrdersList({ orders, paymentSettings }: AdminOrdersListProp
               onClick={() => handleBulkStatusChange('CANCELLED')}
             >
               <XCircle className="h-3.5 w-3.5 mr-1" />
-              <span>Bulk Cancel</span>
+              <span>Cancel orders</span>
             </Button>
           </div>
         </div>
@@ -375,10 +376,10 @@ export function AdminOrdersList({ orders, paymentSettings }: AdminOrdersListProp
         <CardHeader className="pb-3 flex flex-row items-center justify-between gap-4">
           <div>
             <CardTitle className="text-lg">
-              Merchandise Transactions ({filteredOrders.length})
+              Orders ({filteredOrders.length})
             </CardTitle>
             <CardDescription>
-              Live database records of merchandise transactions, {paymentSettings.platform} payment verification, and fulfillment logistics.
+              Check the {paymentSettings.platform} receipt first, then prepare the order.
             </CardDescription>
           </div>
 
@@ -411,7 +412,7 @@ export function AdminOrdersList({ orders, paymentSettings }: AdminOrdersListProp
               <p className="text-sm font-semibold text-[#2c3324] dark:text-[#fefcf1]">
                 {searchQuery ? 'No orders match your search criteria' : 'No orders in this category'}
               </p>
-              <p className="text-xs text-[#707666] dark:text-[#a3ab98]">
+              <p className="text-xs text-[#555b4e] dark:text-[#a3ab98]">
                 {searchQuery ? 'Try modifying your search keywords.' : 'Orders submitted by members will appear here.'}
               </p>
             </div>
@@ -426,23 +427,23 @@ export function AdminOrdersList({ orders, paymentSettings }: AdminOrdersListProp
                   return (
                     <div
                       key={ord.id}
-                      className={`p-5 rounded-2xl bg-white dark:bg-[#1b2117] border transition-colors shadow-xs space-y-4 ${
+                      className={`p-5 rounded-2xl bg-white dark:bg-[#161b15] border transition-colors shadow-xs space-y-4 ${
                         isSelected
-                          ? 'border-[#e0a861] ring-2 ring-[#e0a861]/20 bg-[#faf7ec]/40 dark:bg-[#20271c]'
-                          : 'border-[#e6dfcb] dark:border-[#323d2b] hover:border-[#e0a861]/60'
+                          ? 'border-[#e0a861] ring-2 ring-[#e0a861]/20 bg-[#faf8f2]/40 dark:bg-[#191f17]'
+                          : 'border-[#e6e1d4] dark:border-[#2c3428] hover:border-[#e0a861]/60'
                       }`}
                     >
                       {/* Order Header */}
-                      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-[#f0ebd3] dark:border-[#323d2b] pb-3">
+                      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-[#f0ebd3] dark:border-[#2c3428] pb-3">
                         <div className="flex items-center gap-3">
                           <input
                             type="checkbox"
                             checked={isSelected}
                             onChange={() => toggleSelectOrder(ord.id)}
-                            className="h-4 w-4 rounded border-[#e6dfcb] text-[#2c3324] focus:ring-[#e0a861] cursor-pointer"
+                            className="h-4 w-4 rounded border-[#e6e1d4] text-[#2c3324] focus:ring-[#e0a861] cursor-pointer"
                             aria-label={`Select order ${ord.orderNumber}`}
                           />
-                          <span className="font-mono text-sm font-bold text-[#2c3324] dark:text-[#fefcf1]">
+                          <span className="tabular-nums text-sm font-semibold text-[#2c3324] dark:text-[#fefcf1]">
                             {ord.orderNumber}
                           </span>
                           <Badge
@@ -457,18 +458,18 @@ export function AdminOrdersList({ orders, paymentSettings }: AdminOrdersListProp
                             }
                             size="sm"
                           >
-                            {ord.status}
+                            {ORDER_STATUS_LABELS[ord.status]}
                           </Badge>
                         </div>
 
-                        <div className="flex items-center gap-3 text-xs text-[#707666] dark:text-[#a3ab98]">
+                        <div className="flex items-center gap-3 text-xs text-[#555b4e] dark:text-[#a3ab98]">
                           <span>Placed on: {formatDate(ord.createdAt)}</span>
                           <span>•</span>
                           <PriceTag price={ord.totalAmount} />
                           <Button
                             variant="outline"
                             size="sm"
-                            className="h-7 px-2 ml-2 text-[10px]"
+                            className="h-7 px-2 ml-2 text-xs"
                             onClick={() => setSelectedOrderDetails(ord)}
                           >
                             View Full Details
@@ -477,44 +478,44 @@ export function AdminOrdersList({ orders, paymentSettings }: AdminOrdersListProp
                       </div>
 
                       {/* Customer & Fulfillment Logistics Details */}
-                      <div className="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs text-[#505748] dark:text-[#a3ab98] p-3.5 rounded-xl bg-[#faf7ec]/60 dark:bg-[#161c13] border border-[#f0ebd3] dark:border-[#273220]">
+                      <div className="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs text-[#4a5143] dark:text-[#a3ab98] p-3.5 rounded-xl bg-[#faf8f2]/60 dark:bg-[#161c13] border border-[#f0ebd3] dark:border-[#273220]">
                         {/* Recipient */}
                         <div className="space-y-1">
                           <strong className="block text-[#2c3324] dark:text-[#fefcf1] font-semibold">
-                            Recipient Contact:
+                            Who it is for
                           </strong>
-                          <div className="text-sm font-serif font-bold text-[#2c3324] dark:text-[#fefcf1]">
+                          <div className="text-sm font-semibold text-[#2c3324] dark:text-[#fefcf1]">
                             {logistics.recipientName}
                           </div>
-                          <div className="text-[11px] text-[#707666] dark:text-[#a3ab98]">
-                            Phone / {paymentSettings.platform}: <span className="font-mono font-semibold">{logistics.contactNumber}</span>
+                          <div className="text-xs text-[#555b4e] dark:text-[#a3ab98]">
+                            Phone / {paymentSettings.platform}: <span className="tabular-nums font-semibold">{logistics.contactNumber}</span>
                           </div>
                         </div>
 
                         {/* Fulfillment Mode */}
                         <div className="space-y-1">
                           <strong className="block text-[#2c3324] dark:text-[#fefcf1] font-semibold">
-                            Fulfillment Logistics:
+                            How they will get it
                           </strong>
                           <div className="flex items-center gap-1.5">
                             {logistics.isEventPickup ? (
-                              <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-[#e0a861]/20 text-[#85531b] dark:text-[#f0be7c] border border-[#e0a861]/40">
+                              <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-xs font-semibold bg-[#e0a861]/20 text-[#85531b] dark:text-[#e2c08d] border border-[#e0a861]/40">
                                 <Package className="h-3 w-3" />
                                 {logistics.typeLabel}
                               </span>
                             ) : (
-                              <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-[#2e7d32]/15 text-[#2e7d32] dark:text-[#81c784] border border-[#2e7d32]/30">
+                              <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-xs font-semibold bg-[#2e7d32]/15 text-[#2e7d32] dark:text-[#81c784] border border-[#2e7d32]/30">
                                 <Truck className="h-3 w-3" />
                                 {logistics.typeLabel}
                               </span>
                             )}
                           </div>
-                          <div className="text-[11px] text-[#505748] dark:text-[#a3ab98] flex items-start gap-1 pt-0.5">
+                          <div className="text-xs text-[#4a5143] dark:text-[#a3ab98] flex items-start gap-1 pt-0.5">
                             <MapPin className="h-3.5 w-3.5 shrink-0 text-[#8a9180] mt-0.5" />
                             <span>{logistics.locationLabel}</span>
                           </div>
                           {logistics.notes && (
-                            <div className="text-[10px] text-[#707666] dark:text-[#a3ab98] italic pt-1">
+                            <div className="text-xs text-[#555b4e] dark:text-[#a3ab98] pt-1">
                               Note: &ldquo;{logistics.notes}&rdquo;
                             </div>
                           )}
@@ -523,18 +524,18 @@ export function AdminOrdersList({ orders, paymentSettings }: AdminOrdersListProp
 
                       {/* Payment Receipt Info & Action Box */}
                       {receipt ? (
-                        <div className="p-4 rounded-xl bg-[#f8f4e3] dark:bg-[#252e1f] border border-[#e6dfcb] dark:border-[#323d2b] flex flex-col md:flex-row items-start md:items-center justify-between gap-4">
+                        <div className="p-4 rounded-xl bg-[#f5f2e9] dark:bg-[#1f261c] border border-[#e6e1d4] dark:border-[#2c3428] flex flex-col md:flex-row items-start md:items-center justify-between gap-4">
                           <div className="flex items-start sm:items-center gap-3">
                             {/* Receipt Thumbnail (if uploaded) */}
                             {receipt.receiptImageUrl ? (
                               <button
                                 type="button"
                                 onClick={() => setSelectedReceiptOrder(ord)}
-                                className="relative group shrink-0 h-14 w-14 rounded-lg overflow-hidden border border-[#e6dfcb] dark:border-[#323d2b] bg-white dark:bg-[#131710] shadow-2xs hover:ring-2 hover:ring-[#e0a861] transition-all cursor-pointer"
+                                className="relative group shrink-0 h-14 w-14 rounded-lg overflow-hidden border border-[#e6e1d4] dark:border-[#2c3428] bg-white dark:bg-[#0f130e] shadow-2xs hover:ring-2 hover:ring-[#e0a861] transition-all cursor-pointer"
                                 title="Click to inspect receipt proof"
                               >
                                 <img
-                                  src={receipt.receiptImageUrl}
+                                  src={receiptHref(receipt.id)}
                                   alt="Receipt thumbnail"
                                   className="h-full w-full object-cover group-hover:scale-105 transition-transform"
                                 />
@@ -543,7 +544,7 @@ export function AdminOrdersList({ orders, paymentSettings }: AdminOrdersListProp
                                 </div>
                               </button>
                             ) : (
-                              <div className="h-12 w-12 rounded-lg bg-[#e0a861]/15 text-[#9a6423] dark:text-[#f0be7c] flex items-center justify-center shrink-0">
+                              <div className="h-12 w-12 rounded-lg bg-[#e0a861]/15 text-[#775a26] dark:text-[#e2c08d] flex items-center justify-center shrink-0">
                                 <QrCode className="h-6 w-6" />
                               </div>
                             )}
@@ -551,7 +552,7 @@ export function AdminOrdersList({ orders, paymentSettings }: AdminOrdersListProp
                             {/* Payment Meta */}
                             <div className="space-y-1 text-xs">
                               <div className="flex items-center gap-2 flex-wrap">
-                                <span className="font-bold text-[#2c3324] dark:text-[#fefcf1]">
+                                <span className="font-semibold text-[#2c3324] dark:text-[#fefcf1]">
                                   {paymentSettings.platform} Payment Proof
                                 </span>
                                 <Badge
@@ -571,14 +572,14 @@ export function AdminOrdersList({ orders, paymentSettings }: AdminOrdersListProp
                               {receipt.referenceNumber && (
                                 <div className="dark:text-[#a3ab98]">
                                   {paymentSettings.platform} Ref No:{' '}
-                                  <span className="font-mono font-bold text-[#2c3324] dark:text-[#fefcf1]">
+                                  <span className="tabular-nums font-semibold text-[#2c3324] dark:text-[#fefcf1]">
                                     {receipt.referenceNumber}
                                   </span>
                                 </div>
                               )}
 
-                              <div className="text-[11px] text-[#707666] dark:text-[#a3ab98]">
-                                Amount Claimed: <strong className="font-mono text-[#2c3324] dark:text-[#fefcf1]">{formatCurrency(Number(receipt.amountPaid || ord.totalAmount))}</strong>
+                              <div className="text-xs text-[#555b4e] dark:text-[#a3ab98]">
+                                Amount Claimed: <strong className="tabular-nums text-[#2c3324] dark:text-[#fefcf1]">{formatCurrency(Number(receipt.amountPaid || ord.totalAmount))}</strong>
                               </div>
                             </div>
                           </div>
@@ -592,10 +593,10 @@ export function AdminOrdersList({ orders, paymentSettings }: AdminOrdersListProp
                                 variant="outline"
                                 size="sm"
                                 onClick={() => setSelectedReceiptOrder(ord)}
-                                className="gap-1.5 text-xs bg-white dark:bg-[#1b2117]"
+                                className="gap-1.5 text-xs bg-white dark:bg-[#161b15]"
                               >
                                 <Eye className="h-3.5 w-3.5 text-[#e0a861]" />
-                                <span>Inspect Receipt</span>
+                                <span>Look at receipt</span>
                               </Button>
                             )}
 
@@ -639,7 +640,7 @@ export function AdminOrdersList({ orders, paymentSettings }: AdminOrdersListProp
                           </div>
                         </div>
                       ) : (
-                        <div className="p-3.5 rounded-xl bg-[#f8f4e3]/50 dark:bg-[#1b2117]/50 border border-dashed border-[#e6dfcb] dark:border-[#323d2b] text-xs text-[#8a9180] flex items-center gap-2">
+                        <div className="p-3.5 rounded-xl bg-[#f5f2e9]/50 dark:bg-[#161b15]/50 border border-dashed border-[#e6e1d4] dark:border-[#2c3428] text-xs text-[#8a9180] flex items-center gap-2">
                           <AlertTriangle className="h-4 w-4 text-[#e0a861]" />
                           <span>No payment receipt screenshot uploaded yet by member.</span>
                         </div>
@@ -677,22 +678,22 @@ export function AdminOrdersList({ orders, paymentSettings }: AdminOrdersListProp
           <div className="space-y-6 pt-2">
             <div className="grid grid-cols-1 md:grid-cols-12 gap-6">
               {/* Receipt Screenshot Viewer (7 columns) */}
-              <div className="md:col-span-7 bg-[#131710] rounded-2xl p-3 flex flex-col items-center justify-center border border-[#323d2b] min-h-[380px]">
+              <div className="md:col-span-7 bg-[#0f130e] rounded-2xl p-3 flex flex-col items-center justify-center border border-[#2c3428] min-h-[380px]">
                 {selectedReceiptOrder.receipt.receiptImageUrl ? (
                   <div className="space-y-3 w-full flex flex-col items-center">
                     <div className="relative max-h-[460px] overflow-auto rounded-xl border border-white/10 shadow-inner bg-black/40">
                       <img
-                        src={selectedReceiptOrder.receipt.receiptImageUrl}
+                        src={receiptHref(selectedReceiptOrder.receipt.id)}
                         alt={`${paymentSettings.platform} Payment Proof Full Resolution`}
                         className="w-full object-contain max-h-[460px] mx-auto rounded-lg"
                       />
                     </div>
                     <div className="flex items-center justify-center gap-3 pt-1">
                       <a
-                        href={selectedReceiptOrder.receipt.receiptImageUrl}
+                        href={receiptHref(selectedReceiptOrder.receipt.id)}
                         target="_blank"
                         rel="noreferrer noopener"
-                        className="inline-flex items-center gap-1.5 text-xs text-[#f0be7c] hover:underline font-semibold"
+                        className="inline-flex items-center gap-1.5 text-xs text-[#e2c08d] hover:underline font-semibold"
                       >
                         <ExternalLink className="h-3.5 w-3.5" />
                         <span>Open Original Image in Full Tab</span>
@@ -710,20 +711,20 @@ export function AdminOrdersList({ orders, paymentSettings }: AdminOrdersListProp
               {/* Transaction Inspection Panel (5 columns) */}
               <div className="md:col-span-5 space-y-4 text-xs">
                 {/* Meta details */}
-                <div className="p-4 rounded-xl bg-[#f8f4e3] dark:bg-[#252e1f] border border-[#e6dfcb] dark:border-[#323d2b] space-y-3">
+                <div className="p-4 rounded-xl bg-[#f5f2e9] dark:bg-[#1f261c] border border-[#e6e1d4] dark:border-[#2c3428] space-y-3">
                   <div>
-                    <span className="text-[10px] uppercase font-bold text-[#707666] dark:text-[#a3ab98] tracking-wider block">
+                    <span className="text-xs font-semibold text-[#555b4e] dark:text-[#a3ab98]  block">
                       Transaction Ref Number
                     </span>
                     <div className="flex items-center justify-between gap-2 mt-0.5">
-                      <span className="font-mono text-sm font-extrabold text-[#2c3324] dark:text-[#fefcf1]">
+                      <span className="tabular-nums text-sm font-semibold text-[#2c3324] dark:text-[#fefcf1]">
                         {selectedReceiptOrder.receipt.referenceNumber || 'N/A'}
                       </span>
                       {selectedReceiptOrder.receipt.referenceNumber && (
                         <button
                           type="button"
                           onClick={() => copyToClipboard(selectedReceiptOrder.receipt?.referenceNumber || '')}
-                          className="p-1 rounded-md hover:bg-black/10 dark:hover:bg-white/10 text-[#707666] dark:text-[#a3ab98] transition-colors"
+                          className="p-1 rounded-md hover:bg-black/10 dark:hover:bg-white/10 text-[#555b4e] dark:text-[#a3ab98] transition-colors"
                           title="Copy reference number"
                         >
                           {copiedRef ? <Check className="h-4 w-4 text-green-600" /> : <Copy className="h-4 w-4" />}
@@ -732,21 +733,21 @@ export function AdminOrdersList({ orders, paymentSettings }: AdminOrdersListProp
                     </div>
                   </div>
 
-                  <div className="grid grid-cols-2 gap-2 pt-2 border-t border-[#e6dfcb] dark:border-[#323d2b]">
+                  <div className="grid grid-cols-2 gap-2 pt-2 border-t border-[#e6e1d4] dark:border-[#2c3428]">
                     <div>
-                      <span className="text-[10px] text-[#707666] dark:text-[#a3ab98] block">Amount Paid</span>
-                      <span className="font-mono font-bold text-sm text-[#2c3324] dark:text-[#fefcf1]">
+                      <span className="text-xs text-[#555b4e] dark:text-[#a3ab98] block">Amount Paid</span>
+                      <span className="tabular-nums font-semibold text-sm text-[#2c3324] dark:text-[#fefcf1]">
                         {formatCurrency(Number(selectedReceiptOrder.receipt.amountPaid || selectedReceiptOrder.totalAmount))}
                       </span>
                     </div>
                     <div>
-                      <span className="text-[10px] text-[#707666] dark:text-[#a3ab98] block">Payment Channel</span>
+                      <span className="text-xs text-[#555b4e] dark:text-[#a3ab98] block">Payment Channel</span>
                       <span className="font-semibold text-[#2c3324] dark:text-[#fefcf1]">{paymentSettings.platform}</span>
                     </div>
                   </div>
 
-                  <div className="pt-2 border-t border-[#e6dfcb] dark:border-[#323d2b] flex items-center justify-between">
-                    <span className="text-[10px] text-[#707666] dark:text-[#a3ab98]">Current Status:</span>
+                  <div className="pt-2 border-t border-[#e6e1d4] dark:border-[#2c3428] flex items-center justify-between">
+                    <span className="text-xs text-[#555b4e] dark:text-[#a3ab98]">Current Status:</span>
                     <Badge
                       variant={
                         selectedReceiptOrder.receipt.verificationStatus === 'APPROVED'
@@ -765,7 +766,7 @@ export function AdminOrdersList({ orders, paymentSettings }: AdminOrdersListProp
                 {/* Verification Decision Form */}
                 {selectedReceiptOrder.receipt.verificationStatus === 'PENDING' ? (
                   <div className="space-y-3 pt-2">
-                    <span className="text-[11px] font-bold text-[#2c3324] dark:text-[#fefcf1] block">
+                    <span className="text-xs font-semibold text-[#2c3324] dark:text-[#fefcf1] block">
                       Admin Verification Action:
                     </span>
 
@@ -782,7 +783,7 @@ export function AdminOrdersList({ orders, paymentSettings }: AdminOrdersListProp
                       <VerifyButton
                         variant="primary"
                         size="md"
-                        className="w-full gap-2 shadow-sm font-bold bg-[#2e7d32] hover:bg-[#1b5e20] text-white"
+                        className="w-full gap-2 shadow-sm font-semibold bg-[#2e7d32] hover:bg-[#1b5e20] text-white"
                       >
                         <CheckCircle className="h-4 w-4" />
                         <span>Confirm & Approve Payment</span>
@@ -790,8 +791,8 @@ export function AdminOrdersList({ orders, paymentSettings }: AdminOrdersListProp
                     </form>
 
                     {/* Reject Action with Reason */}
-                    <div className="pt-3 border-t border-[#e6dfcb] dark:border-[#323d2b] space-y-2">
-                      <label className="text-[10px] font-semibold text-[#707666] dark:text-[#a3ab98] block">
+                    <div className="pt-3 border-t border-[#e6e1d4] dark:border-[#2c3428] space-y-2">
+                      <label className="text-xs font-semibold text-[#555b4e] dark:text-[#a3ab98] block">
                         Rejection Reason (Sent to Member):
                       </label>
                       <div className="flex flex-wrap gap-1">
@@ -804,7 +805,7 @@ export function AdminOrdersList({ orders, paymentSettings }: AdminOrdersListProp
                             key={preset}
                             type="button"
                             onClick={() => setRejectionReason(preset)}
-                            className="text-[9px] px-2 py-0.5 rounded bg-[#f8f4e3] dark:bg-[#252e1f] text-[#707666] dark:text-[#a3ab98] hover:text-[#2c3324] border border-[#e6dfcb] dark:border-[#323d2b]"
+                            className="text-xs px-2 py-0.5 rounded bg-[#f5f2e9] dark:bg-[#1f261c] text-[#555b4e] dark:text-[#a3ab98] hover:text-[#2c3324] border border-[#e6e1d4] dark:border-[#2c3428]"
                           >
                             {preset}
                           </button>
@@ -814,7 +815,7 @@ export function AdminOrdersList({ orders, paymentSettings }: AdminOrdersListProp
                         type="text"
                         value={rejectionReason}
                         onChange={(e) => setRejectionReason(e.target.value)}
-                        className="w-full px-2.5 py-1 text-xs rounded-lg border border-[#e6dfcb] dark:border-[#323d2b] bg-white dark:bg-[#131710] dark:text-[#fefcf1]"
+                        className="w-full px-2.5 py-1 text-xs rounded-lg border border-[#e6e1d4] dark:border-[#2c3428] bg-white dark:bg-[#0f130e] dark:text-[#fefcf1]"
                       />
 
                       <form
@@ -849,7 +850,7 @@ export function AdminOrdersList({ orders, paymentSettings }: AdminOrdersListProp
               </div>
             </div>
 
-            <div className="pt-4 border-t border-[#e6dfcb] dark:border-[#323d2b] flex justify-end">
+            <div className="pt-4 border-t border-[#e6e1d4] dark:border-[#2c3428] flex justify-end">
               <Button
                 type="button"
                 variant="outline"

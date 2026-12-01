@@ -121,21 +121,21 @@ export function PrintAttendeesView({ event, attendees }: PrintAttendeesViewProps
 
       {/* Screen-Only Controls */}
       <div className="print:hidden space-y-4">
-        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 bg-white dark:bg-[#1b2117] p-5 rounded-2xl border border-[#e6dfcb] dark:border-[#323d2b] shadow-xs">
+        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 bg-white dark:bg-[#161b15] p-5 rounded-2xl border border-[#e6e1d4] dark:border-[#2c3428] shadow-xs">
           <div className="space-y-1">
             <div className="flex items-center gap-2">
               <Link
                 href={`/admin/events/${event.id}/attendees`}
-                className="text-xs text-[#707666] dark:text-[#a3ab98] hover:text-[#2c3324] dark:hover:text-[#fefcf1] inline-flex items-center gap-1 font-medium"
+                className="text-xs text-[#555b4e] dark:text-[#a3ab98] hover:text-[#2c3324] dark:hover:text-[#fefcf1] inline-flex items-center gap-1 font-medium"
               >
                 <ArrowLeft className="h-3.5 w-3.5" />
                 <span>Back to Attendees List</span>
               </Link>
             </div>
-            <h1 className="font-serif text-xl font-bold text-[#2c3324] dark:text-[#fefcf1]">
+            <h1 className="text-xl font-semibold text-[#2c3324] dark:text-[#fefcf1]">
               Printable Event Attendee & Signature Sheet
             </h1>
-            <p className="text-xs text-[#707666] dark:text-[#a3ab98]">
+            <p className="text-xs text-[#555b4e] dark:text-[#a3ab98]">
               Multi-page print roster for on-site registration desk validation and physical signature signing.
             </p>
           </div>
@@ -146,7 +146,7 @@ export function PrintAttendeesView({ event, attendees }: PrintAttendeesViewProps
               variant="primary"
               size="md"
               onClick={handlePrint}
-              className="gap-2 shadow-sm font-bold bg-[#2c3324] dark:bg-[#e0a861] text-[#fefcf1] dark:text-[#1b2117]"
+              className="gap-2 shadow-sm font-semibold bg-[#2c3324] dark:bg-[#e0a861] text-[#fefcf1] dark:text-[#161b15]"
             >
               <Printer className="h-4 w-4" />
               <span>Print Sheet (A4 Landscape)</span>
@@ -160,10 +160,10 @@ export function PrintAttendeesView({ event, attendees }: PrintAttendeesViewProps
             <button
               type="button"
               onClick={() => setFilterMode('ALL')}
-              className={`px-3.5 py-1.5 rounded-xl text-xs font-bold transition-all ${
+              className={`px-3.5 py-1.5 rounded-xl text-xs font-semibold transition-all ${
                 filterMode === 'ALL'
-                  ? 'bg-[#2c3324] dark:bg-[#e0a861] text-[#fefcf1] dark:text-[#1b2117]'
-                  : 'bg-white dark:bg-[#1b2117] border border-[#e6dfcb] dark:border-[#323d2b] text-[#505748] dark:text-[#a3ab98] hover:bg-[#f8f4e3] dark:hover:bg-[#252e1f]'
+                  ? 'bg-[#2c3324] dark:bg-[#e0a861] text-[#fefcf1] dark:text-[#161b15]'
+                  : 'bg-white dark:bg-[#161b15] border border-[#e6e1d4] dark:border-[#2c3428] text-[#4a5143] dark:text-[#a3ab98] hover:bg-[#f5f2e9] dark:hover:bg-[#1f261c]'
               }`}
             >
               📋 All ({filteredTotalCount})
@@ -172,10 +172,10 @@ export function PrintAttendeesView({ event, attendees }: PrintAttendeesViewProps
             <button
               type="button"
               onClick={() => setFilterMode('PAID')}
-              className={`px-3.5 py-1.5 rounded-xl text-xs font-bold transition-all ${
+              className={`px-3.5 py-1.5 rounded-xl text-xs font-semibold transition-all ${
                 filterMode === 'PAID'
-                  ? 'bg-[#2c3324] dark:bg-[#e0a861] text-[#fefcf1] dark:text-[#1b2117]'
-                  : 'bg-white dark:bg-[#1b2117] border border-[#e6dfcb] dark:border-[#323d2b] text-[#505748] dark:text-[#a3ab98] hover:bg-[#f8f4e3] dark:hover:bg-[#252e1f]'
+                  ? 'bg-[#2c3324] dark:bg-[#e0a861] text-[#fefcf1] dark:text-[#161b15]'
+                  : 'bg-white dark:bg-[#161b15] border border-[#e6e1d4] dark:border-[#2c3428] text-[#4a5143] dark:text-[#a3ab98] hover:bg-[#f5f2e9] dark:hover:bg-[#1f261c]'
               }`}
             >
               💳 Paid Online / Free ({paidCount})
@@ -184,10 +184,10 @@ export function PrintAttendeesView({ event, attendees }: PrintAttendeesViewProps
             <button
               type="button"
               onClick={() => setFilterMode('UNPAID')}
-              className={`px-3.5 py-1.5 rounded-xl text-xs font-bold transition-all ${
+              className={`px-3.5 py-1.5 rounded-xl text-xs font-semibold transition-all ${
                 filterMode === 'UNPAID'
-                  ? 'bg-[#2c3324] dark:bg-[#e0a861] text-[#fefcf1] dark:text-[#1b2117]'
-                  : 'bg-white dark:bg-[#1b2117] border border-[#e6dfcb] dark:border-[#323d2b] text-[#505748] dark:text-[#a3ab98] hover:bg-[#f8f4e3] dark:hover:bg-[#252e1f]'
+                  ? 'bg-[#2c3324] dark:bg-[#e0a861] text-[#fefcf1] dark:text-[#161b15]'
+                  : 'bg-white dark:bg-[#161b15] border border-[#e6e1d4] dark:border-[#2c3428] text-[#4a5143] dark:text-[#a3ab98] hover:bg-[#f5f2e9] dark:hover:bg-[#1f261c]'
               }`}
             >
               🏢 Venue Collection ({unpaidCount})
@@ -197,14 +197,14 @@ export function PrintAttendeesView({ event, attendees }: PrintAttendeesViewProps
           <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-2.5">
             {/* Ecclesia Filter Dropdown */}
             <div className="flex items-center gap-2">
-              <label htmlFor="ecclesia-filter" className="text-xs font-semibold text-[#505748] dark:text-[#a3ab98] whitespace-nowrap">
+              <label htmlFor="ecclesia-filter" className="text-xs font-semibold text-[#4a5143] dark:text-[#a3ab98] whitespace-nowrap">
                 Ecclesia:
               </label>
               <select
                 id="ecclesia-filter"
                 value={selectedEcclesia}
                 onChange={(e) => setSelectedEcclesia(e.target.value)}
-                className="text-xs py-1.5 px-3 rounded-xl border border-[#e6dfcb] dark:border-[#323d2b] bg-white dark:bg-[#131710] dark:text-[#fefcf1] font-semibold focus:outline-none focus:ring-1 focus:ring-[#2c3324] dark:focus:ring-[#e0a861] cursor-pointer"
+                className="text-xs py-1.5 px-3 rounded-xl border border-[#e6e1d4] dark:border-[#2c3428] bg-white dark:bg-[#0f130e] dark:text-[#fefcf1] font-semibold focus:outline-none focus:ring-1 focus:ring-[#2c3324] dark:focus:ring-[#e0a861] cursor-pointer"
               >
                 <option value="ALL">All Ecclesias ({totalCount})</option>
                 {distinctEcclesias.map((ecc) => {
@@ -220,13 +220,13 @@ export function PrintAttendeesView({ event, attendees }: PrintAttendeesViewProps
 
             {/* Name/Email Search */}
             <div className="relative w-full sm:w-56">
-              <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-3.5 w-3.5 text-[#707666] dark:text-[#a3ab98]" />
+              <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-3.5 w-3.5 text-[#555b4e] dark:text-[#a3ab98]" />
               <input
                 type="text"
                 placeholder="Search name, ref..."
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
-                className="w-full pl-9 pr-3 py-1.5 text-xs rounded-xl border border-[#e6dfcb] dark:border-[#323d2b] bg-white dark:bg-[#131710] dark:text-[#fefcf1] focus:outline-none focus:ring-1 focus:ring-[#2c3324] dark:focus:ring-[#e0a861]"
+                className="w-full pl-9 pr-3 py-1.5 text-xs rounded-xl border border-[#e6e1d4] dark:border-[#2c3428] bg-white dark:bg-[#0f130e] dark:text-[#fefcf1] focus:outline-none focus:ring-1 focus:ring-[#2c3324] dark:focus:ring-[#e0a861]"
               />
             </div>
           </div>
@@ -234,35 +234,35 @@ export function PrintAttendeesView({ event, attendees }: PrintAttendeesViewProps
       </div>
 
       {/* Printable Sheet */}
-      <div className="print-container bg-white dark:bg-[#1b2117] p-8 rounded-2xl border border-[#e6dfcb] dark:border-[#323d2b] shadow-sm print:shadow-none print:border-none print:p-0 space-y-5">
+      <div className="print-container bg-white dark:bg-[#161b15] p-8 rounded-2xl border border-[#e6e1d4] dark:border-[#2c3428] shadow-sm print:shadow-none print:border-none print:p-0 space-y-5">
         {/* Printable Header */}
         <div className="border-b-2 border-[#2c3324] dark:border-[#e0a861] print:border-black pb-4 space-y-2">
           <div className="flex items-start justify-between">
             <div>
-              <span className="text-[11px] font-bold text-[#9a6423] dark:text-[#f0be7c] print:text-black tracking-widest uppercase block">
+              <span className="text-xs font-semibold text-[#775a26] dark:text-[#e2c08d] print:text-black block">
                 PHILIPPINE CHRISTADELPHIAN YOUTH CIRCLE (PCYC) &bull; OFFICIAL EVENT ROSTER
               </span>
-              <h2 className="font-serif font-bold text-xl sm:text-2xl text-[#2c3324] dark:text-[#fefcf1] print:text-black">
+              <h2 className="font-semibold text-xl sm:text-2xl text-[#2c3324] dark:text-[#fefcf1] print:text-black">
                 {event.title}
               </h2>
               {event.theme && (
-                <p className="text-xs italic text-[#505748] dark:text-[#a3ab98] print:text-gray-700 font-serif">
+                <p className="text-xs text-[#4a5143] dark:text-[#a3ab98] print:text-gray-700">
                   &ldquo;{event.theme}&rdquo;
                 </p>
               )}
             </div>
-            <div className="text-right text-xs text-[#707666] dark:text-[#a3ab98] print:text-black font-mono">
-              <span className="block font-bold text-[#2c3324] dark:text-[#fefcf1] print:text-black">REGISTRATION DESK MANIFEST</span>
+            <div className="text-right text-xs text-[#555b4e] dark:text-[#a3ab98] print:text-black tabular-nums">
+              <span className="block font-semibold text-[#2c3324] dark:text-[#fefcf1] print:text-black">REGISTRATION DESK MANIFEST</span>
               <span>Generated: {new Date().toLocaleDateString('en-PH', { dateStyle: 'medium' })}</span>
               {selectedEcclesia !== 'ALL' && (
-                <span className="block font-bold text-[#9a6423] print:text-black uppercase text-[10px] mt-0.5">
+                <span className="block font-semibold text-[#775a26] print:text-black text-xs mt-0.5">
                   Filter: {selectedEcclesia}
                 </span>
               )}
             </div>
           </div>
 
-          <div className="flex flex-wrap items-center justify-between gap-4 text-xs text-[#505748] dark:text-[#a3ab98] print:text-black pt-2 border-t border-[#e6dfcb] dark:border-[#323d2b] print:border-gray-400">
+          <div className="flex flex-wrap items-center justify-between gap-4 text-xs text-[#4a5143] dark:text-[#a3ab98] print:text-black pt-2 border-t border-[#e6e1d4] dark:border-[#2c3428] print:border-gray-400">
             <div className="flex flex-wrap items-center gap-4">
               <span className="flex items-center gap-1">
                 <Calendar className="h-3.5 w-3.5 text-[#2c3324] dark:text-[#e0a861] print:text-black" />
@@ -280,7 +280,7 @@ export function PrintAttendeesView({ event, attendees }: PrintAttendeesViewProps
               {selectedEcclesia !== 'ALL' && (
                 <>
                   <span>&bull;</span>
-                  <span className="font-bold text-[#2c3324] dark:text-[#e0a861] print:text-black uppercase">
+                  <span className="font-semibold text-[#2c3324] dark:text-[#e0a861] print:text-black">
                     Ecclesia: {selectedEcclesia}
                   </span>
                 </>
@@ -289,7 +289,7 @@ export function PrintAttendeesView({ event, attendees }: PrintAttendeesViewProps
 
             {/* Quick Metrics Bar */}
             <div className="flex items-center gap-3 font-semibold text-xs">
-              <span className="px-2 py-0.5 rounded bg-[#f8f4e3] dark:bg-[#252e1f] border border-[#e6dfcb] dark:border-[#323d2b] text-[#2c3324] dark:text-[#fefcf1] print:bg-gray-100 print:text-black print:border-black">
+              <span className="px-2 py-0.5 rounded bg-[#f5f2e9] dark:bg-[#1f261c] border border-[#e6e1d4] dark:border-[#2c3428] text-[#2c3324] dark:text-[#fefcf1] print:bg-gray-100 print:text-black print:border-black">
                 Attendees: <strong>{filteredAttendees.length}</strong>
               </span>
               <span className="px-2 py-0.5 rounded bg-[#e8f5e9] dark:bg-[#1f3a23] border border-[#c8e6c9] dark:border-[#2e7d32]/40 text-[#2e7d32] dark:text-[#81c784] print:bg-gray-100 print:text-black print:border-black">
@@ -306,13 +306,13 @@ export function PrintAttendeesView({ event, attendees }: PrintAttendeesViewProps
 
         {/* Table of Attendees */}
         {filteredAttendees.length === 0 ? (
-          <div className="text-center py-12 text-xs text-[#707666] dark:text-[#a3ab98]">
+          <div className="text-center py-12 text-xs text-[#555b4e] dark:text-[#a3ab98]">
             No attendees found matching the selected filter criteria.
           </div>
         ) : (
           <table className="w-full text-left text-xs border-collapse">
             <thead>
-              <tr className="border-b-2 border-[#2c3324] dark:border-[#e0a861] print:border-black text-[#2c3324] dark:text-[#fefcf1] print:text-black uppercase tracking-wider font-bold text-[10px] bg-[#faf7ec] dark:bg-[#252e1f] print:bg-gray-100">
+              <tr className="border-b-2 border-[#2c3324] dark:border-[#e0a861] print:border-black text-[#2c3324] dark:text-[#fefcf1] print:text-black font-semibold text-xs bg-[#faf8f2] dark:bg-[#1f261c] print:bg-gray-100">
                 <th className="py-2 px-1.5 w-8 text-center border-r border-gray-200 print:border-black">#</th>
                 <th className="py-2 px-2 w-28 text-center border-r border-gray-200 print:border-black">Signature / Check-in</th>
                 <th className="py-2 px-2 border-r border-gray-200 print:border-black">Attendee Name & Designation</th>
@@ -323,7 +323,7 @@ export function PrintAttendeesView({ event, attendees }: PrintAttendeesViewProps
                 <th className="py-2 px-2">Dietary / Notes</th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-[#e6dfcb] dark:divide-[#323d2b] print:divide-gray-400">
+            <tbody className="divide-y divide-[#e6e1d4] dark:divide-[#2c3428] print:divide-gray-400">
               {filteredAttendees.map(({ registration: reg, profile }, idx) => {
                 const isPaid = isPaidRegistration(reg.paymentOption, reg.paymentStatus);
                 const isGcash = reg.paymentOption === 'GCASH';
@@ -334,12 +334,12 @@ export function PrintAttendeesView({ event, attendees }: PrintAttendeesViewProps
                     key={reg.id}
                     className={
                       idx % 2 === 0
-                        ? 'bg-white dark:bg-[#1b2117] print:bg-white'
-                        : 'bg-[#faf7ec]/60 dark:bg-[#20271b] print:bg-gray-50'
+                        ? 'bg-white dark:bg-[#161b15] print:bg-white'
+                        : 'bg-[#faf8f2]/60 dark:bg-[#191f17] print:bg-gray-50'
                     }
                   >
                     {/* Index Number */}
-                    <td className="py-2.5 px-1.5 text-center font-mono text-[#707666] dark:text-[#a3ab98] print:text-black align-middle border-r border-gray-100 print:border-gray-300">
+                    <td className="py-2.5 px-1.5 text-center tabular-nums text-[#555b4e] dark:text-[#a3ab98] print:text-black align-middle border-r border-gray-100 print:border-gray-300">
                       {idx + 1}
                     </td>
 
@@ -350,31 +350,31 @@ export function PrintAttendeesView({ event, attendees }: PrintAttendeesViewProps
 
                     {/* Name & Designation */}
                     <td className="py-2.5 px-2 align-middle border-r border-gray-100 print:border-gray-300">
-                      <strong className="text-[#2c3324] dark:text-[#fefcf1] print:text-black block text-[11px] font-bold">
+                      <strong className="text-[#2c3324] dark:text-[#fefcf1] print:text-black block text-xs font-semibold">
                         {profile.firstName} {profile.lastName}
                       </strong>
-                      <span className="text-[9px] text-[#707666] dark:text-[#a3ab98] print:text-gray-600 font-semibold uppercase">
+                      <span className="text-xs text-[#555b4e] dark:text-[#a3ab98] print:text-gray-600 font-semibold">
                         {profile.designation}
                       </span>
                     </td>
 
                     {/* Ecclesia & Contact Number */}
-                    <td className="py-2.5 px-2 align-middle text-[#505748] dark:text-[#a3ab98] print:text-gray-800 border-r border-gray-100 print:border-gray-300">
-                      <div className="font-medium text-[11px] text-[#2c3324] dark:text-[#fefcf1] print:text-black">
+                    <td className="py-2.5 px-2 align-middle text-[#4a5143] dark:text-[#a3ab98] print:text-gray-800 border-r border-gray-100 print:border-gray-300">
+                      <div className="font-medium text-xs text-[#2c3324] dark:text-[#fefcf1] print:text-black">
                         {profile.ecclesia || 'Philippine Ecclesia'}
                       </div>
-                      <div className="text-[9px] text-[#707666] dark:text-[#a3ab98] print:text-gray-600 font-mono">
+                      <div className="text-xs text-[#555b4e] dark:text-[#a3ab98] print:text-gray-600 tabular-nums">
                         {profile.phoneNumber || profile.email}
                       </div>
                     </td>
 
                     {/* Payment Details */}
-                    <td className="py-2.5 px-2 align-middle font-mono text-[10px] border-r border-gray-100 print:border-gray-300">
+                    <td className="py-2.5 px-2 align-middle tabular-nums text-xs border-r border-gray-100 print:border-gray-300">
                       <div className="font-semibold text-[#2c3324] dark:text-[#fefcf1] print:text-black">
                         {isFree ? 'FREE' : isGcash ? 'GCash' : 'Venue Desk'}
                       </div>
                       {reg.referenceNumber && (
-                        <div className="text-[9px] text-[#2e7d32] dark:text-[#81c784] print:text-black font-bold truncate max-w-[100px]">
+                        <div className="text-xs text-[#2e7d32] dark:text-[#81c784] print:text-black font-semibold truncate max-w-[100px]">
                           Ref: {reg.referenceNumber}
                         </div>
                       )}
@@ -383,19 +383,19 @@ export function PrintAttendeesView({ event, attendees }: PrintAttendeesViewProps
                     {/* Payment Status / Checkbox on Print */}
                     <td className="py-2.5 px-2 text-center align-middle whitespace-nowrap border-r border-gray-100 print:border-gray-300">
                       {isPaid ? (
-                        <span className="inline-block px-1.5 py-0.5 rounded text-[9px] font-bold bg-[#e8f5e9] dark:bg-[#1f3a23] text-[#2e7d32] dark:text-[#81c784] border border-[#c8e6c9] dark:border-[#2e7d32]/40 print:border-black print:text-black print:bg-transparent">
+                        <span className="inline-block px-1.5 py-0.5 rounded text-xs font-semibold bg-[#e8f5e9] dark:bg-[#1f3a23] text-[#2e7d32] dark:text-[#81c784] border border-[#c8e6c9] dark:border-[#2e7d32]/40 print:border-black print:text-black print:bg-transparent">
                           ✓ PAID
                         </span>
                       ) : (
                         <div>
                           {/* Screen UI Badge */}
-                          <span className="print:hidden inline-block px-1.5 py-0.5 rounded text-[9px] font-bold bg-[#fff8e1] dark:bg-[#3d2e08] text-[#b78103] dark:text-[#ffd54f] border border-[#ffe082] dark:border-[#b78103]/40">
+                          <span className="print:hidden inline-block px-1.5 py-0.5 rounded text-xs font-semibold bg-[#fff8e1] dark:bg-[#3d2e08] text-[#b78103] dark:text-[#ffd54f] border border-[#ffe082] dark:border-[#b78103]/40">
                             ⚠ Pay in Venue (Unpaid)
                           </span>
                           {/* Printed checkbox lets the receiving committee mark venue payment received. */}
                           <div className="hidden print:flex items-center justify-center gap-1.5 text-black">
                             <span className="h-3.5 w-3.5 border-2 border-black inline-block rounded-xs shrink-0" />
-                            <span className="text-[8.5px] font-bold font-mono">
+                            <span className="text-[8.5px] font-semibold tabular-nums">
                               [ ] PAID AT DESK {feeNum > 0 ? formatPHP(feeNum) : ''}
                             </span>
                           </div>
@@ -404,12 +404,12 @@ export function PrintAttendeesView({ event, attendees }: PrintAttendeesViewProps
                     </td>
 
                     {/* Amount Due */}
-                    <td className="py-2.5 px-2 text-right font-mono font-bold text-[#2c3324] dark:text-[#fefcf1] print:text-black align-middle whitespace-nowrap border-r border-gray-100 print:border-gray-300">
+                    <td className="py-2.5 px-2 text-right tabular-nums font-semibold text-[#2c3324] dark:text-[#fefcf1] print:text-black align-middle whitespace-nowrap border-r border-gray-100 print:border-gray-300">
                       {feeNum === 0 ? 'FREE' : formatPHP(feeNum)}
                     </td>
 
                     {/* Notes & Special Diet */}
-                    <td className="py-2.5 px-2 align-middle text-[9px] text-[#707666] dark:text-[#a3ab98] print:text-gray-700 max-w-[140px] truncate">
+                    <td className="py-2.5 px-2 align-middle text-xs text-[#555b4e] dark:text-[#a3ab98] print:text-gray-700 max-w-[140px] truncate">
                       {reg.specialRequirements || '—'}
                     </td>
                   </tr>
@@ -420,24 +420,24 @@ export function PrintAttendeesView({ event, attendees }: PrintAttendeesViewProps
         )}
 
         {/* Printable Footer / Sign-off */}
-        <div className="avoid-break pt-6 border-t-2 border-[#2c3324] dark:border-[#e0a861] print:border-black flex flex-col sm:flex-row items-start sm:items-center justify-between gap-6 text-xs text-[#707666] dark:text-[#a3ab98] print:text-black">
+        <div className="avoid-break pt-6 border-t-2 border-[#2c3324] dark:border-[#e0a861] print:border-black flex flex-col sm:flex-row items-start sm:items-center justify-between gap-6 text-xs text-[#555b4e] dark:text-[#a3ab98] print:text-black">
           <div className="space-y-1">
-            <span className="font-bold text-[#2c3324] dark:text-[#fefcf1] print:text-black">
+            <span className="font-semibold text-[#2c3324] dark:text-[#fefcf1] print:text-black">
               PCYC Event Registration & Finance Team
             </span>
-            <p className="text-[10px] print:text-gray-700">
+            <p className="text-xs print:text-gray-700">
               Verified on-site check-in roster. Retain this signed document for ecclesial accounting records.
             </p>
           </div>
 
           <div className="flex items-center gap-8 text-right">
-            <div className="border-t border-[#707666] dark:border-[#5a6350] print:border-black pt-1 w-44 text-center">
-              <span className="text-[10px] block">Registration Desk Officer</span>
-              <span className="text-[9px] text-[#8a9180] dark:text-[#a3ab98] print:text-gray-600">Signature over Printed Name</span>
+            <div className="border-t border-[#555b4e] dark:border-[#5a6350] print:border-black pt-1 w-44 text-center">
+              <span className="text-xs block">Registration Desk Officer</span>
+              <span className="text-xs text-[#8a9180] dark:text-[#a3ab98] print:text-gray-600">Signature over Printed Name</span>
             </div>
-            <div className="border-t border-[#707666] dark:border-[#5a6350] print:border-black pt-1 w-44 text-center">
-              <span className="text-[10px] block">Event Treasurer / Auditor</span>
-              <span className="text-[9px] text-[#8a9180] dark:text-[#a3ab98] print:text-gray-600">Signature over Printed Name</span>
+            <div className="border-t border-[#555b4e] dark:border-[#5a6350] print:border-black pt-1 w-44 text-center">
+              <span className="text-xs block">Event Treasurer / Auditor</span>
+              <span className="text-xs text-[#8a9180] dark:text-[#a3ab98] print:text-gray-600">Signature over Printed Name</span>
             </div>
           </div>
         </div>

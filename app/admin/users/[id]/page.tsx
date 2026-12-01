@@ -54,7 +54,7 @@ export default async function AdminUserDetailPage({
       <div>
         <Link
           href="/admin/users"
-          className="inline-flex items-center gap-1 text-xs font-semibold text-[#e0a861] hover:text-[#f0be7c] transition-colors mb-2"
+          className="inline-flex items-center gap-1 text-xs font-semibold text-[#e0a861] hover:text-[#e2c08d] transition-colors mb-2"
         >
           <ArrowLeft className="h-3.5 w-3.5" />
           <span>Back to User Directory</span>
@@ -62,7 +62,7 @@ export default async function AdminUserDetailPage({
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
           <div>
             <div className="flex items-center gap-3">
-              <h1 className="font-serif text-3xl font-bold text-[#2c3324] dark:text-[#fefcf1]">
+              <h1 className="text-3xl font-semibold text-[#2c3324] dark:text-[#fefcf1]">
                 {targetUser.firstName} {targetUser.middleName ? `${targetUser.middleName} ` : ''}
                 {targetUser.lastName}
               </h1>
@@ -91,7 +91,7 @@ export default async function AdminUserDetailPage({
                 {targetUser.status}
               </Badge>
             </div>
-            <p className="text-xs text-[#707666] dark:text-[#a3ab98] mt-1 font-mono">
+            <p className="text-xs text-[#555b4e] dark:text-[#a3ab98] mt-1 tabular-nums">
               Account ID: {targetUser.id} &bull; Member since{' '}
               {new Date(targetUser.createdAt).toLocaleDateString()}
             </p>
@@ -109,7 +109,7 @@ export default async function AdminUserDetailPage({
           />
 
           {/* Event Registrations */}
-          <Card className="bg-white dark:bg-[#1b2117] border-[#e6dfcb] dark:border-[#323d2b]">
+          <Card className="bg-white dark:bg-[#161b15] border-[#e6e1d4] dark:border-[#2c3428]">
             <CardHeader className="pb-3">
               <div className="flex items-center gap-2 text-[#2c3324] dark:text-[#fefcf1]">
                 <Calendar className="h-5 w-5 text-[#e0a861]" />
@@ -118,7 +118,7 @@ export default async function AdminUserDetailPage({
             </CardHeader>
             <CardContent>
               {registrationsList.length === 0 ? (
-                <p className="text-xs text-[#707666] dark:text-[#a3ab98]">
+                <p className="text-xs text-[#555b4e] dark:text-[#a3ab98]">
                   No camp registrations found for this user.
                 </p>
               ) : (
@@ -126,11 +126,11 @@ export default async function AdminUserDetailPage({
                   {registrationsList.map(({ registration, event }) => (
                     <div
                       key={registration.id}
-                      className="p-3 rounded-xl bg-[#f8f4e3] dark:bg-[#131710] border border-[#e6dfcb] dark:border-[#323d2b] flex items-center justify-between gap-3 text-xs"
+                      className="p-3 rounded-xl bg-[#f5f2e9] dark:bg-[#0f130e] border border-[#e6e1d4] dark:border-[#2c3428] flex items-center justify-between gap-3 text-xs"
                     >
                       <div>
-                        <p className="font-bold text-[#2c3324] dark:text-[#fefcf1]">{event.title}</p>
-                        <p className="text-[11px] text-[#707666] dark:text-[#a3ab98] mt-0.5">
+                        <p className="font-semibold text-[#2c3324] dark:text-[#fefcf1]">{event.title}</p>
+                        <p className="text-xs text-[#555b4e] dark:text-[#a3ab98] mt-0.5">
                           {event.location} &bull; {formatDateOnly(event.startDate)}
                         </p>
                       </div>
@@ -152,7 +152,7 @@ export default async function AdminUserDetailPage({
           </Card>
 
           {/* Merchandise Orders */}
-          <Card className="bg-white dark:bg-[#1b2117] border-[#e6dfcb] dark:border-[#323d2b]">
+          <Card className="bg-white dark:bg-[#161b15] border-[#e6e1d4] dark:border-[#2c3428]">
             <CardHeader className="pb-3">
               <div className="flex items-center gap-2 text-[#2c3324] dark:text-[#fefcf1]">
                 <ShoppingBag className="h-5 w-5 text-[#e0a861]" />
@@ -161,7 +161,7 @@ export default async function AdminUserDetailPage({
             </CardHeader>
             <CardContent>
               {ordersList.length === 0 ? (
-                <p className="text-xs text-[#707666] dark:text-[#a3ab98]">
+                <p className="text-xs text-[#555b4e] dark:text-[#a3ab98]">
                   No merchandise orders placed by this user.
                 </p>
               ) : (
@@ -169,13 +169,13 @@ export default async function AdminUserDetailPage({
                   {ordersList.map((order) => (
                     <div
                       key={order.id}
-                      className="p-3 rounded-xl bg-[#f8f4e3] dark:bg-[#131710] border border-[#e6dfcb] dark:border-[#323d2b] flex items-center justify-between gap-3 text-xs"
+                      className="p-3 rounded-xl bg-[#f5f2e9] dark:bg-[#0f130e] border border-[#e6e1d4] dark:border-[#2c3428] flex items-center justify-between gap-3 text-xs"
                     >
                       <div>
-                        <p className="font-bold text-[#2c3324] dark:text-[#fefcf1]">
+                        <p className="font-semibold text-[#2c3324] dark:text-[#fefcf1]">
                           Order #{order.orderNumber}
                         </p>
-                        <p className="text-[11px] text-[#707666] dark:text-[#a3ab98] mt-0.5">
+                        <p className="text-xs text-[#555b4e] dark:text-[#a3ab98] mt-0.5">
                           {order.items.length} item(s) &bull; Total: ₱{Number(order.totalAmount).toFixed(2)}
                         </p>
                       </div>
@@ -201,7 +201,7 @@ export default async function AdminUserDetailPage({
 
         {/* Right Column: Security & Audit History */}
         <div className="space-y-6">
-          <Card className="bg-white dark:bg-[#1b2117] border-[#e6dfcb] dark:border-[#323d2b]">
+          <Card className="bg-white dark:bg-[#161b15] border-[#e6e1d4] dark:border-[#2c3428]">
             <CardHeader className="pb-3">
               <div className="flex items-center gap-2 text-[#2c3324] dark:text-[#fefcf1]">
                 <Shield className="h-5 w-5 text-[#e0a861]" />
@@ -213,21 +213,21 @@ export default async function AdminUserDetailPage({
             </CardHeader>
             <CardContent>
               {auditHistory.length === 0 ? (
-                <p className="text-xs text-[#707666] dark:text-[#a3ab98]">
+                <p className="text-xs text-[#555b4e] dark:text-[#a3ab98]">
                   No audit trail recorded yet.
                 </p>
               ) : (
-                <div className="space-y-3 relative before:absolute before:left-3 before:top-2 before:bottom-2 before:w-0.5 before:bg-[#e6dfcb] dark:before:bg-[#323d2b]">
+                <div className="space-y-3 relative before:absolute before:left-3 before:top-2 before:bottom-2 before:w-0.5 before:bg-[#e6e1d4] dark:before:bg-[#2c3428]">
                   {auditHistory.map((log) => (
                     <div key={log.id} className="relative pl-7 text-xs space-y-0.5">
-                      <div className="absolute left-2 top-1 -translate-x-1/2 h-2.5 w-2.5 rounded-full bg-[#e0a861] ring-4 ring-white dark:ring-[#1b2117]" />
-                      <p className="font-bold text-[#2c3324] dark:text-[#fefcf1]">
+                      <div className="absolute left-2 top-1 -translate-x-1/2 h-2.5 w-2.5 rounded-full bg-[#e0a861] ring-4 ring-white dark:ring-[#161b15]" />
+                      <p className="font-semibold text-[#2c3324] dark:text-[#fefcf1]">
                         {log.action.replace(/_/g, ' ')}
                       </p>
-                      <p className="text-[11px] text-[#707666] dark:text-[#a3ab98]">
-                        By: <span className="font-mono">{maskEmail(log.actorEmail)}</span>
+                      <p className="text-xs text-[#555b4e] dark:text-[#a3ab98]">
+                        By: <span className="tabular-nums">{maskEmail(log.actorEmail)}</span>
                       </p>
-                      <p className="text-[10px] text-[#8a9180]">
+                      <p className="text-xs text-[#8a9180]">
                         {new Date(log.createdAt).toLocaleString()}
                       </p>
                     </div>

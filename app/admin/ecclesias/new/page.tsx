@@ -19,7 +19,7 @@ export default function NewEcclesiaPage() {
       <div>
         <Link
           href="/admin/ecclesias"
-          className="inline-flex items-center gap-1.5 text-xs text-[#707666] dark:text-[#a3ab98] hover:text-[#2c3324] dark:hover:text-[#fefcf1] transition-colors"
+          className="inline-flex items-center gap-1.5 text-xs text-[#555b4e] dark:text-[#a3ab98] hover:text-[#2c3324] dark:hover:text-[#fefcf1] transition-colors"
         >
           <ArrowLeft className="h-4 w-4" />
           <span>Back to Ecclesia Directory</span>
@@ -35,13 +35,13 @@ export default function NewEcclesiaPage() {
             setIsSubmitting(false);
           }}
         >
-          <CardHeader className="border-b border-[#e6dfcb] dark:border-[#323d2b] pb-4">
+          <CardHeader className="border-b border-[#e6e1d4] dark:border-[#2c3428] pb-4">
             <div className="flex items-center gap-3">
-              <div className="h-10 w-10 rounded-xl bg-[#e0a861]/15 text-[#9a6423] dark:text-[#f0be7c] flex items-center justify-center">
+              <div className="h-10 w-10 rounded-xl bg-[#e0a861]/15 text-[#775a26] dark:text-[#e2c08d] flex items-center justify-center">
                 <Church className="h-5 w-5" />
               </div>
               <div>
-                <CardTitle className="text-xl font-serif">Add New Philippine Ecclesia</CardTitle>
+                <CardTitle className="text-xl">Add New Philippine Ecclesia</CardTitle>
                 <CardDescription>
                   Register a fellowship location to appear across the directory, stats, and registration forms.
                 </CardDescription>
@@ -107,10 +107,10 @@ export default function NewEcclesiaPage() {
             />
 
             {/* 5. Display in Directory Toggle */}
-            <div className="p-4 rounded-xl bg-[#f8f4e3] dark:bg-[#252e1f] border border-[#e6dfcb] dark:border-[#323d2b] flex items-center justify-between">
+            <div className="p-4 rounded-xl bg-[#f5f2e9] dark:bg-[#1f261c] border border-[#e6e1d4] dark:border-[#2c3428] flex items-center justify-between">
               <div>
                 <strong className="block text-xs text-[#2c3324] dark:text-[#fefcf1]">Display in Directory</strong>
-                <span className="text-[11px] text-[#707666] dark:text-[#a3ab98]">
+                <span className="text-xs text-[#555b4e] dark:text-[#a3ab98]">
                   Visible in Home page metrics, About directory, and Member registration.
                 </span>
               </div>
@@ -118,12 +118,12 @@ export default function NewEcclesiaPage() {
                 type="checkbox"
                 name="isDisplayed"
                 defaultChecked={true}
-                className="h-5 w-5 rounded border-[#e6dfcb] dark:border-[#323d2b] text-[#2c3324] dark:text-[#e0a861] focus:ring-[#e0a861]"
+                className="h-5 w-5 rounded border-[#e6e1d4] dark:border-[#2c3428] text-[#2c3324] dark:text-[#e0a861] focus:ring-[#e0a861]"
               />
             </div>
           </CardContent>
 
-          <CardFooter className="flex items-center justify-end gap-3 border-t border-[#e6dfcb] dark:border-[#323d2b] pt-4">
+          <CardFooter className="flex items-center justify-end gap-3 border-t border-[#e6e1d4] dark:border-[#2c3428] pt-4">
             <Link href="/admin/ecclesias">
               <Button type="button" variant="outline" size="md">
                 <span>Cancel</span>

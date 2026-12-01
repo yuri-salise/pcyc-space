@@ -630,7 +630,7 @@ export async function registerForEventAction(
     }
 
     const eventId = (formData.get('eventId') as string) || '';
-    const paymentOption = (formData.get('paymentOption') as 'GCASH' | 'VENUE_DESK' | 'FREE') || 'VENUE_DESK';
+    const paymentOption = formData.get('paymentOption') === 'GCASH' ? 'GCASH' : 'VENUE_DESK';
     const referenceNumber = ((formData.get('referenceNumber') as string) || '').trim();
     const specialRequirements = ((formData.get('specialRequirements') as string) || '').trim();
     const receiptFile = formData.get('receiptImage') as File | null;
@@ -644,7 +644,7 @@ export async function registerForEventAction(
       };
     }
 
-    if (event.status === 'COMPLETED' || event.status === 'CANCELLED') {
+    if (!event.isPublished || ['COMPLETED', 'CANCELLED', 'ARCHIVED'].includes(event.status)) {
       return {
         success: false,
         error: 'Registration is closed for this event.',
@@ -743,13 +743,44 @@ export async function registerForEventAction(
         specialRequirements: specialRequirements || null,
       };
 
-      await db
-        .insert(eventRegistrations)
-        .values(registrationValues)
-        .onConflictDoUpdate({
-          target: [eventRegistrations.eventId, eventRegistrations.userId],
-          set: registrationValues,
-        });
+      const seatTaken = await db.transaction(async (tx) => {
+        // Lock the event row so two people cannot take the last place together.
+        const [locked] = await tx
+          .select({ maxAttendees: events.maxAttendees })
+          .from(events)
+          .where(eq(events.id, event.id))
+          .for('update');
+
+        if (locked?.maxAttendees) {
+          const [taken] = await tx
+            .select({ count: sql<number>`count(*)::int` })
+            .from(eventRegistrations)
+            .where(
+              and(
+                eq(eventRegistrations.eventId, event.id),
+                ne(eventRegistrations.status, 'CANCELLED'),
+                ne(eventRegistrations.userId, profile.id)
+              )
+            );
+          if ((taken?.count ?? 0) >= locked.maxAttendees) return false;
+        }
+
+        await tx
+          .insert(eventRegistrations)
+          .values(registrationValues)
+          .onConflictDoUpdate({
+            target: [eventRegistrations.eventId, eventRegistrations.userId],
+            set: registrationValues,
+          });
+        return true;
+      });
+
+      if (!seatTaken) {
+        return {
+          success: false,
+          error: 'This event has reached maximum capacity. Registration is closed.',
+        };
+      }
 
       logger.info(
         { eventId: event.id, userId: profile.id, paymentOption: finalPaymentOption },

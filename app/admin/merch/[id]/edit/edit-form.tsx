@@ -75,23 +75,23 @@ export function EditMerchForm({ product }: EditMerchFormProps) {
   const isDataOrBlob = currentImg.startsWith('data:') || currentImg.startsWith('blob:');
 
   return (
-    <Card className="shadow-xl rounded-3xl border border-[#e6dfcb] dark:border-[#323d2b] overflow-hidden bg-white dark:bg-[#1b2117]">
+    <Card className="shadow-xl rounded-3xl border border-[#e6e1d4] dark:border-[#2c3428] overflow-hidden bg-white dark:bg-[#161b15]">
       <form action={formAction}>
         {/* Hidden identifier inputs */}
         <input type="hidden" name="productId" value={product.id} />
         <input type="hidden" name="existingImageUrl" value={currentImg} />
 
         {/* Header Banner */}
-        <CardHeader className="border-b border-[#e6dfcb] dark:border-[#323d2b] bg-[#f8f4e3]/60 dark:bg-[#252e1f]/60 p-6 sm:p-8">
+        <CardHeader className="border-b border-[#e6e1d4] dark:border-[#2c3428] bg-[#f5f2e9]/60 dark:bg-[#1f261c]/60 p-6 sm:p-8">
           <div className="flex items-center gap-3">
             <div className="h-10 w-10 rounded-2xl bg-[#2c3324] text-[#e0a861] flex items-center justify-center shadow-xs">
               <ShoppingBag className="h-5 w-5" />
             </div>
             <div>
-              <CardTitle className="font-serif text-2xl sm:text-3xl font-bold text-[#2c3324] dark:text-[#fefcf1]">
+              <CardTitle className="text-2xl sm:text-3xl font-semibold text-[#2c3324] dark:text-[#fefcf1]">
                 Edit Merchandise: {product.name}
               </CardTitle>
-              <CardDescription className="text-xs sm:text-sm text-[#707666] dark:text-[#a3ab98] mt-1">
+              <CardDescription className="text-xs sm:text-sm text-[#555b4e] dark:text-[#a3ab98] mt-1">
                 Update merchandise pricing, product photos, inventory stock levels, category, or size offerings.
               </CardDescription>
             </div>
@@ -104,7 +104,7 @@ export function EditMerchForm({ product }: EditMerchFormProps) {
             <div className="p-4 rounded-2xl bg-[#fdf2f2] dark:bg-[#2d1815] border border-[#f5c6cb] dark:border-[#4d201b] text-[#c0392b] dark:text-[#ef5350] text-xs sm:text-sm flex items-start gap-3 animate-shake">
               <AlertCircle className="h-5 w-5 shrink-0 mt-0.5" />
               <div className="space-y-0.5">
-                <strong className="block font-bold">Unable to Save Changes</strong>
+                <strong className="block font-semibold">Unable to Save Changes</strong>
                 <span>{state.error}</span>
               </div>
             </div>
@@ -112,9 +112,9 @@ export function EditMerchForm({ product }: EditMerchFormProps) {
 
           {/* SECTION 1: PRODUCT BASICS */}
           <div className="space-y-4 pt-2">
-            <div className="flex items-center gap-2 pb-2 border-b border-[#e6dfcb]/60 dark:border-[#323d2b]/60">
+            <div className="flex items-center gap-2 pb-2 border-b border-[#e6e1d4]/60 dark:border-[#2c3428]/60">
               <Tag className="h-4 w-4 text-[#e0a861]" />
-              <h3 className="text-sm font-bold uppercase tracking-wider text-[#2c3324] dark:text-[#fefcf1]">
+              <h3 className="text-sm font-semibold text-[#2c3324] dark:text-[#fefcf1]">
                 1. Product Information
               </h3>
             </div>
@@ -130,21 +130,21 @@ export function EditMerchForm({ product }: EditMerchFormProps) {
                   required
                   error={state?.fieldErrors?.name?.[0]}
                 />
-                <p className="text-[11px] text-[#707666] dark:text-[#a3ab98]">
+                <p className="text-xs text-[#555b4e] dark:text-[#a3ab98]">
                   Public title on the catalog and invoice receipts.
                 </p>
               </div>
 
               <div className="space-y-1">
                 <div className="flex items-center justify-between">
-                  <label className="block text-xs font-semibold text-[#2c3324] dark:text-[#fefcf1] uppercase tracking-wider">
+                  <label className="block text-xs font-semibold text-[#2c3324] dark:text-[#fefcf1]">
                     URL Permanent Slug <span className="text-[#c0392b]">*</span>
                   </label>
                   {isManuallyEdited && (
                     <button
                       type="button"
                       onClick={handleRegenerateSlug}
-                      className="inline-flex items-center gap-1 text-[11px] text-[#9a6423] dark:text-[#f0be7c] hover:underline font-bold"
+                      className="inline-flex items-center gap-1 text-xs text-[#775a26] dark:text-[#e2c08d] hover:underline font-semibold"
                     >
                       <Wand2 className="h-3 w-3" />
                       <span>Auto-sync with Name</span>
@@ -159,8 +159,8 @@ export function EditMerchForm({ product }: EditMerchFormProps) {
                   required
                   error={state?.fieldErrors?.slug?.[0]}
                 />
-                <p className="text-[11px] text-[#707666] dark:text-[#a3ab98] truncate">
-                  Link: <span className="font-mono text-[#9a6423] dark:text-[#f0be7c]">/merch/{slug}</span>
+                <p className="text-xs text-[#555b4e] dark:text-[#a3ab98] truncate">
+                  Link: <span className="tabular-nums text-[#775a26] dark:text-[#e2c08d]">/merch/{slug}</span>
                 </p>
               </div>
             </div>
@@ -179,7 +179,7 @@ export function EditMerchForm({ product }: EditMerchFormProps) {
                     { value: 'Drinkware', label: '🥤 Drinkware & Flasks' },
                   ]}
                 />
-                <p className="text-[11px] text-[#707666] dark:text-[#a3ab98]">
+                <p className="text-xs text-[#555b4e] dark:text-[#a3ab98]">
                   Organizes products into catalog filters.
                 </p>
               </div>
@@ -196,7 +196,7 @@ export function EditMerchForm({ product }: EditMerchFormProps) {
                   required
                   error={state?.fieldErrors?.price?.[0]}
                 />
-                <p className="text-[11px] text-[#707666] dark:text-[#a3ab98]">
+                <p className="text-xs text-[#555b4e] dark:text-[#a3ab98]">
                   Unit price paid through the configured payment method (100% proceeds fund youth ministry).
                 </p>
               </div>
@@ -205,16 +205,16 @@ export function EditMerchForm({ product }: EditMerchFormProps) {
 
           {/* SECTION 2: PRODUCT PHOTO */}
           <div className="space-y-4 pt-2">
-            <div className="flex items-center gap-2 pb-2 border-b border-[#e6dfcb]/60 dark:border-[#323d2b]/60">
+            <div className="flex items-center gap-2 pb-2 border-b border-[#e6e1d4]/60 dark:border-[#2c3428]/60">
               <Sparkles className="h-4 w-4 text-[#e0a861]" />
-              <h3 className="text-sm font-bold uppercase tracking-wider text-[#2c3324] dark:text-[#fefcf1]">
+              <h3 className="text-sm font-semibold text-[#2c3324] dark:text-[#fefcf1]">
                 2. Product Photography
               </h3>
             </div>
 
             {currentImg && (
-              <div className="p-3.5 rounded-2xl bg-[#f8f4e3] dark:bg-[#252e1f] border border-[#e6dfcb] dark:border-[#323d2b] flex items-center gap-4">
-                <div className="relative h-20 w-20 rounded-xl overflow-hidden border border-[#e6dfcb] dark:border-[#323d2b] bg-white dark:bg-[#131710] shrink-0">
+              <div className="p-3.5 rounded-2xl bg-[#f5f2e9] dark:bg-[#1f261c] border border-[#e6e1d4] dark:border-[#2c3428] flex items-center gap-4">
+                <div className="relative h-20 w-20 rounded-xl overflow-hidden border border-[#e6e1d4] dark:border-[#2c3428] bg-white dark:bg-[#0f130e] shrink-0">
                   <Image
                     src={currentImg}
                     alt="Current Product Image"
@@ -224,8 +224,8 @@ export function EditMerchForm({ product }: EditMerchFormProps) {
                   />
                 </div>
                 <div className="text-xs space-y-0.5">
-                  <strong className="block text-[#2c3324] dark:text-[#fefcf1] font-bold">Current Active Photo</strong>
-                  <p className="text-[#707666] dark:text-[#a3ab98]">
+                  <strong className="block text-[#2c3324] dark:text-[#fefcf1] font-semibold">Current Active Photo</strong>
+                  <p className="text-[#555b4e] dark:text-[#a3ab98]">
                     To replace this photo, select a new image file below. If left empty, the current image will be retained.
                   </p>
                 </div>
@@ -242,9 +242,9 @@ export function EditMerchForm({ product }: EditMerchFormProps) {
 
           {/* SECTION 3: DESCRIPTION */}
           <div className="space-y-4 pt-2">
-            <div className="flex items-center gap-2 pb-2 border-b border-[#e6dfcb]/60 dark:border-[#323d2b]/60">
+            <div className="flex items-center gap-2 pb-2 border-b border-[#e6e1d4]/60 dark:border-[#2c3428]/60">
               <FileText className="h-4 w-4 text-[#e0a861]" />
-              <h3 className="text-sm font-bold uppercase tracking-wider text-[#2c3324] dark:text-[#fefcf1]">
+              <h3 className="text-sm font-semibold text-[#2c3324] dark:text-[#fefcf1]">
                 3. Description & Material Specifications
               </h3>
             </div>
@@ -259,7 +259,7 @@ export function EditMerchForm({ product }: EditMerchFormProps) {
                 rows={5}
                 error={state?.fieldErrors?.description?.[0]}
               />
-              <p className="text-[11px] text-[#707666] dark:text-[#a3ab98]">
+              <p className="text-xs text-[#555b4e] dark:text-[#a3ab98]">
                 Markdown is supported: use <strong>- bullet</strong> for lists, <strong>**bold**</strong> for emphasis.
               </p>
             </div>
@@ -267,9 +267,9 @@ export function EditMerchForm({ product }: EditMerchFormProps) {
 
           {/* SECTION 4: SIZES */}
           <div className="space-y-4 pt-2">
-            <div className="flex items-center gap-2 pb-2 border-b border-[#e6dfcb]/60 dark:border-[#323d2b]/60">
+            <div className="flex items-center gap-2 pb-2 border-b border-[#e6e1d4]/60 dark:border-[#2c3428]/60">
               <Package className="h-4 w-4 text-[#e0a861]" />
-              <h3 className="text-sm font-bold uppercase tracking-wider text-[#2c3324] dark:text-[#fefcf1]">
+              <h3 className="text-sm font-semibold text-[#2c3324] dark:text-[#fefcf1]">
                 4. Available Manufactured Sizes
               </h3>
             </div>
@@ -279,9 +279,9 @@ export function EditMerchForm({ product }: EditMerchFormProps) {
 
           {/* SECTION 5: INVENTORY & VISIBILITY */}
           <div className="space-y-4 pt-2">
-            <div className="flex items-center gap-2 pb-2 border-b border-[#e6dfcb]/60 dark:border-[#323d2b]/60">
+            <div className="flex items-center gap-2 pb-2 border-b border-[#e6e1d4]/60 dark:border-[#2c3428]/60">
               <Info className="h-4 w-4 text-[#e0a861]" />
-              <h3 className="text-sm font-bold uppercase tracking-wider text-[#2c3324] dark:text-[#fefcf1]">
+              <h3 className="text-sm font-semibold text-[#2c3324] dark:text-[#fefcf1]">
                 5. Stock & Store Visibility
               </h3>
             </div>
@@ -297,18 +297,18 @@ export function EditMerchForm({ product }: EditMerchFormProps) {
                 required
                 error={state?.fieldErrors?.stockQuantity?.[0]}
               />
-              <p className="text-[11px] text-[#707666] dark:text-[#a3ab98]">
+              <p className="text-xs text-[#555b4e] dark:text-[#a3ab98]">
                 Track physical inventory count. If Pre-Order mode is checked, buyers can still purchase when count reaches 0.
               </p>
             </div>
 
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-              <div className="p-4 rounded-2xl bg-[#f8f4e3] dark:bg-[#252e1f] border border-[#e6dfcb] dark:border-[#323d2b] flex items-center justify-between">
+              <div className="p-4 rounded-2xl bg-[#f5f2e9] dark:bg-[#1f261c] border border-[#e6e1d4] dark:border-[#2c3428] flex items-center justify-between">
                 <div className="space-y-0.5">
-                  <strong className="block text-xs font-bold text-[#2c3324] dark:text-[#fefcf1]">
+                  <strong className="block text-xs font-semibold text-[#2c3324] dark:text-[#fefcf1]">
                     Display in Public Store
                   </strong>
-                  <span className="text-[11px] text-[#707666] dark:text-[#a3ab98] block">
+                  <span className="text-xs text-[#555b4e] dark:text-[#a3ab98] block">
                     Make this product available for member ordering.
                   </span>
                 </div>
@@ -316,16 +316,16 @@ export function EditMerchForm({ product }: EditMerchFormProps) {
                   type="checkbox"
                   name="isAvailable"
                   defaultChecked={product.isAvailable}
-                  className="h-5 w-5 rounded-lg border-[#e6dfcb] dark:border-[#323d2b] text-[#2c3324] dark:text-[#e0a861] focus:ring-[#e0a861] cursor-pointer"
+                  className="h-5 w-5 rounded-lg border-[#e6e1d4] dark:border-[#2c3428] text-[#2c3324] dark:text-[#e0a861] focus:ring-[#e0a861] cursor-pointer"
                 />
               </div>
 
-              <div className="p-4 rounded-2xl bg-[#f8f4e3] dark:bg-[#252e1f] border border-[#e6dfcb] dark:border-[#323d2b] flex items-center justify-between">
+              <div className="p-4 rounded-2xl bg-[#f5f2e9] dark:bg-[#1f261c] border border-[#e6e1d4] dark:border-[#2c3428] flex items-center justify-between">
                 <div className="space-y-0.5">
-                  <strong className="block text-xs font-bold text-[#2c3324] dark:text-[#fefcf1]">
+                  <strong className="block text-xs font-semibold text-[#2c3324] dark:text-[#fefcf1]">
                     Pre-Order Batch Mode
                   </strong>
-                  <span className="text-[11px] text-[#707666] dark:text-[#a3ab98] block">
+                  <span className="text-xs text-[#555b4e] dark:text-[#a3ab98] block">
                     Product is printed on-demand for camp.
                   </span>
                 </div>
@@ -333,7 +333,7 @@ export function EditMerchForm({ product }: EditMerchFormProps) {
                   type="checkbox"
                   name="isPreorder"
                   defaultChecked={product.isPreorder}
-                  className="h-5 w-5 rounded-lg border-[#e6dfcb] dark:border-[#323d2b] text-[#2c3324] dark:text-[#e0a861] focus:ring-[#e0a861] cursor-pointer"
+                  className="h-5 w-5 rounded-lg border-[#e6e1d4] dark:border-[#2c3428] text-[#2c3324] dark:text-[#e0a861] focus:ring-[#e0a861] cursor-pointer"
                 />
               </div>
             </div>
@@ -341,7 +341,7 @@ export function EditMerchForm({ product }: EditMerchFormProps) {
         </CardContent>
 
         {/* Form Action Footer */}
-        <CardFooter className="flex items-center justify-between gap-4 border-t border-[#e6dfcb] dark:border-[#323d2b] bg-[#f8f4e3]/40 dark:bg-[#252e1f]/40 p-6 sm:p-8">
+        <CardFooter className="flex items-center justify-between gap-4 border-t border-[#e6e1d4] dark:border-[#2c3428] bg-[#f5f2e9]/40 dark:bg-[#1f261c]/40 p-6 sm:p-8">
           <Link href="/admin/merch">
             <Button type="button" variant="outline" size="md" className="rounded-xl px-5">
               <span>Cancel</span>
@@ -353,7 +353,7 @@ export function EditMerchForm({ product }: EditMerchFormProps) {
             variant="primary"
             size="md"
             isLoading={isPending}
-            className="gap-2 rounded-xl px-7 shadow-md font-bold text-sm"
+            className="gap-2 rounded-xl px-7 shadow-md font-semibold text-sm"
           >
             <Save className="h-4 w-4" />
             <span>Save Product Changes</span>

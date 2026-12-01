@@ -43,14 +43,14 @@ export function ProductImageShowcase({
   return (
     <div className="space-y-4">
       {/* Main 3D Interactive Card Showcase */}
-      <InteractiveCard className="relative aspect-square w-full rounded-[2.5rem] bg-[#f8f4e3] dark:bg-[#1b2117] border border-[#e6dfcb] dark:border-[#323d2b] overflow-hidden shadow-2xl group">
+      <InteractiveCard className="relative aspect-square w-full rounded-[2.5rem] bg-[#f5f2e9] dark:bg-[#161b15] border border-[#e6e1d4] dark:border-[#2c3428] overflow-hidden shadow-2xl group">
         {/* Atmospheric Glow */}
         <div className="absolute inset-0 bg-[radial-gradient(circle_at_center,rgba(224,168,97,0.18),transparent_70%)] pointer-events-none" />
 
         {/* Floating Pre-Order Status Badge (if active) */}
         {isPreorder && (
           <div className="absolute top-6 left-6 z-20">
-            <span className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs font-bold uppercase tracking-wider bg-[#fbf1e2] dark:bg-[#2b2315] text-[#9a6423] dark:text-[#f0be7c] border border-[#e0a861]/40 shadow-md backdrop-blur-md">
+            <span className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs font-semibold bg-[#f3eddf] dark:bg-[#262015] text-[#775a26] dark:text-[#e2c08d] border border-[#e0a861]/40 shadow-md backdrop-blur-md">
               <span className="h-2 w-2 rounded-full bg-[#e0a861] animate-ping" />
               <span>Pre-Order Batch</span>
             </span>
@@ -86,10 +86,10 @@ export function ProductImageShowcase({
                 key={idx}
                 type="button"
                 onClick={() => setSelectedImageIndex(idx)}
-                className={`relative h-20 w-20 rounded-2xl overflow-hidden border-2 transition-all shrink-0 bg-[#f8f4e3] dark:bg-[#1b2117] p-2 ${
+                className={`relative h-20 w-20 rounded-2xl overflow-hidden border-2 transition-all shrink-0 bg-[#f5f2e9] dark:bg-[#161b15] p-2 ${
                   isSelected
                     ? 'border-[#e0a861] ring-2 ring-[#e0a861]/40 scale-105 shadow-md'
-                    : 'border-[#e6dfcb] dark:border-[#323d2b] opacity-70 hover:opacity-100'
+                    : 'border-[#e6e1d4] dark:border-[#2c3428] opacity-70 hover:opacity-100'
                 }`}
               >
                 <Image

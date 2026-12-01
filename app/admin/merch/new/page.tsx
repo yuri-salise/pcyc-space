@@ -67,30 +67,30 @@ export default function NewMerchProductPage() {
       <div className="flex items-center justify-between">
         <Link
           href="/admin/merch"
-          className="inline-flex items-center gap-1.5 text-xs text-[#505748] dark:text-[#a3ab98] hover:text-[#2c3324] dark:hover:text-[#fefcf1] font-semibold transition-colors"
+          className="inline-flex items-center gap-1.5 text-xs text-[#4a5143] dark:text-[#a3ab98] hover:text-[#2c3324] dark:hover:text-[#fefcf1] font-semibold transition-colors"
         >
           <ArrowLeft className="h-4 w-4" />
           <span>Back to Merch Inventory</span>
         </Link>
 
-        <span className="text-xs px-3 py-1 rounded-full font-bold uppercase tracking-wider bg-[#e0a861]/15 text-[#9a6423] dark:text-[#f0be7c] border border-[#e0a861]/30">
+        <span className="text-xs px-3 py-1 rounded-full font-semibold bg-[#e0a861]/15 text-[#775a26] dark:text-[#e2c08d] border border-[#e0a861]/30">
           PCYC Store CMS
         </span>
       </div>
 
-      <Card className="shadow-xl rounded-3xl border border-[#e6dfcb] dark:border-[#323d2b] overflow-hidden bg-white dark:bg-[#1b2117]">
+      <Card className="shadow-xl rounded-3xl border border-[#e6e1d4] dark:border-[#2c3428] overflow-hidden bg-white dark:bg-[#161b15]">
         <form action={formAction}>
           {/* Header Banner */}
-          <CardHeader className="border-b border-[#e6dfcb] dark:border-[#323d2b] bg-[#f8f4e3]/60 dark:bg-[#252e1f]/60 p-6 sm:p-8">
+          <CardHeader className="border-b border-[#e6e1d4] dark:border-[#2c3428] bg-[#f5f2e9]/60 dark:bg-[#1f261c]/60 p-6 sm:p-8">
             <div className="flex items-center gap-3">
               <div className="h-10 w-10 rounded-2xl bg-[#2c3324] text-[#e0a861] flex items-center justify-center shadow-xs">
                 <ShoppingBag className="h-5 w-5" />
               </div>
               <div>
-                <CardTitle className="font-serif text-2xl sm:text-3xl font-bold text-[#2c3324] dark:text-[#fefcf1]">
+                <CardTitle className="text-2xl sm:text-3xl font-semibold text-[#2c3324] dark:text-[#fefcf1]">
                   Add New Merchandise Item
                 </CardTitle>
-                <CardDescription className="text-xs sm:text-sm text-[#707666] dark:text-[#a3ab98] mt-1">
+                <CardDescription className="text-xs sm:text-sm text-[#555b4e] dark:text-[#a3ab98] mt-1">
                   List official apparel, stickers, drinkware, or tote bags to support PCYC camp travel subsidies.
                 </CardDescription>
               </div>
@@ -103,7 +103,7 @@ export default function NewMerchProductPage() {
               <div className="p-4 rounded-2xl bg-[#fdf2f2] dark:bg-[#2d1815] border border-[#f5c6cb] dark:border-[#4d201b] text-[#c0392b] dark:text-[#ef5350] text-xs sm:text-sm flex items-start gap-3 animate-shake">
                 <AlertCircle className="h-5 w-5 shrink-0 mt-0.5" />
                 <div className="space-y-0.5">
-                  <strong className="block font-bold">Incomplete Product Form</strong>
+                  <strong className="block font-semibold">Incomplete Product Form</strong>
                   <span>{state.error}</span>
                 </div>
               </div>
@@ -111,9 +111,9 @@ export default function NewMerchProductPage() {
 
             {/* SECTION 1: PRODUCT BASICS */}
             <div className="space-y-4 pt-2">
-              <div className="flex items-center gap-2 pb-2 border-b border-[#e6dfcb]/60 dark:border-[#323d2b]/60">
+              <div className="flex items-center gap-2 pb-2 border-b border-[#e6e1d4]/60 dark:border-[#2c3428]/60">
                 <Tag className="h-4 w-4 text-[#e0a861]" />
-                <h3 className="text-sm font-bold uppercase tracking-wider text-[#2c3324] dark:text-[#fefcf1]">
+                <h3 className="text-sm font-semibold text-[#2c3324] dark:text-[#fefcf1]">
                   1. Product Information
                 </h3>
               </div>
@@ -129,21 +129,21 @@ export default function NewMerchProductPage() {
                     required
                     error={state?.fieldErrors?.name?.[0]}
                   />
-                  <p className="text-[11px] text-[#707666] dark:text-[#a3ab98]">
+                  <p className="text-xs text-[#555b4e] dark:text-[#a3ab98]">
                     Displayed on the storefront and receipt invoices.
                   </p>
                 </div>
 
                 <div className="space-y-1">
                   <div className="flex items-center justify-between">
-                    <label className="block text-xs font-semibold text-[#2c3324] dark:text-[#fefcf1] uppercase tracking-wider">
+                    <label className="block text-xs font-semibold text-[#2c3324] dark:text-[#fefcf1]">
                       URL Permanent Slug <span className="text-[#c0392b]">*</span>
                     </label>
                     {isManuallyEdited && (
                       <button
                         type="button"
                         onClick={handleRegenerateSlug}
-                        className="inline-flex items-center gap-1 text-[11px] text-[#9a6423] dark:text-[#f0be7c] hover:underline font-bold"
+                        className="inline-flex items-center gap-1 text-xs text-[#775a26] dark:text-[#e2c08d] hover:underline font-semibold"
                       >
                         <Wand2 className="h-3 w-3" />
                         <span>Auto-sync with Name</span>
@@ -158,8 +158,8 @@ export default function NewMerchProductPage() {
                     required
                     error={state?.fieldErrors?.slug?.[0]}
                   />
-                  <p className="text-[11px] text-[#707666] dark:text-[#a3ab98] truncate">
-                    Link: <span className="font-mono text-[#9a6423] dark:text-[#f0be7c]">/merch/{slug || '...'}</span>
+                  <p className="text-xs text-[#555b4e] dark:text-[#a3ab98] truncate">
+                    Link: <span className="tabular-nums text-[#775a26] dark:text-[#e2c08d]">/merch/{slug || '...'}</span>
                   </p>
                 </div>
               </div>
@@ -178,7 +178,7 @@ export default function NewMerchProductPage() {
                       { value: 'Drinkware', label: '🥤 Drinkware & Flasks' },
                     ]}
                   />
-                  <p className="text-[11px] text-[#707666] dark:text-[#a3ab98]">
+                  <p className="text-xs text-[#555b4e] dark:text-[#a3ab98]">
                     Organizes products into catalog filters.
                   </p>
                 </div>
@@ -195,7 +195,7 @@ export default function NewMerchProductPage() {
                     required
                     error={state?.fieldErrors?.price?.[0]}
                   />
-                  <p className="text-[11px] text-[#707666] dark:text-[#a3ab98]">
+                  <p className="text-xs text-[#555b4e] dark:text-[#a3ab98]">
                     Unit price paid through the configured payment method (100% proceeds fund youth ministry).
                   </p>
                 </div>
@@ -204,9 +204,9 @@ export default function NewMerchProductPage() {
 
             {/* SECTION 2: PRODUCT PHOTO */}
             <div className="space-y-4 pt-2">
-              <div className="flex items-center gap-2 pb-2 border-b border-[#e6dfcb]/60 dark:border-[#323d2b]/60">
+              <div className="flex items-center gap-2 pb-2 border-b border-[#e6e1d4]/60 dark:border-[#2c3428]/60">
                 <Sparkles className="h-4 w-4 text-[#e0a861]" />
-                <h3 className="text-sm font-bold uppercase tracking-wider text-[#2c3324] dark:text-[#fefcf1]">
+                <h3 className="text-sm font-semibold text-[#2c3324] dark:text-[#fefcf1]">
                   2. Product Photography
                 </h3>
               </div>
@@ -221,9 +221,9 @@ export default function NewMerchProductPage() {
 
             {/* SECTION 3: DESCRIPTION */}
             <div className="space-y-4 pt-2">
-              <div className="flex items-center gap-2 pb-2 border-b border-[#e6dfcb]/60 dark:border-[#323d2b]/60">
+              <div className="flex items-center gap-2 pb-2 border-b border-[#e6e1d4]/60 dark:border-[#2c3428]/60">
                 <FileText className="h-4 w-4 text-[#e0a861]" />
-                <h3 className="text-sm font-bold uppercase tracking-wider text-[#2c3324] dark:text-[#fefcf1]">
+                <h3 className="text-sm font-semibold text-[#2c3324] dark:text-[#fefcf1]">
                   3. Description & Material Specifications
                 </h3>
               </div>
@@ -239,7 +239,7 @@ export default function NewMerchProductPage() {
                   rows={5}
                   error={state?.fieldErrors?.description?.[0]}
                 />
-                <p className="text-[11px] text-[#707666] dark:text-[#a3ab98]">
+                <p className="text-xs text-[#555b4e] dark:text-[#a3ab98]">
                   Markdown is supported: use <strong>- bullet</strong> for lists, <strong>**bold**</strong> for emphasis.
                 </p>
               </div>
@@ -247,9 +247,9 @@ export default function NewMerchProductPage() {
 
             {/* SECTION 4: SIZES */}
             <div className="space-y-4 pt-2">
-              <div className="flex items-center gap-2 pb-2 border-b border-[#e6dfcb]/60 dark:border-[#323d2b]/60">
+              <div className="flex items-center gap-2 pb-2 border-b border-[#e6e1d4]/60 dark:border-[#2c3428]/60">
                 <Package className="h-4 w-4 text-[#e0a861]" />
-                <h3 className="text-sm font-bold uppercase tracking-wider text-[#2c3324] dark:text-[#fefcf1]">
+                <h3 className="text-sm font-semibold text-[#2c3324] dark:text-[#fefcf1]">
                   4. Available Manufactured Sizes
                 </h3>
               </div>
@@ -259,9 +259,9 @@ export default function NewMerchProductPage() {
 
             {/* SECTION 5: INVENTORY & VISIBILITY */}
             <div className="space-y-4 pt-2">
-              <div className="flex items-center gap-2 pb-2 border-b border-[#e6dfcb]/60 dark:border-[#323d2b]/60">
+              <div className="flex items-center gap-2 pb-2 border-b border-[#e6e1d4]/60 dark:border-[#2c3428]/60">
                 <Info className="h-4 w-4 text-[#e0a861]" />
-                <h3 className="text-sm font-bold uppercase tracking-wider text-[#2c3324] dark:text-[#fefcf1]">
+                <h3 className="text-sm font-semibold text-[#2c3324] dark:text-[#fefcf1]">
                   5. Stock & Store Visibility
                 </h3>
               </div>
@@ -277,18 +277,18 @@ export default function NewMerchProductPage() {
                   required
                   error={state?.fieldErrors?.stockQuantity?.[0]}
                 />
-                <p className="text-[11px] text-[#707666] dark:text-[#a3ab98]">
+                <p className="text-xs text-[#555b4e] dark:text-[#a3ab98]">
                   Available inventory units. (If Pre-Order is enabled, members can still place orders when stock is 0).
                 </p>
               </div>
 
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                <div className="p-4 rounded-2xl bg-[#f8f4e3] dark:bg-[#252e1f] border border-[#e6dfcb] dark:border-[#323d2b] flex items-center justify-between">
+                <div className="p-4 rounded-2xl bg-[#f5f2e9] dark:bg-[#1f261c] border border-[#e6e1d4] dark:border-[#2c3428] flex items-center justify-between">
                   <div className="space-y-0.5">
-                    <strong className="block text-xs font-bold text-[#2c3324] dark:text-[#fefcf1]">
+                    <strong className="block text-xs font-semibold text-[#2c3324] dark:text-[#fefcf1]">
                       Display in Public Store
                     </strong>
-                    <span className="text-[11px] text-[#707666] dark:text-[#a3ab98] block">
+                    <span className="text-xs text-[#555b4e] dark:text-[#a3ab98] block">
                       When ON, product is visible in the online catalog.
                     </span>
                   </div>
@@ -296,23 +296,23 @@ export default function NewMerchProductPage() {
                     type="checkbox"
                     name="isAvailable"
                     defaultChecked
-                    className="h-5 w-5 rounded-lg border-[#e6dfcb] dark:border-[#323d2b] text-[#2c3324] dark:text-[#e0a861] focus:ring-[#e0a861] cursor-pointer"
+                    className="h-5 w-5 rounded-lg border-[#e6e1d4] dark:border-[#2c3428] text-[#2c3324] dark:text-[#e0a861] focus:ring-[#e0a861] cursor-pointer"
                   />
                 </div>
 
-                <div className="p-4 rounded-2xl bg-[#f8f4e3] dark:bg-[#252e1f] border border-[#e6dfcb] dark:border-[#323d2b] flex items-center justify-between">
+                <div className="p-4 rounded-2xl bg-[#f5f2e9] dark:bg-[#1f261c] border border-[#e6e1d4] dark:border-[#2c3428] flex items-center justify-between">
                   <div className="space-y-0.5">
-                    <strong className="block text-xs font-bold text-[#2c3324] dark:text-[#fefcf1]">
+                    <strong className="block text-xs font-semibold text-[#2c3324] dark:text-[#fefcf1]">
                       Pre-Order Batch Mode
                     </strong>
-                    <span className="text-[11px] text-[#707666] dark:text-[#a3ab98] block">
+                    <span className="text-xs text-[#555b4e] dark:text-[#a3ab98] block">
                       Item is made-to-order for upcoming camp.
                     </span>
                   </div>
                   <input
                     type="checkbox"
                     name="isPreorder"
-                    className="h-5 w-5 rounded-lg border-[#e6dfcb] dark:border-[#323d2b] text-[#2c3324] dark:text-[#e0a861] focus:ring-[#e0a861] cursor-pointer"
+                    className="h-5 w-5 rounded-lg border-[#e6e1d4] dark:border-[#2c3428] text-[#2c3324] dark:text-[#e0a861] focus:ring-[#e0a861] cursor-pointer"
                   />
                 </div>
               </div>
@@ -320,7 +320,7 @@ export default function NewMerchProductPage() {
           </CardContent>
 
           {/* Form Action Footer */}
-          <CardFooter className="flex items-center justify-between gap-4 border-t border-[#e6dfcb] dark:border-[#323d2b] bg-[#f8f4e3]/40 dark:bg-[#252e1f]/40 p-6 sm:p-8">
+          <CardFooter className="flex items-center justify-between gap-4 border-t border-[#e6e1d4] dark:border-[#2c3428] bg-[#f5f2e9]/40 dark:bg-[#1f261c]/40 p-6 sm:p-8">
             <Link href="/admin/merch">
               <Button type="button" variant="outline" size="md" className="rounded-xl px-5">
                 <span>Cancel</span>
@@ -332,7 +332,7 @@ export default function NewMerchProductPage() {
               variant="primary"
               size="md"
               isLoading={isPending}
-              className="gap-2 rounded-xl px-7 shadow-md font-bold text-sm"
+              className="gap-2 rounded-xl px-7 shadow-md font-semibold text-sm"
             >
               <Sparkles className="h-4 w-4" />
               <span>Add to Inventory</span>

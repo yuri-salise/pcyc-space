@@ -1,5 +1,6 @@
 'use client';
 
+import { receiptHref } from '@/lib/receipts';
 import React, { useState } from 'react';
 import { useRouter } from 'next/navigation';
 import Image from 'next/image';
@@ -121,15 +122,15 @@ export function AttendeesClientView({ attendees, paymentPlatform }: AttendeesCli
   return (
     <div className="space-y-4">
       {/* Action Bar: Search and Filters */}
-      <div className="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3 bg-white dark:bg-[#1b2117] p-3 rounded-2xl border border-[#e6dfcb] dark:border-[#323d2b] shadow-2xs">
-        <div className="flex items-center gap-1.5 p-1 bg-[#f8f4e3] dark:bg-[#252e1f] rounded-xl overflow-x-auto">
+      <div className="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3 bg-white dark:bg-[#161b15] p-3 rounded-2xl border border-[#e6e1d4] dark:border-[#2c3428] shadow-2xs">
+        <div className="flex items-center gap-1.5 p-1 bg-[#f5f2e9] dark:bg-[#1f261c] rounded-xl overflow-x-auto">
           <button
             type="button"
             onClick={() => handleTabChange('ALL')}
-            className={`px-3.5 py-1.5 rounded-lg text-xs font-bold transition-all whitespace-nowrap ${
+            className={`px-3.5 py-1.5 rounded-lg text-xs font-semibold transition-all whitespace-nowrap ${
               filterTab === 'ALL'
-                ? 'bg-[#2c3324] dark:bg-[#e0a861] text-white dark:text-[#1b2117] shadow-xs'
-                : 'text-[#505748] dark:text-[#a3ab98] hover:text-[#2c3324] dark:hover:text-[#fefcf1] hover:bg-[#e6dfcb]/50 dark:hover:bg-[#323d2b]'
+                ? 'bg-[#2c3324] dark:bg-[#e0a861] text-white dark:text-[#161b15] shadow-xs'
+                : 'text-[#4a5143] dark:text-[#a3ab98] hover:text-[#2c3324] dark:hover:text-[#fefcf1] hover:bg-[#e6e1d4]/50 dark:hover:bg-[#2c3428]'
             }`}
           >
             All ({totalCount})
@@ -137,10 +138,10 @@ export function AttendeesClientView({ attendees, paymentPlatform }: AttendeesCli
           <button
             type="button"
             onClick={() => handleTabChange('CONFIRMED')}
-            className={`px-3.5 py-1.5 rounded-lg text-xs font-bold transition-all whitespace-nowrap ${
+            className={`px-3.5 py-1.5 rounded-lg text-xs font-semibold transition-all whitespace-nowrap ${
               filterTab === 'CONFIRMED'
-                ? 'bg-[#2c3324] dark:bg-[#e0a861] text-white dark:text-[#1b2117] shadow-xs'
-                : 'text-[#505748] dark:text-[#a3ab98] hover:text-[#2c3324] dark:hover:text-[#fefcf1] hover:bg-[#e6dfcb]/50 dark:hover:bg-[#323d2b]'
+                ? 'bg-[#2c3324] dark:bg-[#e0a861] text-white dark:text-[#161b15] shadow-xs'
+                : 'text-[#4a5143] dark:text-[#a3ab98] hover:text-[#2c3324] dark:hover:text-[#fefcf1] hover:bg-[#e6e1d4]/50 dark:hover:bg-[#2c3428]'
             }`}
           >
             Confirmed ({confirmedCount})
@@ -148,10 +149,10 @@ export function AttendeesClientView({ attendees, paymentPlatform }: AttendeesCli
           <button
             type="button"
             onClick={() => handleTabChange('QUEUED')}
-            className={`px-3.5 py-1.5 rounded-lg text-xs font-bold transition-all whitespace-nowrap ${
+            className={`px-3.5 py-1.5 rounded-lg text-xs font-semibold transition-all whitespace-nowrap ${
               filterTab === 'QUEUED'
-                ? 'bg-[#2c3324] dark:bg-[#e0a861] text-white dark:text-[#1b2117] shadow-xs'
-                : 'text-[#505748] dark:text-[#a3ab98] hover:text-[#2c3324] dark:hover:text-[#fefcf1] hover:bg-[#e6dfcb]/50 dark:hover:bg-[#323d2b]'
+                ? 'bg-[#2c3324] dark:bg-[#e0a861] text-white dark:text-[#161b15] shadow-xs'
+                : 'text-[#4a5143] dark:text-[#a3ab98] hover:text-[#2c3324] dark:hover:text-[#fefcf1] hover:bg-[#e6e1d4]/50 dark:hover:bg-[#2c3428]'
             }`}
           >
             Review Queue ({queuedCount})
@@ -159,10 +160,10 @@ export function AttendeesClientView({ attendees, paymentPlatform }: AttendeesCli
           <button
             type="button"
             onClick={() => handleTabChange('VENUE')}
-            className={`px-3.5 py-1.5 rounded-lg text-xs font-bold transition-all whitespace-nowrap ${
+            className={`px-3.5 py-1.5 rounded-lg text-xs font-semibold transition-all whitespace-nowrap ${
               filterTab === 'VENUE'
-                ? 'bg-[#2c3324] dark:bg-[#e0a861] text-white dark:text-[#1b2117] shadow-xs'
-                : 'text-[#505748] dark:text-[#a3ab98] hover:text-[#2c3324] dark:hover:text-[#fefcf1] hover:bg-[#e6dfcb]/50 dark:hover:bg-[#323d2b]'
+                ? 'bg-[#2c3324] dark:bg-[#e0a861] text-white dark:text-[#161b15] shadow-xs'
+                : 'text-[#4a5143] dark:text-[#a3ab98] hover:text-[#2c3324] dark:hover:text-[#fefcf1] hover:bg-[#e6e1d4]/50 dark:hover:bg-[#2c3428]'
             }`}
           >
             Pay at Venue ({venueCount})
@@ -171,13 +172,13 @@ export function AttendeesClientView({ attendees, paymentPlatform }: AttendeesCli
 
         <div className="flex items-center gap-2">
           <div className="relative flex-1 sm:w-60">
-            <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-3.5 w-3.5 text-[#707666] dark:text-[#a3ab98]" />
+            <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-3.5 w-3.5 text-[#555b4e] dark:text-[#a3ab98]" />
             <input
               type="text"
               placeholder="Search attendees..."
               value={searchQuery}
               onChange={(e) => handleSearchChange(e.target.value)}
-              className="w-full pl-9 pr-3 py-1.5 text-xs rounded-xl border border-[#e6dfcb] dark:border-[#323d2b] bg-[#f8f4e3]/50 dark:bg-[#131710] focus:bg-white dark:focus:bg-[#1b2117] dark:text-[#fefcf1] focus:outline-none focus:ring-1 focus:ring-[#2c3324] dark:focus:ring-[#e0a861]"
+              className="w-full pl-9 pr-3 py-1.5 text-xs rounded-xl border border-[#e6e1d4] dark:border-[#2c3428] bg-[#f5f2e9]/50 dark:bg-[#0f130e] focus:bg-white dark:focus:bg-[#161b15] dark:text-[#fefcf1] focus:outline-none focus:ring-1 focus:ring-[#2c3324] dark:focus:ring-[#e0a861]"
             />
           </div>
 
@@ -207,13 +208,13 @@ export function AttendeesClientView({ attendees, paymentPlatform }: AttendeesCli
               <p className="text-sm font-semibold text-[#2c3324] dark:text-[#fefcf1]">
                 {searchQuery ? 'No attendees match your search' : 'No attendees in this category'}
               </p>
-              <p className="text-xs text-[#707666] dark:text-[#a3ab98]">
+              <p className="text-xs text-[#555b4e] dark:text-[#a3ab98]">
                 {searchQuery ? 'Try clearing or modifying your search keyword.' : 'Registrations will appear here.'}
               </p>
             </div>
           ) : (
             <div className="space-y-4">
-              <div className="divide-y divide-[#e6dfcb] dark:divide-[#323d2b]">
+              <div className="divide-y divide-[#e6e1d4] dark:divide-[#2c3428]">
                 {paginatedAttendees.map(({ registration: reg, profile }) => {
                   const isOnlinePayment = reg.paymentOption !== 'VENUE_DESK' && reg.paymentOption !== 'FREE';
                   const isVenue = reg.paymentOption === 'VENUE_DESK';
@@ -222,12 +223,12 @@ export function AttendeesClientView({ attendees, paymentPlatform }: AttendeesCli
                   return (
                     <div
                       key={reg.id}
-                      className="py-4 flex flex-col md:flex-row items-start md:items-center justify-between gap-4 hover:bg-[#f8f4e3]/40 dark:hover:bg-[#252e1f]/40 transition-colors px-2 rounded-xl"
+                      className="py-4 flex flex-col md:flex-row items-start md:items-center justify-between gap-4 hover:bg-[#f5f2e9]/40 dark:hover:bg-[#1f261c]/40 transition-colors px-2 rounded-xl"
                     >
                       {/* Member Info */}
                       <div className="space-y-1 min-w-0 flex-1">
                         <div className="flex flex-wrap items-center gap-2">
-                          <span className="font-serif font-bold text-base text-[#2c3324] dark:text-[#fefcf1]">
+                          <span className="font-semibold text-base text-[#2c3324] dark:text-[#fefcf1]">
                             {profile.firstName} {profile.lastName}
                           </span>
                           <Badge
@@ -254,12 +255,12 @@ export function AttendeesClientView({ attendees, paymentPlatform }: AttendeesCli
                           </Badge>
                         </div>
 
-                        <div className="flex flex-wrap items-center gap-3 text-xs text-[#707666] dark:text-[#a3ab98]">
+                        <div className="flex flex-wrap items-center gap-3 text-xs text-[#555b4e] dark:text-[#a3ab98]">
                           <span>{profile.email}</span>
                           {profile.phoneNumber && (
                             <>
                               <span>•</span>
-                              <span className="font-mono text-[#2c3324] dark:text-[#fefcf1] font-medium">{profile.phoneNumber}</span>
+                              <span className="tabular-nums text-[#2c3324] dark:text-[#fefcf1] font-medium">{profile.phoneNumber}</span>
                             </>
                           )}
                           <span>•</span>
@@ -269,7 +270,7 @@ export function AttendeesClientView({ attendees, paymentPlatform }: AttendeesCli
                         </div>
 
                         {reg.specialRequirements && (
-                          <p className="text-xs text-[#9a6423] dark:text-[#f0be7c] bg-[#f8f4e3] dark:bg-[#252e1f] p-2 rounded-lg border border-[#e6dfcb] dark:border-[#323d2b] mt-1 max-w-2xl">
+                          <p className="text-xs text-[#775a26] dark:text-[#e2c08d] bg-[#f5f2e9] dark:bg-[#1f261c] p-2 rounded-lg border border-[#e6e1d4] dark:border-[#2c3428] mt-1 max-w-2xl">
                             <strong>Special Notes:</strong> {reg.specialRequirements}
                           </p>
                         )}
@@ -277,10 +278,10 @@ export function AttendeesClientView({ attendees, paymentPlatform }: AttendeesCli
 
                       {/* Payment Details & Receipt Link */}
                       <div className="flex flex-col sm:flex-row items-start sm:items-center gap-4 text-xs shrink-0 self-end md:self-center">
-                        <div className="p-3 rounded-xl bg-[#f8f4e3] dark:bg-[#252e1f] border border-[#e6dfcb] dark:border-[#323d2b] space-y-1">
-                          <div className="flex items-center gap-1.5 font-bold text-[#2c3324] dark:text-[#fefcf1]">
-                            {isOnlinePayment && <QrCode className="h-3.5 w-3.5 text-[#9a6423] dark:text-[#f0be7c]" />}
-                            {isVenue && <Building2 className="h-3.5 w-3.5 text-[#9a6423] dark:text-[#f0be7c]" />}
+                        <div className="p-3 rounded-xl bg-[#f5f2e9] dark:bg-[#1f261c] border border-[#e6e1d4] dark:border-[#2c3428] space-y-1">
+                          <div className="flex items-center gap-1.5 font-semibold text-[#2c3324] dark:text-[#fefcf1]">
+                            {isOnlinePayment && <QrCode className="h-3.5 w-3.5 text-[#775a26] dark:text-[#e2c08d]" />}
+                            {isVenue && <Building2 className="h-3.5 w-3.5 text-[#775a26] dark:text-[#e2c08d]" />}
                             <span>
                               {isFree
                                 ? 'Free Admission'
@@ -291,12 +292,12 @@ export function AttendeesClientView({ attendees, paymentPlatform }: AttendeesCli
                           </div>
 
                           {reg.referenceNumber && (
-                            <div className="text-[11px] text-[#707666] dark:text-[#a3ab98]">
-                              Ref #: <strong className="font-mono text-[#2c3324] dark:text-[#fefcf1]">{reg.referenceNumber}</strong>
+                            <div className="text-xs text-[#555b4e] dark:text-[#a3ab98]">
+                              Ref #: <strong className="tabular-nums text-[#2c3324] dark:text-[#fefcf1]">{reg.referenceNumber}</strong>
                             </div>
                           )}
                           {reg.paymentOption !== 'FREE' && reg.paymentStatus === 'PAID' && (
-                            <div className="text-[11px] font-bold text-[#2e7d32] dark:text-[#81c784]">
+                            <div className="text-xs font-semibold text-[#2e7d32] dark:text-[#81c784]">
                               Verified by admin
                             </div>
                           )}
@@ -304,21 +305,22 @@ export function AttendeesClientView({ attendees, paymentPlatform }: AttendeesCli
 
                         {reg.receiptImageUrl && (
                           <a
-                            href={reg.receiptImageUrl}
+                            href={receiptHref(reg.id)}
                             target="_blank"
                             rel="noopener noreferrer"
-                            className="flex items-center gap-2 p-2 rounded-xl bg-white dark:bg-[#1b2117] border border-[#e6dfcb] dark:border-[#323d2b] hover:border-[#e0a861] dark:hover:border-[#e0a861] transition-all shadow-xs group"
+                            className="flex items-center gap-2 p-2 rounded-xl bg-white dark:bg-[#161b15] border border-[#e6e1d4] dark:border-[#2c3428] hover:border-[#e0a861] dark:hover:border-[#e0a861] transition-all shadow-xs group"
                             title={`View Full ${paymentPlatform} Receipt`}
                           >
-                            <div className="relative h-12 w-12 rounded-lg overflow-hidden border border-[#e6dfcb] dark:border-[#323d2b] bg-[#f8f4e3] dark:bg-[#252e1f]">
+                            <div className="relative h-12 w-12 rounded-lg overflow-hidden border border-[#e6e1d4] dark:border-[#2c3428] bg-[#f5f2e9] dark:bg-[#1f261c]">
                               <Image
-                                src={reg.receiptImageUrl}
+                                src={receiptHref(reg.id)}
+                                unoptimized
                                 alt={`${paymentPlatform} Proof`}
                                 fill
                                 className="object-cover group-hover:scale-105 transition-transform"
                               />
                             </div>
-                            <span className="text-[11px] text-[#9a6423] dark:text-[#f0be7c] font-medium flex items-center gap-1">
+                            <span className="text-xs text-[#775a26] dark:text-[#e2c08d] font-medium flex items-center gap-1">
                               <span>Proof</span>
                               <ExternalLink className="h-3 w-3" />
                             </span>
@@ -331,7 +333,7 @@ export function AttendeesClientView({ attendees, paymentPlatform }: AttendeesCli
                               type="button"
                               disabled={confirmingId === reg.id}
                               onClick={() => handleConfirmPayment(reg.id, reg.eventId)}
-                              className="px-3 py-2 rounded-xl bg-[#2c3324] dark:bg-[#e0a861] text-white dark:text-[#1b2117] text-[11px] font-bold hover:opacity-90 disabled:opacity-50 transition-opacity"
+                              className="px-3 py-2 rounded-xl bg-[#2c3324] dark:bg-[#e0a861] text-white dark:text-[#161b15] text-xs font-semibold hover:opacity-90 disabled:opacity-50 transition-opacity"
                             >
                               {confirmingId === reg.id
                                 ? 'Reviewing...'
@@ -343,7 +345,7 @@ export function AttendeesClientView({ attendees, paymentPlatform }: AttendeesCli
                               type="button"
                               disabled={confirmingId === reg.id}
                               onClick={() => handleDeclinePayment(reg.id, reg.eventId)}
-                              className="px-3 py-2 rounded-xl border border-[#c0392b]/40 text-[#c0392b] dark:text-[#ef5350] text-[11px] font-bold hover:bg-[#fdf2f2] dark:hover:bg-[#2d1815] disabled:opacity-50 transition-colors"
+                              className="px-3 py-2 rounded-xl border border-[#c0392b]/40 text-[#c0392b] dark:text-[#ef5350] text-xs font-semibold hover:bg-[#fdf2f2] dark:hover:bg-[#2d1815] disabled:opacity-50 transition-colors"
                             >
                               Decline
                             </button>

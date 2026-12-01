@@ -102,8 +102,8 @@ export function AdminMerchList({ products }: AdminMerchListProps) {
   return (
     <div className="space-y-4">
       {/* Tabs & Search Filter Bar */}
-      <div className="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3 bg-white dark:bg-[#1b2117] p-2.5 rounded-2xl border border-[#e6dfcb] dark:border-[#323d2b] shadow-2xs">
-        <div className="flex items-center gap-1.5 p-1 bg-[#f8f4e3] dark:bg-[#252e1f] rounded-xl overflow-x-auto">
+      <div className="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3 bg-white dark:bg-[#161b15] p-2.5 rounded-2xl border border-[#e6e1d4] dark:border-[#2c3428] shadow-2xs">
+        <div className="flex items-center gap-1.5 p-1 bg-[#f5f2e9] dark:bg-[#1f261c] rounded-xl overflow-x-auto">
           {(
             [
               { key: 'ALL', label: `All (${totalCount})` },
@@ -117,10 +117,10 @@ export function AdminMerchList({ products }: AdminMerchListProps) {
               key={tab.key}
               type="button"
               onClick={() => handleTabChange(tab.key)}
-              className={`relative px-3.5 py-1.5 rounded-lg text-xs font-bold transition-colors whitespace-nowrap z-10 ${
+              className={`relative px-3.5 py-1.5 rounded-lg text-xs font-semibold transition-colors whitespace-nowrap z-10 ${
                 filterTab === tab.key
-                  ? 'text-white dark:text-[#1b2117]'
-                  : 'text-[#505748] dark:text-[#a3ab98] hover:text-[#2c3324] dark:hover:text-[#fefcf1]'
+                  ? 'text-white dark:text-[#161b15]'
+                  : 'text-[#4a5143] dark:text-[#a3ab98] hover:text-[#2c3324] dark:hover:text-[#fefcf1]'
               }`}
             >
               {filterTab === tab.key && (
@@ -138,14 +138,14 @@ export function AdminMerchList({ products }: AdminMerchListProps) {
         <div className="relative w-full sm:w-64">
           <MagnifyingGlass
             weight="bold"
-            className="absolute left-3 top-1/2 -translate-y-1/2 h-3.5 w-3.5 text-[#707666] dark:text-[#a3ab98]"
+            className="absolute left-3 top-1/2 -translate-y-1/2 h-3.5 w-3.5 text-[#555b4e] dark:text-[#a3ab98]"
           />
           <input
             type="text"
             placeholder="Search merchandise..."
             value={searchQuery}
             onChange={(e) => handleSearchChange(e.target.value)}
-            className="w-full pl-9 pr-3 py-1.5 text-xs rounded-xl border border-[#e6dfcb] dark:border-[#323d2b] bg-[#f8f4e3]/50 dark:bg-[#131710] focus:bg-white dark:focus:bg-[#1b2117] dark:text-[#fefcf1] focus:outline-none focus:ring-1 focus:ring-[#2c3324] dark:focus:ring-[#e0a861]"
+            className="w-full pl-9 pr-3 py-1.5 text-xs rounded-xl border border-[#e6e1d4] dark:border-[#2c3428] bg-[#f5f2e9]/50 dark:bg-[#0f130e] focus:bg-white dark:focus:bg-[#161b15] dark:text-[#fefcf1] focus:outline-none focus:ring-1 focus:ring-[#2c3324] dark:focus:ring-[#e0a861]"
           />
         </div>
       </div>
@@ -155,11 +155,11 @@ export function AdminMerchList({ products }: AdminMerchListProps) {
         <CardHeader className="pb-3">
           <div className="flex items-center justify-between">
             <div>
-              <CardTitle className="text-lg font-serif">
-                Merchandise Inventory ({filteredProducts.length})
+              <CardTitle className="text-lg">
+                Shop items ({filteredProducts.length})
               </CardTitle>
               <CardDescription>
-                Catalog and inventory management for apparel, accessories, and study materials.
+                Edit an item to change its price, photos, sizes or stock.
               </CardDescription>
             </div>
           </div>
@@ -171,13 +171,13 @@ export function AdminMerchList({ products }: AdminMerchListProps) {
               <p className="text-sm font-semibold text-[#2c3324] dark:text-[#fefcf1]">
                 {searchQuery ? 'No matching products found' : 'No items in this category'}
               </p>
-              <p className="text-xs text-[#707666] dark:text-[#a3ab98]">
+              <p className="text-xs text-[#555b4e] dark:text-[#a3ab98]">
                 {searchQuery ? 'Try adjusting your search terms.' : 'Add a new product to populate your catalog.'}
               </p>
             </div>
           ) : (
             <div className="space-y-4">
-              <div className="divide-y divide-[#e6dfcb] dark:divide-[#323d2b]">
+              <div className="divide-y divide-[#e6e1d4] dark:divide-[#2c3428]">
                 <AnimatePresence mode="popLayout">
                   {paginatedProducts.map((prod) => {
                     const img =
@@ -192,10 +192,10 @@ export function AdminMerchList({ products }: AdminMerchListProps) {
                         initial={{ opacity: 0, y: 8 }}
                         animate={{ opacity: 1, y: 0 }}
                         exit={{ opacity: 0, scale: 0.96 }}
-                        className="py-4 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 hover:bg-[#f8f4e3]/50 dark:hover:bg-[#252e1f]/50 transition-colors px-3 rounded-xl"
+                        className="py-4 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 hover:bg-[#f5f2e9]/50 dark:hover:bg-[#1f261c]/50 transition-colors px-3 rounded-xl"
                       >
                         <div className="flex items-center gap-4 min-w-0 flex-1">
-                          <div className="relative h-14 w-14 rounded-2xl bg-[#f8f4e3] dark:bg-[#252e1f] border border-[#e6dfcb] dark:border-[#323d2b] p-1 shrink-0 overflow-hidden flex items-center justify-center shadow-xs">
+                          <div className="relative h-14 w-14 rounded-2xl bg-[#f5f2e9] dark:bg-[#1f261c] border border-[#e6e1d4] dark:border-[#2c3428] p-1 shrink-0 overflow-hidden flex items-center justify-center shadow-xs">
                             <Image
                               src={img}
                               alt={prod.name}
@@ -206,7 +206,7 @@ export function AdminMerchList({ products }: AdminMerchListProps) {
 
                           <div className="space-y-1 min-w-0 flex-1">
                             <div className="flex flex-wrap items-center gap-2">
-                              <span className="font-serif font-bold text-base text-[#2c3324] dark:text-[#fefcf1] truncate">
+                              <span className="font-semibold text-base text-[#2c3324] dark:text-[#fefcf1] truncate">
                                 {prod.name}
                               </span>
                               <Badge variant="gold" size="sm">
@@ -222,12 +222,10 @@ export function AdminMerchList({ products }: AdminMerchListProps) {
                               </Badge>
                             </div>
 
-                            <div className="flex flex-wrap items-center gap-3 text-xs text-[#707666] dark:text-[#a3ab98]">
+                            <div className="flex flex-wrap items-center gap-3 text-xs text-[#555b4e] dark:text-[#a3ab98]">
                               <PriceTag price={prod.price} />
                               <span>•</span>
-                              <span>Stock: {prod.stockQuantity} units</span>
-                              <span>•</span>
-                              <span className="text-[#9a6423] dark:text-[#f0be7c] font-mono">/merch/{prod.slug}</span>
+                              <span>{prod.stockQuantity} left</span>
                             </div>
                           </div>
                         </div>
@@ -235,28 +233,31 @@ export function AdminMerchList({ products }: AdminMerchListProps) {
                         <div className="flex items-center gap-2 self-end sm:self-center">
                           <Link
                             href={`/admin/merch/${prod.id}/edit`}
-                            className="p-2 rounded-lg text-[#505748] dark:text-[#a3ab98] hover:bg-white dark:hover:bg-[#1b2117] hover:text-[#2c3324] dark:hover:text-[#fefcf1] border border-transparent hover:border-[#e6dfcb] dark:hover:border-[#323d2b] transition-all"
+                            className="inline-flex items-center gap-1.5 min-h-10 px-3 py-2 rounded-xl text-xs font-semibold cursor-pointer text-[#4a5143] dark:text-[#a3ab98] hover:bg-white dark:hover:bg-[#161b15] hover:text-[#2c3324] dark:hover:text-[#fefcf1] border border-transparent hover:border-[#e6e1d4] dark:hover:border-[#2c3428] transition-all"
                             title="Edit Merchandise Item"
                           >
-                            <PencilSimple weight="duotone" className="h-4 w-4" />
+                            <PencilSimple weight="duotone" className="h-4 w-4" aria-hidden />
+                            <span>Edit</span>
                           </Link>
 
                           <Link
                             href={`/merch/${prod.slug}`}
                             target="_blank"
-                            className="p-2 rounded-lg text-[#505748] dark:text-[#a3ab98] hover:bg-white dark:hover:bg-[#1b2117] hover:text-[#2c3324] dark:hover:text-[#fefcf1] border border-transparent hover:border-[#e6dfcb] dark:hover:border-[#323d2b] transition-all"
+                            className="inline-flex items-center gap-1.5 min-h-10 px-3 py-2 rounded-xl text-xs font-semibold cursor-pointer text-[#4a5143] dark:text-[#a3ab98] hover:bg-white dark:hover:bg-[#161b15] hover:text-[#2c3324] dark:hover:text-[#fefcf1] border border-transparent hover:border-[#e6e1d4] dark:hover:border-[#2c3428] transition-all"
                             title="Preview product page"
                           >
-                            <ArrowSquareOut weight="bold" className="h-4 w-4" />
+                            <ArrowSquareOut weight="bold" className="h-4 w-4" aria-hidden />
+                            <span>View</span>
                           </Link>
 
                           <button
                             type="button"
                             onClick={() => setDeleteProductTarget(prod)}
-                            className="p-2 rounded-lg text-[#c0392b] dark:text-[#ef5350] hover:bg-red-50 dark:hover:bg-red-950/30 border border-transparent hover:border-red-200 dark:hover:border-red-800 transition-all cursor-pointer"
+                            className="inline-flex items-center gap-1.5 min-h-10 px-3 py-2 rounded-xl text-xs font-semibold cursor-pointer text-[#c0392b] dark:text-[#ef5350] hover:bg-red-50 dark:hover:bg-red-950/30 border border-transparent hover:border-red-200 dark:hover:border-red-800 transition-all cursor-pointer"
                             title="Delete Product"
                           >
-                            <Trash weight="duotone" className="h-4 w-4" />
+                            <Trash weight="duotone" className="h-4 w-4" aria-hidden />
+                            <span>Delete</span>
                           </button>
                         </div>
                       </motion.div>
@@ -296,7 +297,7 @@ export function AdminMerchList({ products }: AdminMerchListProps) {
               animate={{ opacity: 1, scale: 1, y: 0 }}
               exit={{ opacity: 0, scale: 0.95, y: 10 }}
               transition={{ type: 'spring', damping: 25, stiffness: 350 }}
-              className="relative z-10 bg-[#fefcf1] dark:bg-[#1b2117] border-2 border-[#c0392b]/30 dark:border-[#c0392b]/50 rounded-3xl max-w-md w-full p-6 shadow-2xl space-y-5"
+              className="relative z-10 bg-[#fefcf1] dark:bg-[#161b15] border-2 border-[#c0392b]/30 dark:border-[#c0392b]/50 rounded-3xl max-w-md w-full p-6 shadow-2xl space-y-5"
             >
               <div className="flex items-start justify-between">
                 <div className="flex items-center gap-3">
@@ -304,10 +305,10 @@ export function AdminMerchList({ products }: AdminMerchListProps) {
                     <Warning weight="fill" className="h-6 w-6" />
                   </div>
                   <div>
-                    <h3 className="font-serif font-bold text-xl text-[#2c3324] dark:text-[#fefcf1]">
+                    <h3 className="font-semibold text-xl text-[#2c3324] dark:text-[#fefcf1]">
                       Remove Merchandise Item?
                     </h3>
-                    <p className="text-xs text-[#707666] dark:text-[#a3ab98]">
+                    <p className="text-xs text-[#555b4e] dark:text-[#a3ab98]">
                       Deletes unused items or archives items with orders
                     </p>
                   </div>
@@ -316,16 +317,16 @@ export function AdminMerchList({ products }: AdminMerchListProps) {
                   type="button"
                   disabled={isDeleting}
                   onClick={() => setDeleteProductTarget(null)}
-                  className="text-[#707666] dark:text-[#a3ab98] hover:text-[#2c3324] dark:hover:text-[#fefcf1] p-1.5 rounded-xl hover:bg-black/5 dark:hover:bg-white/5 transition-colors disabled:opacity-50"
+                  className="text-[#555b4e] dark:text-[#a3ab98] hover:text-[#2c3324] dark:hover:text-[#fefcf1] p-1.5 rounded-xl hover:bg-black/5 dark:hover:bg-white/5 transition-colors disabled:opacity-50"
                 >
                   <X weight="bold" className="h-5 w-5" />
                 </button>
               </div>
 
-              <div className="p-4 rounded-2xl bg-white dark:bg-[#252e1f] border border-[#e6dfcb] dark:border-[#323d2b] text-xs text-[#505748] dark:text-[#a3ab98] space-y-3">
+              <div className="p-4 rounded-2xl bg-white dark:bg-[#1f261c] border border-[#e6e1d4] dark:border-[#2c3428] text-xs text-[#4a5143] dark:text-[#a3ab98] space-y-3">
                 <p>
                   You are about to remove{' '}
-                  <strong className="text-[#2c3324] dark:text-[#fefcf1] font-bold">
+                  <strong className="text-[#2c3324] dark:text-[#fefcf1] font-semibold">
                     {deleteProductTarget.name}
                   </strong>
                   from the catalog.

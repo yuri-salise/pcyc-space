@@ -123,16 +123,16 @@ export function AboutEcclesiasDirectory({ ecclesias }: AboutEcclesiasDirectoryPr
   return (
     <div className="space-y-12">
       {/* Search & Dynamic Filter Controls */}
-      <div className="flex flex-col md:flex-row items-center justify-between gap-4 p-3 sm:p-4 rounded-3xl bg-white dark:bg-[#1b2117] border border-[#e6dfcb] dark:border-[#323d2b] shadow-sm">
+      <div className="flex flex-col md:flex-row items-center justify-between gap-4 p-3 sm:p-4 rounded-3xl bg-white dark:bg-[#161b15] border border-[#e6e1d4] dark:border-[#2c3428] shadow-sm">
         {/* Region Filter Tabs with spring sliding pill */}
-        <div className="flex flex-wrap items-center gap-1.5 p-1 bg-[#f8f4e3] dark:bg-[#131710] rounded-2xl w-full md:w-auto">
+        <div className="flex flex-wrap items-center gap-1.5 p-1 bg-[#f5f2e9] dark:bg-[#0f130e] rounded-2xl w-full md:w-auto">
           <button
             type="button"
             onClick={() => setSelectedRegion('ALL')}
             className={`relative px-4 py-2 rounded-xl text-xs font-semibold transition-colors duration-200 flex items-center gap-2 z-10 ${
               selectedRegion === 'ALL'
-                ? 'text-[#fefcf1] dark:text-[#131710]'
-                : 'text-[#505748] dark:text-[#a3ab98] hover:text-[#2c3324] dark:hover:text-[#fefcf1]'
+                ? 'text-[#fefcf1] dark:text-[#0f130e]'
+                : 'text-[#4a5143] dark:text-[#a3ab98] hover:text-[#2c3324] dark:hover:text-[#fefcf1]'
             }`}
           >
             {selectedRegion === 'ALL' && (
@@ -145,7 +145,7 @@ export function AboutEcclesiasDirectory({ ecclesias }: AboutEcclesiasDirectoryPr
             <Compass weight="duotone" className="h-4 w-4 shrink-0" />
             <span>All Regions</span>
             <span
-              className={`text-[10px] px-1.5 py-0.5 rounded-full font-bold transition-colors ${
+              className={`text-xs px-1.5 py-0.5 rounded-full font-semibold transition-colors ${
                 selectedRegion === 'ALL'
                   ? 'bg-white/20 dark:bg-black/20'
                   : 'bg-black/5 dark:bg-white/10'
@@ -162,8 +162,8 @@ export function AboutEcclesiasDirectory({ ecclesias }: AboutEcclesiasDirectoryPr
               onClick={() => setSelectedRegion(reg.key)}
               className={`relative px-4 py-2 rounded-xl text-xs font-semibold transition-colors duration-200 flex items-center gap-2 z-10 ${
                 selectedRegion === reg.key
-                  ? 'text-[#fefcf1] dark:text-[#131710]'
-                  : 'text-[#505748] dark:text-[#a3ab98] hover:text-[#2c3324] dark:hover:text-[#fefcf1]'
+                  ? 'text-[#fefcf1] dark:text-[#0f130e]'
+                  : 'text-[#4a5143] dark:text-[#a3ab98] hover:text-[#2c3324] dark:hover:text-[#fefcf1]'
               }`}
             >
               {selectedRegion === reg.key && (
@@ -175,7 +175,7 @@ export function AboutEcclesiasDirectory({ ecclesias }: AboutEcclesiasDirectoryPr
               )}
               <span>{reg.key}</span>
               <span
-                className={`text-[10px] px-1.5 py-0.5 rounded-full font-bold transition-colors ${
+                className={`text-xs px-1.5 py-0.5 rounded-full font-semibold transition-colors ${
                   selectedRegion === reg.key
                     ? 'bg-white/20 dark:bg-black/20'
                     : 'bg-black/5 dark:bg-white/10'
@@ -191,20 +191,20 @@ export function AboutEcclesiasDirectory({ ecclesias }: AboutEcclesiasDirectoryPr
         <div className="relative w-full md:w-80">
           <MagnifyingGlass
             weight="bold"
-            className="absolute left-3.5 top-1/2 -translate-y-1/2 h-4 w-4 text-[#707666] dark:text-[#a3ab98]"
+            className="absolute left-3.5 top-1/2 -translate-y-1/2 h-4 w-4 text-[#555b4e] dark:text-[#a3ab98]"
           />
           <input
             type="text"
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
             placeholder="Search city, name, or address..."
-            className="w-full pl-10 pr-9 py-2.5 text-xs bg-[#fefcf1] dark:bg-[#131710] border border-[#e6dfcb] dark:border-[#323d2b] rounded-2xl text-[#2c3324] dark:text-[#fefcf1] placeholder-[#707666] dark:placeholder-[#8a9180] focus:outline-none focus:border-[#e0a861] focus:ring-2 focus:ring-[#e0a861]/20 transition-all"
+            className="w-full pl-10 pr-9 py-2.5 text-xs bg-[#fefcf1] dark:bg-[#0f130e] border border-[#e6e1d4] dark:border-[#2c3428] rounded-2xl text-[#2c3324] dark:text-[#fefcf1] placeholder-[#555b4e] dark:placeholder-[#8a9180] focus:outline-none focus:border-[#e0a861] focus:ring-2 focus:ring-[#e0a861]/20 transition-all"
           />
           {searchQuery && (
             <button
               type="button"
               onClick={() => setSearchQuery('')}
-              className="absolute right-3 top-1/2 -translate-y-1/2 p-1 text-[#707666] dark:text-[#a3ab98] hover:text-[#2c3324] dark:hover:text-[#fefcf1] rounded-full hover:bg-black/5 dark:hover:bg-white/5 transition-colors"
+              className="absolute right-3 top-1/2 -translate-y-1/2 p-1 text-[#555b4e] dark:text-[#a3ab98] hover:text-[#2c3324] dark:hover:text-[#fefcf1] rounded-full hover:bg-black/5 dark:hover:bg-white/5 transition-colors"
               title="Clear Search"
             >
               <X weight="bold" className="h-3.5 w-3.5" />
@@ -218,15 +218,15 @@ export function AboutEcclesiasDirectory({ ecclesias }: AboutEcclesiasDirectoryPr
         <motion.div
           initial={{ opacity: 0, y: 10 }}
           animate={{ opacity: 1, y: 0 }}
-          className="p-12 rounded-3xl bg-white dark:bg-[#1b2117] border border-[#e6dfcb] dark:border-[#323d2b] text-center space-y-4 shadow-sm"
+          className="p-12 rounded-3xl bg-white dark:bg-[#161b15] border border-[#e6e1d4] dark:border-[#2c3428] text-center space-y-4 shadow-sm"
         >
-          <div className="h-14 w-14 rounded-2xl bg-[#f8f4e3] dark:bg-[#252e1f] flex items-center justify-center mx-auto text-[#9a6423] dark:text-[#e0a861]">
+          <div className="h-14 w-14 rounded-2xl bg-[#f5f2e9] dark:bg-[#1f261c] flex items-center justify-center mx-auto text-[#775a26] dark:text-[#e0a861]">
             <Buildings weight="duotone" className="h-7 w-7" />
           </div>
-          <h3 className="font-serif font-bold text-2xl text-[#2c3324] dark:text-[#fefcf1]">
+          <h3 className="font-semibold text-2xl text-[#2c3324] dark:text-[#fefcf1]">
             No Ecclesias Found
           </h3>
-          <p className="text-sm text-[#707666] dark:text-[#a3ab98] max-w-md mx-auto leading-relaxed">
+          <p className="text-sm text-[#555b4e] dark:text-[#a3ab98] max-w-md mx-auto leading-relaxed">
             {searchQuery
               ? `No ecclesias match "${searchQuery}". Please check the spelling or select a different island region.`
               : 'There are currently no published ecclesias listed in this category.'}
@@ -247,18 +247,18 @@ export function AboutEcclesiasDirectory({ ecclesias }: AboutEcclesiasDirectoryPr
               className="space-y-8 scroll-mt-24"
             >
               {/* Region Section Header */}
-              <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-3 pb-4 border-b border-[#e6dfcb] dark:border-[#323d2b]">
+              <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-3 pb-4 border-b border-[#e6e1d4] dark:border-[#2c3428]">
                 <div className="space-y-1.5">
                   <div className="flex items-center gap-2">
-                    <MapTrifold weight="duotone" className="h-4 w-4 text-[#9a6423] dark:text-[#e0a861]" />
-                    <span className="text-xs font-bold text-[#9a6423] dark:text-[#f0be7c] uppercase tracking-widest">
+                    <MapTrifold weight="duotone" className="h-4 w-4 text-[#775a26] dark:text-[#e0a861]" />
+                    <span className="text-xs font-semibold text-[#775a26] dark:text-[#e2c08d]">
                       {region.subtitle}
                     </span>
                   </div>
-                  <h3 className="font-serif text-3xl font-bold text-[#2c3324] dark:text-[#fefcf1]">
+                  <h3 className="text-3xl font-semibold text-[#2c3324] dark:text-[#fefcf1]">
                     {region.title}
                   </h3>
-                  <p className="text-sm text-[#707666] dark:text-[#a3ab98] max-w-2xl">{region.description}</p>
+                  <p className="text-sm text-[#555b4e] dark:text-[#a3ab98] max-w-2xl">{region.description}</p>
                 </div>
                 <div className="shrink-0">
                   <Badge variant={region.badgeVariant} size="md" className="rounded-full">
@@ -269,8 +269,8 @@ export function AboutEcclesiasDirectory({ ecclesias }: AboutEcclesiasDirectoryPr
 
               {/* Ecclesias Grid */}
               {list.length === 0 ? (
-                <div className="p-10 rounded-3xl bg-white/60 dark:bg-[#1b2117]/60 border border-dashed border-[#e6dfcb] dark:border-[#323d2b] text-center space-y-2">
-                  <p className="text-sm text-[#707666] dark:text-[#a3ab98]">
+                <div className="p-10 rounded-3xl bg-white/60 dark:bg-[#161b15]/60 border border-dashed border-[#e6e1d4] dark:border-[#2c3428] text-center space-y-2">
+                  <p className="text-sm text-[#555b4e] dark:text-[#a3ab98]">
                     No verified ecclesias are listed in {region.key} yet. New meeting circles will be published as verified.
                   </p>
                 </div>
@@ -286,30 +286,30 @@ export function AboutEcclesiasDirectory({ ecclesias }: AboutEcclesiasDirectoryPr
                         exit={{ opacity: 0, scale: 0.96 }}
                         className="h-full"
                       >
-                        <InteractiveCard className="group h-full flex flex-col justify-between hover:shadow-2xl hover:border-[#e0a861]/60 transition-all duration-300 bg-white dark:bg-[#1b2117] rounded-3xl border border-[#e6dfcb] dark:border-[#323d2b] p-6 sm:p-7">
+                        <InteractiveCard className="group h-full flex flex-col justify-between hover:shadow-2xl hover:border-[#e0a861]/60 transition-all duration-300 bg-white dark:bg-[#161b15] rounded-3xl border border-[#e6e1d4] dark:border-[#2c3428] p-6 sm:p-7">
                           <div className="space-y-4">
                             <div className="flex items-center justify-between gap-2">
-                              <span className="inline-flex items-center px-2.5 py-1 rounded-xl text-[10px] font-bold uppercase tracking-wider bg-[#f8f4e3] dark:bg-[#252e1f] text-[#9a6423] dark:text-[#f0be7c] border border-[#e6dfcb] dark:border-[#323d2b]">
+                              <span className="inline-flex items-center px-2.5 py-1 rounded-xl text-xs font-semibold bg-[#f5f2e9] dark:bg-[#1f261c] text-[#775a26] dark:text-[#e2c08d] border border-[#e6e1d4] dark:border-[#2c3428]">
                                 {ecc.city || ecc.region}
                               </span>
-                              <span className="text-[11px] text-[#707666] dark:text-[#a3ab98] font-semibold">
+                              <span className="text-xs text-[#555b4e] dark:text-[#a3ab98] font-semibold">
                                 {ecc.region}
                               </span>
                             </div>
-                            <h4 className="font-serif text-2xl text-[#2c3324] dark:text-[#fefcf1] leading-snug group-hover:text-[#9a6423] dark:group-hover:text-[#e0a861] transition-colors">
+                            <h4 className="text-2xl text-[#2c3324] dark:text-[#fefcf1] leading-snug group-hover:text-[#775a26] dark:group-hover:text-[#e0a861] transition-colors">
                               {ecc.name}
                             </h4>
 
-                            <div className="space-y-3.5 text-xs sm:text-sm text-[#505748] dark:text-[#a3ab98]">
+                            <div className="space-y-3.5 text-xs sm:text-sm text-[#4a5143] dark:text-[#a3ab98]">
                               {/* Address */}
                               <div className="flex items-start gap-3">
-                                <MapPin weight="duotone" className="h-4 w-4 text-[#9a6423] dark:text-[#e0a861] shrink-0 mt-0.5" />
+                                <MapPin weight="duotone" className="h-4 w-4 text-[#775a26] dark:text-[#e0a861] shrink-0 mt-0.5" />
                                 <span className="leading-relaxed">{ecc.address}</span>
                               </div>
 
                               {/* Meeting Schedule */}
                               <div className="flex items-start gap-3">
-                                <Clock weight="duotone" className="h-4 w-4 text-[#9a6423] dark:text-[#e0a861] shrink-0 mt-0.5" />
+                                <Clock weight="duotone" className="h-4 w-4 text-[#775a26] dark:text-[#e0a861] shrink-0 mt-0.5" />
                                 <div className="space-y-0.5">
                                   <span className="font-semibold text-[#2c3324] dark:text-[#fefcf1] block">
                                     Meeting Schedule:
@@ -320,9 +320,9 @@ export function AboutEcclesiasDirectory({ ecclesias }: AboutEcclesiasDirectoryPr
 
                               {/* Contact Person */}
                               {ecc.contactPerson && (
-                                <div className="flex items-start gap-3 pt-3 border-t border-[#f4efe0] dark:border-[#323d2b]">
-                                  <UserCheck weight="duotone" className="h-4 w-4 text-[#707666] dark:text-[#a3ab98] shrink-0 mt-0.5" />
-                                  <span className="text-xs text-[#707666] dark:text-[#a3ab98]">
+                                <div className="flex items-start gap-3 pt-3 border-t border-[#f3efe5] dark:border-[#2c3428]">
+                                  <UserCheck weight="duotone" className="h-4 w-4 text-[#555b4e] dark:text-[#a3ab98] shrink-0 mt-0.5" />
+                                  <span className="text-xs text-[#555b4e] dark:text-[#a3ab98]">
                                     Coordinator:{' '}
                                     <strong className="text-[#2c3324] dark:text-[#fefcf1] font-semibold">
                                       {ecc.contactPerson}
@@ -334,17 +334,17 @@ export function AboutEcclesiasDirectory({ ecclesias }: AboutEcclesiasDirectoryPr
                           </div>
 
                           {/* Action Bar: Copy Address & Map Search */}
-                          <div className="pt-5 mt-4 border-t border-[#f4efe0] dark:border-[#323d2b] flex items-center justify-between gap-2">
+                          <div className="pt-5 mt-4 border-t border-[#f3efe5] dark:border-[#2c3428] flex items-center justify-between gap-2">
                             <button
                               type="button"
                               onClick={() => handleCopy(ecc.id, `${ecc.name}, ${ecc.address}`)}
-                              className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#707666] dark:text-[#a3ab98] hover:text-[#2c3324] dark:hover:text-[#fefcf1] transition-colors p-1.5 rounded-lg hover:bg-black/5 dark:hover:bg-white/5"
+                              className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#555b4e] dark:text-[#a3ab98] hover:text-[#2c3324] dark:hover:text-[#fefcf1] transition-colors p-1.5 rounded-lg hover:bg-black/5 dark:hover:bg-white/5"
                               title="Copy Address"
                             >
                               {copiedId === ecc.id ? (
                                 <>
                                   <Check weight="bold" className="h-3.5 w-3.5 text-green-600" />
-                                  <span className="text-green-600 font-bold">Copied!</span>
+                                  <span className="text-green-600 font-semibold">Copied!</span>
                                 </>
                               ) : (
                                 <>
@@ -360,7 +360,7 @@ export function AboutEcclesiasDirectory({ ecclesias }: AboutEcclesiasDirectoryPr
                               )}`}
                               target="_blank"
                               rel="noopener noreferrer"
-                              className="inline-flex items-center gap-1 text-xs font-bold text-[#9a6423] dark:text-[#f0be7c] hover:underline"
+                              className="inline-flex items-center gap-1 text-xs font-semibold text-[#775a26] dark:text-[#e2c08d] hover:underline"
                             >
                               <span>View Map</span>
                               <ArrowSquareOut weight="bold" className="h-3.5 w-3.5" />

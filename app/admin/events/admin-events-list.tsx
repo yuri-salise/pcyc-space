@@ -92,15 +92,15 @@ export function AdminEventsList({ events }: AdminEventsListProps) {
   return (
     <div className="space-y-4">
       {/* Tabs & Search Filter Bar */}
-      <div className="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3 bg-white dark:bg-[#1b2117] p-2.5 rounded-2xl border border-[#e6dfcb] dark:border-[#323d2b] shadow-2xs">
-        <div className="flex items-center gap-1.5 p-1 bg-[#f8f4e3] dark:bg-[#252e1f] rounded-xl overflow-x-auto">
+      <div className="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3 bg-white dark:bg-[#161b15] p-2.5 rounded-2xl border border-[#e6e1d4] dark:border-[#2c3428] shadow-2xs">
+        <div className="flex items-center gap-1.5 p-1 bg-[#f5f2e9] dark:bg-[#1f261c] rounded-xl overflow-x-auto">
           <button
             type="button"
             onClick={() => handleTabChange('ALL')}
-            className={`relative px-3.5 py-1.5 rounded-lg text-xs font-bold transition-colors whitespace-nowrap z-10 ${
+            className={`relative px-3.5 py-1.5 rounded-lg text-xs font-semibold transition-colors whitespace-nowrap z-10 ${
               filterTab === 'ALL'
-                ? 'text-white dark:text-[#1b2117]'
-                : 'text-[#505748] dark:text-[#a3ab98] hover:text-[#2c3324] dark:hover:text-[#fefcf1]'
+                ? 'text-white dark:text-[#161b15]'
+                : 'text-[#4a5143] dark:text-[#a3ab98] hover:text-[#2c3324] dark:hover:text-[#fefcf1]'
             }`}
           >
             {filterTab === 'ALL' && (
@@ -115,10 +115,10 @@ export function AdminEventsList({ events }: AdminEventsListProps) {
           <button
             type="button"
             onClick={() => handleTabChange('ACTIVE')}
-            className={`relative px-3.5 py-1.5 rounded-lg text-xs font-bold transition-colors whitespace-nowrap z-10 ${
+            className={`relative px-3.5 py-1.5 rounded-lg text-xs font-semibold transition-colors whitespace-nowrap z-10 ${
               filterTab === 'ACTIVE'
-                ? 'text-white dark:text-[#1b2117]'
-                : 'text-[#505748] dark:text-[#a3ab98] hover:text-[#2c3324] dark:hover:text-[#fefcf1]'
+                ? 'text-white dark:text-[#161b15]'
+                : 'text-[#4a5143] dark:text-[#a3ab98] hover:text-[#2c3324] dark:hover:text-[#fefcf1]'
             }`}
           >
             {filterTab === 'ACTIVE' && (
@@ -133,10 +133,10 @@ export function AdminEventsList({ events }: AdminEventsListProps) {
           <button
             type="button"
             onClick={() => handleTabChange('ARCHIVED')}
-            className={`relative px-3.5 py-1.5 rounded-lg text-xs font-bold transition-colors whitespace-nowrap z-10 ${
+            className={`relative px-3.5 py-1.5 rounded-lg text-xs font-semibold transition-colors whitespace-nowrap z-10 ${
               filterTab === 'ARCHIVED'
-                ? 'text-white dark:text-[#1b2117]'
-                : 'text-[#505748] dark:text-[#a3ab98] hover:text-[#2c3324] dark:hover:text-[#fefcf1]'
+                ? 'text-white dark:text-[#161b15]'
+                : 'text-[#4a5143] dark:text-[#a3ab98] hover:text-[#2c3324] dark:hover:text-[#fefcf1]'
             }`}
           >
             {filterTab === 'ARCHIVED' && (
@@ -153,14 +153,15 @@ export function AdminEventsList({ events }: AdminEventsListProps) {
         <div className="relative w-full sm:w-64">
           <MagnifyingGlass
             weight="bold"
-            className="absolute left-3 top-1/2 -translate-y-1/2 h-3.5 w-3.5 text-[#707666] dark:text-[#a3ab98]"
+            className="absolute left-3 top-1/2 -translate-y-1/2 h-3.5 w-3.5 text-[#555b4e] dark:text-[#a3ab98]"
           />
           <input
             type="text"
+            aria-label="Search events"
             placeholder="Search events..."
             value={searchQuery}
             onChange={(e) => handleSearchChange(e.target.value)}
-            className="w-full pl-9 pr-3 py-1.5 text-xs rounded-xl border border-[#e6dfcb] dark:border-[#323d2b] bg-[#f8f4e3]/50 dark:bg-[#131710] focus:bg-white dark:focus:bg-[#1b2117] dark:text-[#fefcf1] focus:outline-none focus:ring-1 focus:ring-[#2c3324] dark:focus:ring-[#e0a861]"
+            className="w-full pl-9 pr-3 py-1.5 text-xs rounded-xl border border-[#e6e1d4] dark:border-[#2c3428] bg-[#f5f2e9]/50 dark:bg-[#0f130e] focus:bg-white dark:focus:bg-[#161b15] dark:text-[#fefcf1] focus:outline-none focus:ring-1 focus:ring-[#2c3324] dark:focus:ring-[#e0a861]"
           />
         </div>
       </div>
@@ -170,7 +171,7 @@ export function AdminEventsList({ events }: AdminEventsListProps) {
         <CardHeader className="pb-3">
           <div className="flex items-center justify-between">
             <div>
-              <CardTitle className="text-lg font-serif">
+              <CardTitle className="text-lg">
                 {filterTab === 'ARCHIVED'
                   ? 'Archived Events'
                   : filterTab === 'ACTIVE'
@@ -193,13 +194,13 @@ export function AdminEventsList({ events }: AdminEventsListProps) {
               <p className="text-sm font-semibold text-[#2c3324] dark:text-[#fefcf1]">
                 {searchQuery ? 'No matching events found' : 'No events in this category'}
               </p>
-              <p className="text-xs text-[#707666] dark:text-[#a3ab98]">
+              <p className="text-xs text-[#555b4e] dark:text-[#a3ab98]">
                 {searchQuery ? 'Try adjusting your search terms.' : 'Create a new event or switch tabs.'}
               </p>
             </div>
           ) : (
             <div className="space-y-4">
-              <div className="divide-y divide-[#e6dfcb] dark:divide-[#323d2b]">
+              <div className="divide-y divide-[#e6e1d4] dark:divide-[#2c3428]">
                 <AnimatePresence mode="popLayout">
                   {paginatedEvents.map((evt) => {
                     const isArchived = evt.status === 'ARCHIVED';
@@ -214,16 +215,16 @@ export function AdminEventsList({ events }: AdminEventsListProps) {
                         className={`py-4 flex flex-col lg:flex-row items-start lg:items-center justify-between gap-4 transition-colors px-3 rounded-xl ${
                           isArchived
                             ? 'bg-slate-50/70 dark:bg-slate-900/40 opacity-80'
-                            : 'hover:bg-[#f8f4e3]/50 dark:hover:bg-[#252e1f]/50'
+                            : 'hover:bg-[#f5f2e9]/50 dark:hover:bg-[#1f261c]/50'
                         }`}
                       >
                         <div className="space-y-1.5 min-w-0 flex-1">
                           <div className="flex flex-wrap items-center gap-2">
-                            <span className="font-serif font-bold text-base text-[#2c3324] dark:text-[#fefcf1]">
+                            <span className="font-semibold text-base text-[#2c3324] dark:text-[#fefcf1]">
                               {evt.title}
                             </span>
                             <Badge variant={evt.isPublished ? 'success' : 'cream'} size="sm">
-                              {evt.isPublished ? 'Published' : 'Draft'}
+                              {evt.isPublished ? 'On website' : 'Hidden draft'}
                             </Badge>
                             <Badge
                               variant={
@@ -237,17 +238,17 @@ export function AdminEventsList({ events }: AdminEventsListProps) {
                               }
                               size="sm"
                             >
-                              {evt.status}
+                              {evt.status.charAt(0) + evt.status.slice(1).toLowerCase()}
                             </Badge>
                           </div>
 
                           {evt.theme && (
-                            <p className="text-xs italic text-[#9a6423] dark:text-[#f0be7c] font-serif">
+                            <p className="text-xs text-[#775a26] dark:text-[#e2c08d]">
                               &ldquo;{evt.theme}&rdquo;
                             </p>
                           )}
 
-                          <div className="flex flex-wrap items-center gap-3 text-xs text-[#707666] dark:text-[#a3ab98]">
+                          <div className="flex flex-wrap items-center gap-3 text-xs text-[#555b4e] dark:text-[#a3ab98]">
                             <span className="inline-flex items-center gap-1">
                               <Calendar weight="duotone" className="h-3.5 w-3.5 text-[#e0a861]" />
                               <span>{formatEventSchedule(evt.startDate, evt.endDate)}</span>
@@ -257,10 +258,6 @@ export function AdminEventsList({ events }: AdminEventsListProps) {
                               <MapPin weight="duotone" className="h-3.5 w-3.5 text-[#e0a861]" />
                               <span>{evt.location}</span>
                             </span>
-                            <span>•</span>
-                            <span className="text-[#9a6423] dark:text-[#f0be7c] font-mono">
-                              /events/{evt.slug}
-                            </span>
                           </div>
                         </div>
 
@@ -268,28 +265,30 @@ export function AdminEventsList({ events }: AdminEventsListProps) {
                         <div className="flex flex-wrap items-center gap-1.5 self-end lg:self-center">
                           <Link
                             href={`/admin/events/${evt.id}/attendees`}
-                            className="px-3 py-1.5 rounded-lg text-xs font-semibold text-[#2c3324] dark:text-[#fefcf1] bg-[#f8f4e3] dark:bg-[#252e1f] hover:bg-[#e0a861]/20 border border-[#e6dfcb] dark:border-[#323d2b] transition-all inline-flex items-center gap-1.5 shadow-2xs"
+                            className="min-h-10 px-3 py-2 rounded-xl text-xs font-semibold text-[#2c3324] dark:text-[#fefcf1] bg-[#f5f2e9] dark:bg-[#1f261c] hover:bg-[#e0a861]/20 border border-[#e6e1d4] dark:border-[#2c3428] transition-all inline-flex items-center gap-1.5 shadow-2xs"
                             title="View Registered Attendees"
                           >
-                            <Users weight="duotone" className="h-3.5 w-3.5 text-[#9a6423] dark:text-[#f0be7c]" />
-                            <span>Attendees</span>
+                            <Users weight="duotone" className="h-3.5 w-3.5 text-[#775a26] dark:text-[#e2c08d]" />
+                            <span>Who signed up</span>
                           </Link>
 
                           <Link
                             href={`/admin/events/${evt.id}/edit`}
-                            className="p-2 rounded-lg text-[#505748] dark:text-[#a3ab98] hover:bg-white dark:hover:bg-[#1b2117] hover:text-[#2c3324] dark:hover:text-[#fefcf1] border border-transparent hover:border-[#e6dfcb] dark:hover:border-[#323d2b] transition-all"
+                            className="inline-flex items-center gap-1.5 min-h-10 px-3 py-2 rounded-xl text-xs font-semibold cursor-pointer text-[#4a5143] dark:text-[#a3ab98] hover:bg-white dark:hover:bg-[#161b15] hover:text-[#2c3324] dark:hover:text-[#fefcf1] border border-transparent hover:border-[#e6e1d4] dark:hover:border-[#2c3428] transition-all"
                             title="Edit Event"
                           >
-                            <PencilSimple weight="duotone" className="h-4 w-4" />
+                            <PencilSimple weight="duotone" className="h-4 w-4" aria-hidden />
+                            <span>Edit</span>
                           </Link>
 
                           <Link
                             href={`/events/${evt.slug}`}
                             target="_blank"
-                            className="p-2 rounded-lg text-[#505748] dark:text-[#a3ab98] hover:bg-white dark:hover:bg-[#1b2117] hover:text-[#2c3324] dark:hover:text-[#fefcf1] border border-transparent hover:border-[#e6dfcb] dark:hover:border-[#323d2b] transition-all"
+                            className="inline-flex items-center gap-1.5 min-h-10 px-3 py-2 rounded-xl text-xs font-semibold cursor-pointer text-[#4a5143] dark:text-[#a3ab98] hover:bg-white dark:hover:bg-[#161b15] hover:text-[#2c3324] dark:hover:text-[#fefcf1] border border-transparent hover:border-[#e6e1d4] dark:hover:border-[#2c3428] transition-all"
                             title="Preview Public Page"
                           >
-                            <ArrowSquareOut weight="bold" className="h-4 w-4" />
+                            <ArrowSquareOut weight="bold" className="h-4 w-4" aria-hidden />
+                            <span>View</span>
                           </Link>
 
                           {/* Quick Archive / Restore Action */}
@@ -298,10 +297,11 @@ export function AdminEventsList({ events }: AdminEventsListProps) {
                               <input type="hidden" name="eventId" value={evt.id} />
                               <button
                                 type="submit"
-                                className="p-2 rounded-lg text-[#2e7d32] dark:text-[#66bb6a] hover:bg-green-50 dark:hover:bg-green-950/30 border border-transparent hover:border-green-200 dark:hover:border-green-800 transition-all"
+                                className="inline-flex items-center gap-1.5 min-h-10 px-3 py-2 rounded-xl text-xs font-semibold cursor-pointer text-[#2e7d32] dark:text-[#66bb6a] hover:bg-green-50 dark:hover:bg-green-950/30 border border-transparent hover:border-green-200 dark:hover:border-green-800 transition-all"
                                 title="Restore Event"
                               >
-                                <ArrowCounterClockwise weight="bold" className="h-4 w-4" />
+                                <ArrowCounterClockwise weight="bold" className="h-4 w-4" aria-hidden />
+                                <span>Restore</span>
                               </button>
                             </form>
                           ) : (
@@ -309,10 +309,11 @@ export function AdminEventsList({ events }: AdminEventsListProps) {
                               <input type="hidden" name="eventId" value={evt.id} />
                               <button
                                 type="submit"
-                                className="p-2 rounded-lg text-slate-500 hover:bg-slate-100 dark:hover:bg-slate-800 border border-transparent hover:border-slate-200 dark:hover:border-slate-700 transition-all"
+                                className="inline-flex items-center gap-1.5 min-h-10 px-3 py-2 rounded-xl text-xs font-semibold cursor-pointer text-slate-500 hover:bg-slate-100 dark:hover:bg-slate-800 border border-transparent hover:border-slate-200 dark:hover:border-slate-700 transition-all"
                                 title="Archive Event"
                               >
-                                <Archive weight="duotone" className="h-4 w-4" />
+                                <Archive weight="duotone" className="h-4 w-4" aria-hidden />
+                                <span>Archive</span>
                               </button>
                             </form>
                           )}
@@ -321,10 +322,11 @@ export function AdminEventsList({ events }: AdminEventsListProps) {
                           <button
                             type="button"
                             onClick={() => setDeleteEventTarget(evt)}
-                            className="p-2 rounded-lg text-[#c0392b] dark:text-[#ef5350] hover:bg-red-50 dark:hover:bg-red-950/30 border border-transparent hover:border-red-200 dark:hover:border-red-800 transition-all"
+                            className="inline-flex items-center gap-1.5 min-h-10 px-3 py-2 rounded-xl text-xs font-semibold cursor-pointer text-[#c0392b] dark:text-[#ef5350] hover:bg-red-50 dark:hover:bg-red-950/30 border border-transparent hover:border-red-200 dark:hover:border-red-800 transition-all"
                             title="Delete Event & Attendees"
                           >
-                            <Trash weight="duotone" className="h-4 w-4" />
+                            <Trash weight="duotone" className="h-4 w-4" aria-hidden />
+                            <span>Delete</span>
                           </button>
                         </div>
                       </motion.div>
@@ -364,7 +366,7 @@ export function AdminEventsList({ events }: AdminEventsListProps) {
               animate={{ opacity: 1, scale: 1, y: 0 }}
               exit={{ opacity: 0, scale: 0.95, y: 10 }}
               transition={{ type: 'spring', damping: 25, stiffness: 350 }}
-              className="relative z-10 bg-[#fefcf1] dark:bg-[#1b2117] border-2 border-[#c0392b]/30 dark:border-[#c0392b]/50 rounded-3xl max-w-md w-full p-6 shadow-2xl space-y-5"
+              className="relative z-10 bg-[#fefcf1] dark:bg-[#161b15] border-2 border-[#c0392b]/30 dark:border-[#c0392b]/50 rounded-3xl max-w-md w-full p-6 shadow-2xl space-y-5"
             >
               <div className="flex items-start justify-between">
                 <div className="flex items-center gap-3">
@@ -372,11 +374,11 @@ export function AdminEventsList({ events }: AdminEventsListProps) {
                     <Warning weight="fill" className="h-6 w-6" />
                   </div>
                   <div>
-                    <h3 className="font-serif font-bold text-xl text-[#2c3324] dark:text-[#fefcf1]">
+                    <h3 className="font-semibold text-xl text-[#2c3324] dark:text-[#fefcf1]">
                       Delete Event & Attendees?
                     </h3>
-                    <p className="text-xs text-[#707666] dark:text-[#a3ab98]">
-                      Permanent destructive action
+                    <p className="text-xs text-[#555b4e] dark:text-[#a3ab98]">
+                      This cannot be undone
                     </p>
                   </div>
                 </div>
@@ -384,22 +386,22 @@ export function AdminEventsList({ events }: AdminEventsListProps) {
                   type="button"
                   disabled={isDeleting}
                   onClick={() => setDeleteEventTarget(null)}
-                  className="text-[#707666] dark:text-[#a3ab98] hover:text-[#2c3324] dark:hover:text-[#fefcf1] p-1.5 rounded-xl hover:bg-black/5 dark:hover:bg-white/5 transition-colors disabled:opacity-50"
+                  className="text-[#555b4e] dark:text-[#a3ab98] hover:text-[#2c3324] dark:hover:text-[#fefcf1] p-1.5 rounded-xl hover:bg-black/5 dark:hover:bg-white/5 transition-colors disabled:opacity-50"
                 >
                   <X weight="bold" className="h-5 w-5" />
                 </button>
               </div>
 
-              <div className="p-4 rounded-2xl bg-white dark:bg-[#252e1f] border border-[#e6dfcb] dark:border-[#323d2b] text-xs text-[#505748] dark:text-[#a3ab98] space-y-3">
+              <div className="p-4 rounded-2xl bg-white dark:bg-[#1f261c] border border-[#e6e1d4] dark:border-[#2c3428] text-xs text-[#4a5143] dark:text-[#a3ab98] space-y-3">
                 <p>
                   You are about to permanently delete{' '}
-                  <strong className="text-[#2c3324] dark:text-[#fefcf1] font-bold">
+                  <strong className="text-[#2c3324] dark:text-[#fefcf1] font-semibold">
                     {deleteEventTarget.title}
                   </strong>
                   .
                 </p>
                 <p className="text-[#c0392b] dark:text-[#ef5350] font-semibold bg-[#fdf2f2] dark:bg-[#2d1815] p-3 rounded-xl border border-[#f5c6cb] dark:border-[#4d201b] leading-relaxed">
-                  ⚠️ This will permanently remove ALL registered attendees, check-ins, and data for this gathering. This action cannot be undone.
+                  Everyone who signed up for it is removed too. To keep the records, cancel and choose Archive instead.
                 </p>
               </div>
 
@@ -432,7 +434,7 @@ export function AdminEventsList({ events }: AdminEventsListProps) {
                     ) : (
                       <>
                         <Trash weight="bold" className="h-4 w-4" />
-                        <span>Confirm Delete</span>
+                        <span>Delete event</span>
                       </>
                     )}
                   </Button>

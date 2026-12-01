@@ -1,5 +1,6 @@
 'use client';
 
+import { receiptHref } from '@/lib/receipts';
 import React, { useState } from 'react';
 import Image from 'next/image';
 import Link from 'next/link';
@@ -145,24 +146,24 @@ export function OrderCard({ order, userReviews = {}, paymentSettings }: OrderCar
 
   return (
     <>
-      <Card className="overflow-hidden bg-white dark:bg-[#1b2117] border-[#e6dfcb] dark:border-[#323d2b] shadow-xs">
+      <Card className="overflow-hidden bg-white dark:bg-[#161b15] border-[#e6e1d4] dark:border-[#2c3428] shadow-xs">
         {/* Top Header Strip */}
-        <div className="p-4 sm:p-5 bg-[#f8f4e3] dark:bg-[#161c12] border-b border-[#e6dfcb] dark:border-[#323d2b] flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+        <div className="p-4 sm:p-5 bg-[#f5f2e9] dark:bg-[#161c12] border-b border-[#e6e1d4] dark:border-[#2c3428] flex flex-col sm:flex-row sm:items-center justify-between gap-3">
           <div className="flex flex-wrap items-center gap-3">
             <div>
-              <span className="text-[11px] font-bold uppercase tracking-wider text-[#707666] dark:text-[#a3ab98] block">
+              <span className="text-xs font-semibold text-[#555b4e] dark:text-[#a3ab98] block">
                 Order Number
               </span>
-              <span className="font-mono font-bold text-sm sm:text-base text-[#2c3324] dark:text-[#fefcf1]">
+              <span className="tabular-nums font-semibold text-sm sm:text-base text-[#2c3324] dark:text-[#fefcf1]">
                 #{order.orderNumber}
               </span>
             </div>
-            <div className="h-6 w-px bg-[#e6dfcb] dark:bg-[#323d2b] hidden sm:block" />
+            <div className="h-6 w-px bg-[#e6e1d4] dark:bg-[#2c3428] hidden sm:block" />
             <div>
-              <span className="text-[11px] font-bold uppercase tracking-wider text-[#707666] dark:text-[#a3ab98] block">
+              <span className="text-xs font-semibold text-[#555b4e] dark:text-[#a3ab98] block">
                 Order Date
               </span>
-              <span className="text-xs sm:text-sm text-[#505748] dark:text-[#a3ab98]">
+              <span className="text-xs sm:text-sm text-[#4a5143] dark:text-[#a3ab98]">
                 {new Date(order.createdAt).toLocaleDateString(undefined, {
                   month: 'short',
                   day: 'numeric',
@@ -170,12 +171,12 @@ export function OrderCard({ order, userReviews = {}, paymentSettings }: OrderCar
                 })}
               </span>
             </div>
-            <div className="h-6 w-px bg-[#e6dfcb] dark:bg-[#323d2b] hidden sm:block" />
+            <div className="h-6 w-px bg-[#e6e1d4] dark:bg-[#2c3428] hidden sm:block" />
             <div>
-              <span className="text-[11px] font-bold uppercase tracking-wider text-[#707666] dark:text-[#a3ab98] block">
+              <span className="text-xs font-semibold text-[#555b4e] dark:text-[#a3ab98] block">
                 Total Amount
               </span>
-              <span className="font-bold text-sm sm:text-base text-[#9a6423] dark:text-[#e0a861]">
+              <span className="font-semibold text-sm sm:text-base text-[#775a26] dark:text-[#e0a861]">
                 {formatCurrency(Number(order.totalAmount))}
               </span>
             </div>
@@ -187,10 +188,10 @@ export function OrderCard({ order, userReviews = {}, paymentSettings }: OrderCar
         <CardContent className="p-4 sm:p-6 space-y-6">
           {/* Visual Fulfillment Tracker (Hidden if Cancelled) */}
           {!isCancelled && (
-            <div className="py-2 border-b border-[#e6dfcb]/60 dark:border-[#323d2b]/60">
+            <div className="py-2 border-b border-[#e6e1d4]/60 dark:border-[#2c3428]/60">
               <div className="relative flex items-center justify-between max-w-2xl mx-auto px-4">
                 {/* Connecting Track Line */}
-                <div className="absolute left-6 right-6 top-3.5 h-0.5 bg-[#e6dfcb] dark:bg-[#323d2b] -z-0" />
+                <div className="absolute left-6 right-6 top-3.5 h-0.5 bg-[#e6e1d4] dark:bg-[#2c3428] -z-0" />
                 <div
                   className="absolute left-6 top-3.5 h-0.5 bg-[#e0a861] transition-all duration-500 -z-0"
                   style={{
@@ -201,15 +202,15 @@ export function OrderCard({ order, userReviews = {}, paymentSettings }: OrderCar
                 {/* Step 1: Placed */}
                 <div className="flex flex-col items-center gap-1.5 z-10">
                   <div
-                    className={`h-7 w-7 rounded-full flex items-center justify-center text-xs font-bold transition-colors ${
+                    className={`h-7 w-7 rounded-full flex items-center justify-center text-xs font-semibold transition-colors ${
                       stepIndex >= 0
-                        ? 'bg-[#2c3324] text-[#e0a861] dark:bg-[#e0a861] dark:text-[#131710] ring-4 ring-white dark:ring-[#1b2117]'
-                        : 'bg-[#e6dfcb] text-[#707666]'
+                        ? 'bg-[#2c3324] text-[#e0a861] dark:bg-[#e0a861] dark:text-[#0f130e] ring-4 ring-white dark:ring-[#161b15]'
+                        : 'bg-[#e6e1d4] text-[#555b4e]'
                     }`}
                   >
                     1
                   </div>
-                  <span className="text-[11px] font-semibold text-[#2c3324] dark:text-[#fefcf1]">
+                  <span className="text-xs font-semibold text-[#2c3324] dark:text-[#fefcf1]">
                     Placed
                   </span>
                 </div>
@@ -217,17 +218,17 @@ export function OrderCard({ order, userReviews = {}, paymentSettings }: OrderCar
                 {/* Step 2: Payment Verified */}
                 <div className="flex flex-col items-center gap-1.5 z-10">
                   <div
-                    className={`h-7 w-7 rounded-full flex items-center justify-center text-xs font-bold transition-colors ${
+                    className={`h-7 w-7 rounded-full flex items-center justify-center text-xs font-semibold transition-colors ${
                       stepIndex >= 1
-                        ? 'bg-[#2c3324] text-[#e0a861] dark:bg-[#e0a861] dark:text-[#131710] ring-4 ring-white dark:ring-[#1b2117]'
+                        ? 'bg-[#2c3324] text-[#e0a861] dark:bg-[#e0a861] dark:text-[#0f130e] ring-4 ring-white dark:ring-[#161b15]'
                         : stepIndex === 0.5
-                        ? 'bg-[#e0a861] text-white ring-4 ring-white dark:ring-[#1b2117] animate-pulse'
-                        : 'bg-[#e6dfcb] text-[#707666] dark:bg-[#323d2b] ring-4 ring-white dark:ring-[#1b2117]'
+                        ? 'bg-[#e0a861] text-white ring-4 ring-white dark:ring-[#161b15] animate-pulse'
+                        : 'bg-[#e6e1d4] text-[#555b4e] dark:bg-[#2c3428] ring-4 ring-white dark:ring-[#161b15]'
                     }`}
                   >
                     2
                   </div>
-                  <span className="text-[11px] font-semibold text-[#505748] dark:text-[#a3ab98] text-center">
+                  <span className="text-xs font-semibold text-[#4a5143] dark:text-[#a3ab98] text-center">
                     {isVerificationQueued ? 'Verifying...' : 'Paid'}
                   </span>
                 </div>
@@ -235,15 +236,15 @@ export function OrderCard({ order, userReviews = {}, paymentSettings }: OrderCar
                 {/* Step 3: In Transit */}
                 <div className="flex flex-col items-center gap-1.5 z-10">
                   <div
-                    className={`h-7 w-7 rounded-full flex items-center justify-center text-xs font-bold transition-colors ${
+                    className={`h-7 w-7 rounded-full flex items-center justify-center text-xs font-semibold transition-colors ${
                       stepIndex >= 2
-                        ? 'bg-[#2c3324] text-[#e0a861] dark:bg-[#e0a861] dark:text-[#131710] ring-4 ring-white dark:ring-[#1b2117]'
-                        : 'bg-[#e6dfcb] text-[#707666] dark:bg-[#323d2b] ring-4 ring-white dark:ring-[#1b2117]'
+                        ? 'bg-[#2c3324] text-[#e0a861] dark:bg-[#e0a861] dark:text-[#0f130e] ring-4 ring-white dark:ring-[#161b15]'
+                        : 'bg-[#e6e1d4] text-[#555b4e] dark:bg-[#2c3428] ring-4 ring-white dark:ring-[#161b15]'
                     }`}
                   >
                     3
                   </div>
-                  <span className="text-[11px] font-semibold text-[#505748] dark:text-[#a3ab98]">
+                  <span className="text-xs font-semibold text-[#4a5143] dark:text-[#a3ab98]">
                     In Transit
                   </span>
                 </div>
@@ -251,15 +252,15 @@ export function OrderCard({ order, userReviews = {}, paymentSettings }: OrderCar
                 {/* Step 4: Completed */}
                 <div className="flex flex-col items-center gap-1.5 z-10">
                   <div
-                    className={`h-7 w-7 rounded-full flex items-center justify-center text-xs font-bold transition-colors ${
+                    className={`h-7 w-7 rounded-full flex items-center justify-center text-xs font-semibold transition-colors ${
                       stepIndex >= 3
-                        ? 'bg-[#2e7d32] text-white ring-4 ring-white dark:ring-[#1b2117]'
-                        : 'bg-[#e6dfcb] text-[#707666] dark:bg-[#323d2b] ring-4 ring-white dark:ring-[#1b2117]'
+                        ? 'bg-[#2e7d32] text-white ring-4 ring-white dark:ring-[#161b15]'
+                        : 'bg-[#e6e1d4] text-[#555b4e] dark:bg-[#2c3428] ring-4 ring-white dark:ring-[#161b15]'
                     }`}
                   >
                     4
                   </div>
-                  <span className="text-[11px] font-semibold text-[#505748] dark:text-[#a3ab98]">
+                  <span className="text-xs font-semibold text-[#4a5143] dark:text-[#a3ab98]">
                     Completed
                   </span>
                 </div>
@@ -269,11 +270,11 @@ export function OrderCard({ order, userReviews = {}, paymentSettings }: OrderCar
 
           {/* Purchased Items List */}
           <div className="space-y-3">
-            <h4 className="text-xs font-bold uppercase tracking-wider text-[#707666] dark:text-[#a3ab98]">
+            <h4 className="text-xs font-semibold text-[#555b4e] dark:text-[#a3ab98]">
               Ordered Merchandise ({order.items.length} Item{order.items.length > 1 ? 's' : ''})
             </h4>
 
-            <div className="divide-y divide-[#e6dfcb]/60 dark:divide-[#323d2b]/60">
+            <div className="divide-y divide-[#e6e1d4]/60 dark:divide-[#2c3428]/60">
               {order.items.map((item) => {
                 const product = item.product;
                 const reviewKey = `${order.id}:${item.productId}`;
@@ -290,7 +291,7 @@ export function OrderCard({ order, userReviews = {}, paymentSettings }: OrderCar
                     className="py-3 flex flex-col sm:flex-row sm:items-center justify-between gap-3"
                   >
                     <div className="flex items-center gap-3.5">
-                      <div className="relative h-14 w-14 rounded-2xl bg-[#f8f4e3] dark:bg-[#131710] overflow-hidden shrink-0 border border-[#e6dfcb] dark:border-[#323d2b]">
+                      <div className="relative h-14 w-14 rounded-2xl bg-[#f5f2e9] dark:bg-[#0f130e] overflow-hidden shrink-0 border border-[#e6e1d4] dark:border-[#2c3428]">
                         <Image
                           src={thumb}
                           alt={product?.name || 'Product'}
@@ -301,13 +302,13 @@ export function OrderCard({ order, userReviews = {}, paymentSettings }: OrderCar
                       <div>
                         <Link
                           href={product ? `/merch/${product.slug}` : '/merch'}
-                          className="font-serif font-bold text-sm text-[#2c3324] dark:text-[#fefcf1] hover:text-[#e0a861] transition-colors"
+                          className="font-semibold text-sm text-[#2c3324] dark:text-[#fefcf1] hover:text-[#e0a861] transition-colors"
                         >
                           {product?.name || 'PCYC Merchandise Item'}
                         </Link>
-                        <div className="text-xs text-[#707666] dark:text-[#a3ab98] flex items-center gap-2 mt-0.5">
+                        <div className="text-xs text-[#555b4e] dark:text-[#a3ab98] flex items-center gap-2 mt-0.5">
                           {item.selectedSize && (
-                            <span className="font-semibold bg-[#f8f4e3] dark:bg-[#131710] px-1.5 py-0.5 rounded text-[11px] border border-[#e6dfcb] dark:border-[#323d2b]">
+                            <span className="font-semibold bg-[#f5f2e9] dark:bg-[#0f130e] px-1.5 py-0.5 rounded text-xs border border-[#e6e1d4] dark:border-[#2c3428]">
                               Size: {item.selectedSize}
                             </span>
                           )}
@@ -355,9 +356,9 @@ export function OrderCard({ order, userReviews = {}, paymentSettings }: OrderCar
           </div>
 
           {/* Action Row */}
-          <div className="pt-4 border-t border-[#e6dfcb] dark:border-[#323d2b] flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-xs">
+          <div className="pt-4 border-t border-[#e6e1d4] dark:border-[#2c3428] flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-xs">
             {/* Delivery address snippet */}
-            <div className="flex items-center gap-1.5 text-[#707666] dark:text-[#a3ab98]">
+            <div className="flex items-center gap-1.5 text-[#555b4e] dark:text-[#a3ab98]">
               <MapPin className="h-3.5 w-3.5 text-[#e0a861] shrink-0" />
               <span className="line-clamp-1">
                 Ship to: {order.shippingInfo.recipientName} &bull; {order.shippingInfo.deliveryAddress},{' '}
@@ -417,7 +418,7 @@ export function OrderCard({ order, userReviews = {}, paymentSettings }: OrderCar
           title="Cancel Merchandise Order"
         >
           <div className="space-y-4 text-xs">
-            <p className="text-[#505748] dark:text-[#a3ab98]">
+            <p className="text-[#4a5143] dark:text-[#a3ab98]">
               Are you sure you want to cancel Order <strong>#{order.orderNumber}</strong>? This action cannot be undone.
             </p>
 
@@ -470,15 +471,16 @@ export function OrderCard({ order, userReviews = {}, paymentSettings }: OrderCar
           title={`Payment Receipt — #${order.orderNumber}`}
         >
           <div className="space-y-4 text-xs">
-            <div className="relative aspect-[3/4] w-full max-w-sm mx-auto rounded-2xl bg-[#f8f4e3] dark:bg-[#131710] overflow-hidden border border-[#e6dfcb] dark:border-[#323d2b]">
+            <div className="relative aspect-[3/4] w-full max-w-sm mx-auto rounded-2xl bg-[#f5f2e9] dark:bg-[#0f130e] overflow-hidden border border-[#e6e1d4] dark:border-[#2c3428]">
               <Image
-                src={order.receipt.receiptImageUrl}
+                src={receiptHref(order.receipt.id)}
+                unoptimized
                 alt="Payment Receipt"
                 fill
                 className="object-contain"
               />
             </div>
-            <div className="p-3 bg-[#f8f4e3] dark:bg-[#131710] rounded-xl space-y-1 text-xs">
+            <div className="p-3 bg-[#f5f2e9] dark:bg-[#0f130e] rounded-xl space-y-1 text-xs">
               <div>
                 <strong>Payment Method:</strong> {order.receipt.paymentMethod}
               </div>

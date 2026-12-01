@@ -1,8 +1,9 @@
 import React from 'react';
 import Link from 'next/link';
 import { getAllEcclesias } from '@/lib/db/queries/ecclesias';
+import { AdminPageHeader } from '../admin-page-header';
 import { AdminEcclesiasList } from './admin-ecclesias-list';
-import { Button } from '@/components/ui/button';
+import { buttonClass } from '@/components/ui/button';
 import { Plus } from 'lucide-react';
 
 export const dynamic = 'force-dynamic';
@@ -17,23 +18,16 @@ export default async function AdminEcclesiasPage() {
 
   return (
     <div className="space-y-6">
-      {/* Header */}
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-        <div>
-          <h1 className="font-serif text-2xl sm:text-3xl font-bold text-[#2c3324] dark:text-[#fefcf1]">
-            Philippine Ecclesia Directory
-          </h1>
-          <p className="text-xs sm:text-sm text-[#707666] dark:text-[#a3ab98]">
-            Manage verified Christadelphian ecclesias displayed on the Home page, About directory, Footer, and Member Registration.
-          </p>
-        </div>
-        <Link href="/admin/ecclesias/new">
-          <Button variant="primary" className="gap-2 shadow-xs">
-            <Plus className="h-4 w-4" />
-            <span>Add New Ecclesia</span>
-          </Button>
-        </Link>
-      </div>
+      <AdminPageHeader
+        title="Ecclesias"
+        description="Meeting places shown on the map, the About page, and the registration form."
+        actions={
+          <Link href="/admin/ecclesias/new" className={buttonClass({ className: 'gap-2' })}>
+            <Plus className="h-4 w-4" aria-hidden />
+            Add an ecclesia
+          </Link>
+        }
+      />
 
       {/* Ecclesia List with Region Filter, Search & Pagination */}
       <AdminEcclesiasList ecclesias={ecclesiaList} />

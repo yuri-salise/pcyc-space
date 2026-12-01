@@ -25,7 +25,7 @@ export function AccordionItem({
   const [isOpen, setIsOpen] = useState(defaultOpen);
 
   return (
-    <div className="border border-[#e6dfcb] dark:border-[#323d2b] rounded-2xl bg-white dark:bg-[#1b2117] overflow-hidden transition-all duration-300 hover:border-[#e0a861]/60">
+    <div className="border border-[#e6e1d4] dark:border-[#2c3428] rounded-2xl bg-white dark:bg-[#161b15] overflow-hidden transition-all duration-300 hover:border-[#e0a861]/60">
       <button
         type="button"
         onClick={() => setIsOpen(!isOpen)}
@@ -34,17 +34,17 @@ export function AccordionItem({
       >
         <div className="space-y-1">
           <div className="flex items-center gap-2.5 flex-wrap">
-            <h3 className="font-serif font-bold text-lg sm:text-xl text-[#2c3324] dark:text-[#fefcf1]">
+            <h3 className="font-semibold text-lg sm:text-xl text-[#2c3324] dark:text-[#fefcf1]">
               {title}
             </h3>
             {badge && (
-              <span className="text-[10px] font-bold uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-[#fbf1e2] dark:bg-[#2b2315] text-[#9a6423] dark:text-[#f0be7c] border border-[#e0a861]/30">
+              <span className="text-xs font-semibold px-2.5 py-0.5 rounded-full bg-[#f3eddf] dark:bg-[#262015] text-[#775a26] dark:text-[#e2c08d] border border-[#e0a861]/30">
                 {badge}
               </span>
             )}
           </div>
           {subtitle && (
-            <p className="text-xs sm:text-sm text-[#707666] dark:text-[#a3ab98] leading-relaxed">
+            <p className="text-xs sm:text-sm text-[#555b4e] dark:text-[#a3ab98] leading-relaxed">
               {subtitle}
             </p>
           )}
@@ -53,7 +53,7 @@ export function AccordionItem({
         <motion.div
           animate={{ rotate: isOpen ? 180 : 0 }}
           transition={springs.snappy}
-          className="h-8 w-8 rounded-full bg-[#f8f4e3] dark:bg-[#252e1f] flex items-center justify-center text-[#2c3324] dark:text-[#fefcf1] shrink-0 border border-[#e6dfcb] dark:border-[#323d2b]"
+          className="h-8 w-8 rounded-full bg-[#f5f2e9] dark:bg-[#1f261c] flex items-center justify-center text-[#2c3324] dark:text-[#fefcf1] shrink-0 border border-[#e6e1d4] dark:border-[#2c3428]"
         >
           <CaretDown weight="bold" className="h-4 w-4" />
         </motion.div>
@@ -81,7 +81,7 @@ export function AccordionItem({
             }}
             className="overflow-hidden"
           >
-            <div className="px-5 sm:px-6 pb-6 pt-1 text-sm text-[#505748] dark:text-[#a3ab98] leading-relaxed border-t border-[#f4efe0] dark:border-[#252e1f]">
+            <div className="px-5 sm:px-6 pb-6 pt-1 text-sm text-[#4a5143] dark:text-[#a3ab98] leading-relaxed border-t border-[#f3efe5] dark:border-[#1f261c]">
               {children}
             </div>
           </motion.div>

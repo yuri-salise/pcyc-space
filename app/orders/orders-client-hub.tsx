@@ -91,7 +91,7 @@ export function OrdersClientHub({ initialOrders, userReviews, paymentSettings }:
             placeholder="Search by order # or product name..."
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
-            className="pl-10 h-10 bg-white dark:bg-[#1b2117] border-[#e6dfcb] dark:border-[#323d2b]"
+            className="pl-10 h-10 bg-white dark:bg-[#161b15] border-[#e6e1d4] dark:border-[#2c3428]"
           />
         </div>
 
@@ -102,12 +102,12 @@ export function OrdersClientHub({ initialOrders, userReviews, paymentSettings }:
             onClick={() => setActiveTab('ALL')}
             className={`px-3.5 py-2 rounded-xl transition-all whitespace-nowrap flex items-center gap-1.5 ${
               activeTab === 'ALL'
-                ? 'bg-[#2c3324] text-[#fefcf1] dark:bg-[#e0a861] dark:text-[#131710] shadow-xs'
-                : 'bg-white dark:bg-[#1b2117] text-[#505748] dark:text-[#a3ab98] border border-[#e6dfcb] dark:border-[#323d2b] hover:bg-[#f8f4e3] dark:hover:bg-[#20271c]'
+                ? 'bg-[#2c3324] text-[#fefcf1] dark:bg-[#e0a861] dark:text-[#0f130e] shadow-xs'
+                : 'bg-white dark:bg-[#161b15] text-[#4a5143] dark:text-[#a3ab98] border border-[#e6e1d4] dark:border-[#2c3428] hover:bg-[#f5f2e9] dark:hover:bg-[#191f17]'
             }`}
           >
             <span>All Orders</span>
-            <span className="text-[10px] px-1.5 py-0.2 rounded-full bg-black/10 dark:bg-black/20">
+            <span className="text-xs px-1.5 py-0.2 rounded-full bg-black/10 dark:bg-black/20">
               {initialOrders.length}
             </span>
           </button>
@@ -118,13 +118,13 @@ export function OrdersClientHub({ initialOrders, userReviews, paymentSettings }:
             className={`px-3.5 py-2 rounded-xl transition-all whitespace-nowrap flex items-center gap-1.5 ${
               activeTab === 'UNPAID'
                 ? 'bg-[#c62828] text-white shadow-xs'
-                : 'bg-white dark:bg-[#1b2117] text-[#505748] dark:text-[#a3ab98] border border-[#e6dfcb] dark:border-[#323d2b] hover:bg-[#f8f4e3] dark:hover:bg-[#20271c]'
+                : 'bg-white dark:bg-[#161b15] text-[#4a5143] dark:text-[#a3ab98] border border-[#e6e1d4] dark:border-[#2c3428] hover:bg-[#f5f2e9] dark:hover:bg-[#191f17]'
             }`}
           >
             <Clock className="h-3 w-3" />
             <span>Unpaid / Needs Action</span>
             {unpaidCount > 0 && (
-              <span className="text-[10px] px-1.5 py-0.2 rounded-full bg-red-800 text-white font-bold animate-pulse">
+              <span className="text-xs px-1.5 py-0.2 rounded-full bg-red-800 text-white font-semibold animate-pulse">
                 {unpaidCount}
               </span>
             )}
@@ -135,14 +135,14 @@ export function OrdersClientHub({ initialOrders, userReviews, paymentSettings }:
             onClick={() => setActiveTab('VERIFYING')}
             className={`px-3.5 py-2 rounded-xl transition-all whitespace-nowrap flex items-center gap-1.5 ${
               activeTab === 'VERIFYING'
-                ? 'bg-[#e0a861] text-[#131710] font-bold shadow-xs'
-                : 'bg-white dark:bg-[#1b2117] text-[#505748] dark:text-[#a3ab98] border border-[#e6dfcb] dark:border-[#323d2b] hover:bg-[#f8f4e3] dark:hover:bg-[#20271c]'
+                ? 'bg-[#e0a861] text-[#0f130e] font-semibold shadow-xs'
+                : 'bg-white dark:bg-[#161b15] text-[#4a5143] dark:text-[#a3ab98] border border-[#e6e1d4] dark:border-[#2c3428] hover:bg-[#f5f2e9] dark:hover:bg-[#191f17]'
             }`}
           >
             <Clock className="h-3 w-3" />
             <span>Verification Queue</span>
             {verifyingCount > 0 && (
-              <span className="text-[10px] px-1.5 py-0.2 rounded-full bg-black/10">
+              <span className="text-xs px-1.5 py-0.2 rounded-full bg-black/10">
                 {verifyingCount}
               </span>
             )}
@@ -153,14 +153,14 @@ export function OrdersClientHub({ initialOrders, userReviews, paymentSettings }:
             onClick={() => setActiveTab('IN_TRANSIT')}
             className={`px-3.5 py-2 rounded-xl transition-all whitespace-nowrap flex items-center gap-1.5 ${
               activeTab === 'IN_TRANSIT'
-                ? 'bg-[#2c3324] text-[#e0a861] dark:bg-[#e0a861] dark:text-[#131710] shadow-xs'
-                : 'bg-white dark:bg-[#1b2117] text-[#505748] dark:text-[#a3ab98] border border-[#e6dfcb] dark:border-[#323d2b] hover:bg-[#f8f4e3] dark:hover:bg-[#20271c]'
+                ? 'bg-[#2c3324] text-[#e0a861] dark:bg-[#e0a861] dark:text-[#0f130e] shadow-xs'
+                : 'bg-white dark:bg-[#161b15] text-[#4a5143] dark:text-[#a3ab98] border border-[#e6e1d4] dark:border-[#2c3428] hover:bg-[#f5f2e9] dark:hover:bg-[#191f17]'
             }`}
           >
             <Truck className="h-3 w-3" />
             <span>In Transit & Preparing</span>
             {inTransitCount > 0 && (
-              <span className="text-[10px] px-1.5 py-0.2 rounded-full bg-black/10">
+              <span className="text-xs px-1.5 py-0.2 rounded-full bg-black/10">
                 {inTransitCount}
               </span>
             )}
@@ -172,13 +172,13 @@ export function OrdersClientHub({ initialOrders, userReviews, paymentSettings }:
             className={`px-3.5 py-2 rounded-xl transition-all whitespace-nowrap flex items-center gap-1.5 ${
               activeTab === 'COMPLETED'
                 ? 'bg-[#2e7d32] text-white shadow-xs'
-                : 'bg-white dark:bg-[#1b2117] text-[#505748] dark:text-[#a3ab98] border border-[#e6dfcb] dark:border-[#323d2b] hover:bg-[#f8f4e3] dark:hover:bg-[#20271c]'
+                : 'bg-white dark:bg-[#161b15] text-[#4a5143] dark:text-[#a3ab98] border border-[#e6e1d4] dark:border-[#2c3428] hover:bg-[#f5f2e9] dark:hover:bg-[#191f17]'
             }`}
           >
             <CheckCircle2 className="h-3 w-3" />
             <span>Completed</span>
             {completedCount > 0 && (
-              <span className="text-[10px] px-1.5 py-0.2 rounded-full bg-black/10">
+              <span className="text-xs px-1.5 py-0.2 rounded-full bg-black/10">
                 {completedCount}
               </span>
             )}
@@ -189,14 +189,14 @@ export function OrdersClientHub({ initialOrders, userReviews, paymentSettings }:
             onClick={() => setActiveTab('CANCELLED')}
             className={`px-3.5 py-2 rounded-xl transition-all whitespace-nowrap flex items-center gap-1.5 ${
               activeTab === 'CANCELLED'
-                ? 'bg-[#505748] text-white shadow-xs'
-                : 'bg-white dark:bg-[#1b2117] text-[#505748] dark:text-[#a3ab98] border border-[#e6dfcb] dark:border-[#323d2b] hover:bg-[#f8f4e3] dark:hover:bg-[#20271c]'
+                ? 'bg-[#4a5143] text-white shadow-xs'
+                : 'bg-white dark:bg-[#161b15] text-[#4a5143] dark:text-[#a3ab98] border border-[#e6e1d4] dark:border-[#2c3428] hover:bg-[#f5f2e9] dark:hover:bg-[#191f17]'
             }`}
           >
             <XCircle className="h-3 w-3" />
             <span>Cancelled</span>
             {cancelledCount > 0 && (
-              <span className="text-[10px] px-1.5 py-0.2 rounded-full bg-black/10">
+              <span className="text-xs px-1.5 py-0.2 rounded-full bg-black/10">
                 {cancelledCount}
               </span>
             )}
@@ -206,17 +206,17 @@ export function OrdersClientHub({ initialOrders, userReviews, paymentSettings }:
 
       {/* Orders List / Empty State */}
       {filteredOrders.length === 0 ? (
-        <Card className="bg-white dark:bg-[#1b2117] border-[#e6dfcb] dark:border-[#323d2b] p-12 text-center">
+        <Card className="bg-white dark:bg-[#161b15] border-[#e6e1d4] dark:border-[#2c3428] p-12 text-center">
           <div className="max-w-md mx-auto space-y-4">
-            <div className="h-16 w-16 rounded-2xl bg-[#f8f4e3] dark:bg-[#131710] text-[#e0a861] mx-auto flex items-center justify-center">
+            <div className="h-16 w-16 rounded-2xl bg-[#f5f2e9] dark:bg-[#0f130e] text-[#e0a861] mx-auto flex items-center justify-center">
               <ShoppingBag className="h-8 w-8" />
             </div>
-            <h3 className="font-serif font-bold text-xl text-[#2c3324] dark:text-[#fefcf1]">
+            <h3 className="font-semibold text-xl text-[#2c3324] dark:text-[#fefcf1]">
               {activeTab === 'ALL'
                 ? 'No merchandise orders yet'
                 : `No ${activeTab.toLowerCase().replace('_', ' ')} orders`}
             </h3>
-            <p className="text-xs sm:text-sm text-[#707666] dark:text-[#a3ab98] leading-relaxed">
+            <p className="text-xs sm:text-sm text-[#555b4e] dark:text-[#a3ab98] leading-relaxed">
               {activeTab === 'ALL'
                 ? 'Explore the PCYC Merch Catalog to support our annual youth camps and wear the message of hope!'
                 : 'You have no orders currently in this status.'}

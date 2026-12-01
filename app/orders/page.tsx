@@ -33,20 +33,20 @@ export default async function MemberOrdersPage() {
     <div className="min-h-screen bg-cream py-10 sm:py-16">
       <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8">
         {/* Header */}
-        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-[#e6dfcb] dark:border-[#323d2b] pb-6">
+        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-[#e6e1d4] dark:border-[#2c3428] pb-6">
           <div>
             <Link
               href="/portal"
-              className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#e0a861] hover:text-[#f0be7c] transition-colors mb-2"
+              className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#e0a861] hover:text-[#e2c08d] transition-colors mb-2"
             >
               <ArrowLeft className="h-3.5 w-3.5" />
               <span>Back to Member Space</span>
             </Link>
-            <h1 className="font-serif text-3xl sm:text-4xl font-bold text-[#2c3324] dark:text-[#fefcf1] flex items-center gap-3">
+            <h1 className="text-3xl sm:text-4xl font-semibold text-[#2c3324] dark:text-[#fefcf1] flex items-center gap-3">
               <ShoppingBag className="h-8 w-8 text-[#e0a861]" />
               <span>My Orders & Purchases</span>
             </h1>
-            <p className="text-xs sm:text-sm text-[#707666] dark:text-[#a3ab98] mt-1">
+            <p className="text-xs sm:text-sm text-[#555b4e] dark:text-[#a3ab98] mt-1">
               Track fulfillment status, upload payment slips, manage cancellations, and leave reviews on completed items.
             </p>
           </div>

@@ -51,13 +51,13 @@ export default async function EventDetailPage({ params }: EventDetailPageProps) 
     : null;
 
   return (
-    <div className="flex flex-col w-full overflow-hidden">
+    <div className="flex flex-col w-full overflow-x-clip">
       {/* Top Breadcrumb Header */}
-      <div className="bg-[#1b2117] text-[#fefcf1] py-4 border-b border-[#2c3324]">
+      <div className="bg-[#161b15] text-[#fefcf1] py-4 border-b border-[#2c3324]">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <Link
             href="/events"
-            className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-widest text-[#e0a861] hover:text-[#f0be7c] transition-colors"
+            className="inline-flex items-center gap-2 text-xs font-semibold text-[#e0a861] hover:text-[#e2c08d] transition-colors"
           >
             <ArrowLeft weight="bold" className="h-3.5 w-3.5" />
             <span>All Gatherings & Camps</span>
@@ -66,7 +66,7 @@ export default async function EventDetailPage({ params }: EventDetailPageProps) 
       </div>
 
       {/* Cinematic Event Hero with Atmospheric Glow & Live Countdown */}
-      <section className="bg-[#2c3324] text-[#fefcf1] pt-16 pb-28 sm:pb-36 border-b border-[#3d4632] relative overflow-hidden">
+      <section className="bg-[#2c3324] text-[#fefcf1] pt-16 pb-28 sm:pb-36 border-b border-[#3a4432] relative overflow-hidden">
         <HeroGlow />
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
@@ -74,7 +74,7 @@ export default async function EventDetailPage({ params }: EventDetailPageProps) 
             {/* Left Title & Theme */}
             <ScrollReveal className="lg:col-span-7 space-y-6">
               <div className="flex flex-wrap items-center gap-3">
-                <span className="text-xs font-bold px-3 py-1 rounded-full bg-[#e0a861]/20 border border-[#e0a861]/40 text-[#e0a861] uppercase tracking-wider">
+                <span className="text-xs font-semibold px-3 py-1 rounded-full bg-[#e0a861]/20 border border-[#e0a861]/40 text-[#e0a861]">
                   Official PCYC Gathering
                 </span>
                 <Badge variant="gold" size="sm" className="rounded-full">
@@ -82,7 +82,7 @@ export default async function EventDetailPage({ params }: EventDetailPageProps) 
                 </Badge>
               </div>
 
-              <h1 className="font-serif text-4xl sm:text-5xl lg:text-6xl font-bold leading-[1.1] text-[#fefcf1] tracking-tight">
+              <h1 className="text-4xl sm:text-5xl lg:text-6xl font-semibold leading-[1.1] text-[#fefcf1] tracking-tight">
                 {event.title}
               </h1>
 
@@ -90,10 +90,10 @@ export default async function EventDetailPage({ params }: EventDetailPageProps) 
                 <div className="p-4 rounded-2xl bg-white/5 border border-white/10 backdrop-blur-md flex items-start gap-3">
                   <Quotes weight="fill" className="h-6 w-6 text-[#e0a861] shrink-0 mt-0.5" />
                   <div>
-                    <span className="text-[11px] font-bold uppercase tracking-wider text-[#e0a861] block">
+                    <span className="text-xs font-semibold text-[#e0a861] block">
                       Scriptural Gathering Theme
                     </span>
-                    <p className="font-serif text-lg sm:text-xl text-[#f8f4e3] italic leading-snug">
+                    <p className="text-lg sm:text-xl text-[#f5f2e9] leading-snug">
                       &ldquo;{event.theme}&rdquo;
                     </p>
                   </div>
@@ -121,7 +121,7 @@ export default async function EventDetailPage({ params }: EventDetailPageProps) 
               {/* Event Hero Banner Image with 3D Specular Sheen */}
               {event.bannerUrl && (
                 <ScrollReveal>
-                  <InteractiveCard className="relative aspect-[21/9] w-full rounded-[2.5rem] overflow-hidden bg-[#2c3324] shadow-2xl border border-[#e6dfcb] dark:border-[#323d2b] group">
+                  <InteractiveCard className="relative aspect-[21/9] w-full rounded-[2.5rem] overflow-hidden bg-[#2c3324] shadow-2xl border border-[#e6e1d4] dark:border-[#2c3428] group">
                     <Image
                       src={event.bannerUrl}
                       alt={event.title}
@@ -148,13 +148,13 @@ export default async function EventDetailPage({ params }: EventDetailPageProps) 
 
               {/* Event Overview */}
               <ScrollReveal className="space-y-4">
-                <span className="text-xs font-bold uppercase tracking-widest text-[#9a6423] dark:text-[#f0be7c] px-3 py-1 rounded-full bg-[#e0a861]/15 border border-[#e0a861]/30">
+                <span className="eyebrow">
                   Gathering Overview
                 </span>
-                <h2 className="font-serif text-3xl sm:text-4xl font-bold text-[#2c3324] dark:text-[#fefcf1]">
+                <h2 className="text-3xl sm:text-4xl font-semibold text-[#2c3324] dark:text-[#fefcf1]">
                   About This Gathering
                 </h2>
-                <div className="text-base sm:text-lg text-[#5a634e] dark:text-[#a3ab98] leading-relaxed">
+                <div className="text-base sm:text-lg text-[#555b4e] dark:text-[#a3ab98] leading-relaxed">
                   <p>{event.description}</p>
                 </div>
               </ScrollReveal>
@@ -164,14 +164,14 @@ export default async function EventDetailPage({ params }: EventDetailPageProps) 
                 
                 {/* Logistics Pod 1: Schedule */}
                 <StaggerItem>
-                  <InteractiveCard className="h-full p-6 sm:p-7 rounded-3xl bg-white dark:bg-[#1b2117] border border-[#e6dfcb] dark:border-[#323d2b] shadow-sm hover:shadow-xl hover:border-[#e0a861]/60 transition-all space-y-3">
-                    <div className="h-11 w-11 rounded-2xl bg-[#fbf1e2] dark:bg-[#252e1f] text-[#e0a861] flex items-center justify-center shadow-xs">
-                      <Calendar weight="duotone" className="h-6 w-6 text-[#9a6423] dark:text-[#f0be7c]" />
+                  <InteractiveCard className="h-full p-6 sm:p-7 rounded-3xl bg-white dark:bg-[#161b15] border border-[#e6e1d4] dark:border-[#2c3428] shadow-sm hover:shadow-xl hover:border-[#e0a861]/60 transition-all space-y-3">
+                    <div className="h-11 w-11 rounded-2xl bg-[#f3eddf] dark:bg-[#1f261c] text-[#e0a861] flex items-center justify-center shadow-xs">
+                      <Calendar weight="duotone" className="h-6 w-6 text-[#775a26] dark:text-[#e2c08d]" />
                     </div>
-                    <strong className="block font-serif text-lg text-[#2c3324] dark:text-[#fefcf1]">
+                    <strong className="block text-lg text-[#2c3324] dark:text-[#fefcf1]">
                       Schedule & Dates
                     </strong>
-                    <span className="text-xs sm:text-sm text-[#707666] dark:text-[#a3ab98] block leading-relaxed">
+                    <span className="text-xs sm:text-sm text-[#555b4e] dark:text-[#a3ab98] block leading-relaxed">
                       {formatEventSchedule(event.startDate, event.endDate)}
                     </span>
                   </InteractiveCard>
@@ -179,14 +179,14 @@ export default async function EventDetailPage({ params }: EventDetailPageProps) 
 
                 {/* Logistics Pod 2: Location */}
                 <StaggerItem>
-                  <InteractiveCard className="h-full p-6 sm:p-7 rounded-3xl bg-white dark:bg-[#1b2117] border border-[#e6dfcb] dark:border-[#323d2b] shadow-sm hover:shadow-xl hover:border-[#e0a861]/60 transition-all space-y-3">
-                    <div className="h-11 w-11 rounded-2xl bg-[#fbf1e2] dark:bg-[#252e1f] text-[#e0a861] flex items-center justify-center shadow-xs">
-                      <MapPin weight="duotone" className="h-6 w-6 text-[#9a6423] dark:text-[#f0be7c]" />
+                  <InteractiveCard className="h-full p-6 sm:p-7 rounded-3xl bg-white dark:bg-[#161b15] border border-[#e6e1d4] dark:border-[#2c3428] shadow-sm hover:shadow-xl hover:border-[#e0a861]/60 transition-all space-y-3">
+                    <div className="h-11 w-11 rounded-2xl bg-[#f3eddf] dark:bg-[#1f261c] text-[#e0a861] flex items-center justify-center shadow-xs">
+                      <MapPin weight="duotone" className="h-6 w-6 text-[#775a26] dark:text-[#e2c08d]" />
                     </div>
-                    <strong className="block font-serif text-lg text-[#2c3324] dark:text-[#fefcf1]">
+                    <strong className="block text-lg text-[#2c3324] dark:text-[#fefcf1]">
                       Location & Venue
                     </strong>
-                    <span className="text-xs sm:text-sm text-[#707666] dark:text-[#a3ab98] block leading-relaxed">
+                    <span className="text-xs sm:text-sm text-[#555b4e] dark:text-[#a3ab98] block leading-relaxed">
                       {event.location}
                     </span>
                   </InteractiveCard>
@@ -194,14 +194,14 @@ export default async function EventDetailPage({ params }: EventDetailPageProps) 
 
                 {/* Logistics Pod 3: Capacity */}
                 <StaggerItem>
-                  <InteractiveCard className="h-full p-6 sm:p-7 rounded-3xl bg-white dark:bg-[#1b2117] border border-[#e6dfcb] dark:border-[#323d2b] shadow-sm hover:shadow-xl hover:border-[#e0a861]/60 transition-all space-y-3">
-                    <div className="h-11 w-11 rounded-2xl bg-[#fbf1e2] dark:bg-[#252e1f] text-[#e0a861] flex items-center justify-center shadow-xs">
-                      <Users weight="duotone" className="h-6 w-6 text-[#9a6423] dark:text-[#f0be7c]" />
+                  <InteractiveCard className="h-full p-6 sm:p-7 rounded-3xl bg-white dark:bg-[#161b15] border border-[#e6e1d4] dark:border-[#2c3428] shadow-sm hover:shadow-xl hover:border-[#e0a861]/60 transition-all space-y-3">
+                    <div className="h-11 w-11 rounded-2xl bg-[#f3eddf] dark:bg-[#1f261c] text-[#e0a861] flex items-center justify-center shadow-xs">
+                      <Users weight="duotone" className="h-6 w-6 text-[#775a26] dark:text-[#e2c08d]" />
                     </div>
-                    <strong className="block font-serif text-lg text-[#2c3324] dark:text-[#fefcf1]">
+                    <strong className="block text-lg text-[#2c3324] dark:text-[#fefcf1]">
                       Attendee Capacity
                     </strong>
-                    <span className="text-xs sm:text-sm text-[#707666] dark:text-[#a3ab98] block leading-relaxed">
+                    <span className="text-xs sm:text-sm text-[#555b4e] dark:text-[#a3ab98] block leading-relaxed">
                       {event.maxAttendees ? `Limited to ${event.maxAttendees} attendees` : 'Open capacity for youth & friends'}
                     </span>
                   </InteractiveCard>
@@ -209,14 +209,14 @@ export default async function EventDetailPage({ params }: EventDetailPageProps) 
 
                 {/* Logistics Pod 4: Fee */}
                 <StaggerItem>
-                  <InteractiveCard className="h-full p-6 sm:p-7 rounded-3xl bg-white dark:bg-[#1b2117] border border-[#e6dfcb] dark:border-[#323d2b] shadow-sm hover:shadow-xl hover:border-[#e0a861]/60 transition-all space-y-3">
+                  <InteractiveCard className="h-full p-6 sm:p-7 rounded-3xl bg-white dark:bg-[#161b15] border border-[#e6e1d4] dark:border-[#2c3428] shadow-sm hover:shadow-xl hover:border-[#e0a861]/60 transition-all space-y-3">
                     <div className="h-11 w-11 rounded-2xl bg-[#2c3324] text-[#e0a861] flex items-center justify-center shadow-xs">
                       <CheckCircle weight="fill" className="h-6 w-6 text-[#e0a861]" />
                     </div>
-                    <strong className="block font-serif text-lg text-[#2c3324] dark:text-[#fefcf1]">
+                    <strong className="block text-lg text-[#2c3324] dark:text-[#fefcf1]">
                       Registration Admission
                     </strong>
-                    <span className="font-serif font-bold text-base sm:text-lg text-[#9a6423] dark:text-[#f0be7c] block">
+                    <span className="font-semibold text-base sm:text-lg text-[#775a26] dark:text-[#e2c08d] block">
                       {Number(event.registrationFee || 0) === 0
                         ? 'Free Admission'
                         : formatPHP(Number(event.registrationFee))}
@@ -251,21 +251,21 @@ export default async function EventDetailPage({ params }: EventDetailPageProps) 
                 />
 
                 {/* Island Aid & Travel Subsidies Banner */}
-                <InteractiveCard className="p-6 sm:p-7 rounded-3xl bg-gradient-to-br from-[#2c3324] to-[#1b2117] text-[#fefcf1] border border-[#e0a861]/30 shadow-xl space-y-3">
-                  <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-[#e0a861]">
+                <InteractiveCard className="p-6 sm:p-7 rounded-3xl bg-gradient-to-br from-[#2c3324] to-[#161b15] text-[#fefcf1] border border-[#e0a861]/30 shadow-xl space-y-3">
+                  <div className="flex items-center gap-2 text-xs font-semibold text-[#e0a861]">
                     <HandHeart weight="fill" className="h-4 w-4" />
                     <span>Island Travel Assistance</span>
                   </div>
-                  <h4 className="font-serif font-bold text-lg text-[#fefcf1]">
+                  <h4 className="font-semibold text-lg text-[#fefcf1]">
                     Traveling from Remote Islands?
                   </h4>
-                  <p className="text-xs text-[#f8f4e3]/80 leading-relaxed">
+                  <p className="text-xs text-[#f5f2e9]/80 leading-relaxed">
                     100% of PCYC store proceeds directly fund ferry fares, bus tickets, and lodging for youth delegates with financial constraints.
                   </p>
                   <div className="pt-2">
                     <a
                       href="mailto:bumadillal@gmail.com"
-                      className="inline-flex items-center gap-1.5 text-xs font-bold text-[#e0a861] hover:underline"
+                      className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#e0a861] hover:underline"
                     >
                       <span>Request Subsidy Assistance →</span>
                     </a>

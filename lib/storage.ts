@@ -1,4 +1,5 @@
 import { createClient } from '@supabase/supabase-js';
+import { randomUUID } from 'crypto';
 import fs from 'fs/promises';
 import path from 'path';
 import { logger } from '@/lib/logger';
@@ -26,8 +27,9 @@ export function validateImageMagicBytes(buffer: Buffer): { valid: boolean; detec
 }
 
 /**
- * Validates and uploads an image to Supabase Storage (public bucket).
- * Falls back to local disk storage, and finally base64 Data URI on read-only serverless hosts.
+ * Validates and uploads an image to Supabase Storage.
+ * Receipts are private: they return a stored path, never a URL, and have no public fallback.
+ * Other buckets fall back to local disk storage, and finally base64 Data URI on read-only serverless hosts.
  * 
  * @param file Uploaded File object from FormData
  * @param bucket Bucket/Folder name ('events' | 'merch' | 'receipts' | 'settings')
@@ -97,7 +99,8 @@ export async function saveUploadedImage(
         : '.jpg';
 
     const cleanPrefix = (prefix || 'media').toLowerCase().replace(/[^a-z0-9_-]/g, '-').slice(0, 40);
-    const fileName = `${cleanPrefix}-${Date.now()}${extension}`;
+    const isReceipt = bucket === 'receipts';
+    const fileName = `${cleanPrefix}-${Date.now()}${isReceipt ? `-${randomUUID()}` : ''}${extension}`;
 
     // 4. Primary: Upload to Supabase Storage (Public Cloud Bucket)
     const supabaseUrl = process.env.NEXT_PUBLIC_SUPABASE_URL;
@@ -119,6 +122,7 @@ export async function saveUploadedImage(
         if (error) {
           logger.warn({ error: error.message, bucket, fileName }, 'Supabase Storage upload warning, falling back to local');
         } else {
+          if (isReceipt) return { success: true, url: `receipts/${fileName}` };
           const { data: publicUrlData } = supabase.storage.from(bucket).getPublicUrl(fileName);
           logger.info({ publicUrl: publicUrlData.publicUrl, bucket, fileName }, 'Image uploaded to Supabase Storage successfully');
           return {
@@ -129,6 +133,10 @@ export async function saveUploadedImage(
       } catch (supaErr: any) {
         logger.warn({ error: supaErr?.message }, 'Failed Supabase Storage upload, attempting local fallback');
       }
+    }
+
+    if (isReceipt) {
+      return { success: false, error: 'Your receipt could not be uploaded. Please try again.' };
     }
 
     // 5. Secondary Fallback: Save to Local filesystem (public/uploads/[bucket]/[fileName])

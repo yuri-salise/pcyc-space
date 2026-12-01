@@ -17,9 +17,9 @@ export function Badge({
     'inline-flex items-center font-medium rounded-full transition-colors whitespace-nowrap';
 
   const variants = {
-    gold: 'bg-[#fbf1e2] dark:bg-[#2b2315] text-[#9a6423] dark:text-[#f0be7c] border border-[#e0a861]/40 dark:border-[#e0a861]/30 font-semibold',
-    forest: 'bg-[#2c3324] dark:bg-[#20271b] text-[#fefcf1] border border-[#2c3324] dark:border-[#38452f]',
-    cream: 'bg-[#f8f4e3] dark:bg-[#1d2419] text-[#2c3324] dark:text-[#fefcf1] border border-[#e6dfcb] dark:border-[#323d2b]',
+    gold: 'bg-[#f3eddf] dark:bg-[#262015] text-[#775a26] dark:text-[#e2c08d] border border-[#e0a861]/40 dark:border-[#e0a861]/30 font-semibold',
+    forest: 'bg-[#2c3324] dark:bg-[#191f17] text-[#fefcf1] border border-[#2c3324] dark:border-[#38452f]',
+    cream: 'bg-[#f5f2e9] dark:bg-[#1d2419] text-[#2c3324] dark:text-[#fefcf1] border border-[#e6e1d4] dark:border-[#2c3428]',
     success: 'bg-[#e8f5e9] dark:bg-[#162917] text-[#2e7d32] dark:text-[#66bb6a] border border-[#c8e6c9] dark:border-[#1e4620]',
     warning: 'bg-[#fff8e1] dark:bg-[#2c2211] text-[#b78103] dark:text-[#ffb74d] border border-[#ffe082] dark:border-[#4d381c]',
     error: 'bg-[#fbe9e7] dark:bg-[#2d1815] text-[#c0392b] dark:text-[#ef5350] border border-[#ffccbc] dark:border-[#4d201b]',
@@ -29,7 +29,7 @@ export function Badge({
   };
 
   const sizes = {
-    sm: 'text-[11px] px-2.5 py-0.5 gap-1',
+    sm: 'text-xs px-2.5 py-0.5 gap-1',
     md: 'text-xs px-3 py-1 gap-1.5',
   };
 

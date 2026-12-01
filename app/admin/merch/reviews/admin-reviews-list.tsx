@@ -90,7 +90,7 @@ export function AdminReviewsList({ initialReviews }: AdminReviewsListProps) {
   return (
     <div className="space-y-4">
       {/* Search & Filter */}
-      <Card className="bg-white dark:bg-[#1b2117] border-[#e6dfcb] dark:border-[#323d2b]">
+      <Card className="bg-white dark:bg-[#161b15] border-[#e6e1d4] dark:border-[#2c3428]">
         <CardContent className="p-4 flex flex-col sm:flex-row items-center justify-between gap-3">
           <div className="relative flex-1 w-full">
             <Search className="absolute left-3.5 top-1/2 -translate-y-1/2 h-4 w-4 text-[#8a9180]" />
@@ -99,7 +99,7 @@ export function AdminReviewsList({ initialReviews }: AdminReviewsListProps) {
               placeholder="Search reviewer name, product, or comment..."
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
-              className="pl-10 h-10 bg-[#f8f4e3]/60 dark:bg-[#131710] border-[#e6dfcb] dark:border-[#323d2b]"
+              className="pl-10 h-10 bg-[#f5f2e9]/60 dark:bg-[#0f130e] border-[#e6e1d4] dark:border-[#2c3428]"
             />
           </div>
 
@@ -107,7 +107,7 @@ export function AdminReviewsList({ initialReviews }: AdminReviewsListProps) {
             <select
               value={ratingFilter}
               onChange={(e) => setRatingFilter(e.target.value)}
-              className="h-10 px-3 rounded-xl bg-[#f8f4e3]/70 dark:bg-[#131710] border border-[#e6dfcb] dark:border-[#323d2b] text-xs font-semibold text-[#2c3324] dark:text-[#fefcf1]"
+              className="h-10 px-3 rounded-xl bg-[#f5f2e9]/70 dark:bg-[#0f130e] border border-[#e6e1d4] dark:border-[#2c3428] text-xs font-semibold text-[#2c3324] dark:text-[#fefcf1]"
             >
               <option value="ALL">All Ratings</option>
               <option value="5">5 Stars Only</option>
@@ -121,11 +121,11 @@ export function AdminReviewsList({ initialReviews }: AdminReviewsListProps) {
       </Card>
 
       {/* Table */}
-      <Card className="overflow-hidden bg-white dark:bg-[#1b2117] border-[#e6dfcb] dark:border-[#323d2b]">
+      <Card className="overflow-hidden bg-white dark:bg-[#161b15] border-[#e6e1d4] dark:border-[#2c3428]">
         <div className="overflow-x-auto">
           <table className="w-full text-left border-collapse text-xs sm:text-sm">
             <thead>
-              <tr className="bg-[#f8f4e3] dark:bg-[#161c12] border-b border-[#e6dfcb] dark:border-[#323d2b] text-[#707666] dark:text-[#a3ab98] font-semibold">
+              <tr className="bg-[#f5f2e9] dark:bg-[#161c12] border-b border-[#e6e1d4] dark:border-[#2c3428] text-[#555b4e] dark:text-[#a3ab98] font-semibold">
                 <th className="py-3 px-4">Product</th>
                 <th className="py-3 px-4">Reviewer</th>
                 <th className="py-3 px-4">Rating & Feedback</th>
@@ -134,10 +134,10 @@ export function AdminReviewsList({ initialReviews }: AdminReviewsListProps) {
                 <th className="py-3 px-4 text-right">Moderation Actions</th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-[#e6dfcb]/60 dark:divide-[#323d2b]/60">
+            <tbody className="divide-y divide-[#e6e1d4]/60 dark:divide-[#2c3428]/60">
               {filteredReviews.length === 0 ? (
                 <tr>
-                  <td colSpan={6} className="text-center py-12 text-[#707666] dark:text-[#a3ab98]">
+                  <td colSpan={6} className="text-center py-12 text-[#555b4e] dark:text-[#a3ab98]">
                     No customer reviews found matching your search.
                   </td>
                 </tr>
@@ -151,12 +151,12 @@ export function AdminReviewsList({ initialReviews }: AdminReviewsListProps) {
                   return (
                     <tr
                       key={rev.id}
-                      className="hover:bg-[#f8f4e3]/40 dark:hover:bg-[#20271b] transition-colors"
+                      className="hover:bg-[#f5f2e9]/40 dark:hover:bg-[#191f17] transition-colors"
                     >
                       {/* Product */}
                       <td className="py-3.5 px-4">
                         <div className="flex items-center gap-3">
-                          <div className="relative h-10 w-10 rounded-lg bg-[#f8f4e3] dark:bg-[#131710] overflow-hidden shrink-0 border border-[#e6dfcb]/60 dark:border-[#323d2b]">
+                          <div className="relative h-10 w-10 rounded-lg bg-[#f5f2e9] dark:bg-[#0f130e] overflow-hidden shrink-0 border border-[#e6e1d4]/60 dark:border-[#2c3428]">
                             <Image
                               src={thumb}
                               alt={rev.product.name}
@@ -168,7 +168,7 @@ export function AdminReviewsList({ initialReviews }: AdminReviewsListProps) {
                             <Link
                               href={`/merch/${rev.product.slug}`}
                               target="_blank"
-                              className="font-bold text-xs text-[#2c3324] dark:text-[#fefcf1] hover:text-[#e0a861] flex items-center gap-1"
+                              className="font-semibold text-xs text-[#2c3324] dark:text-[#fefcf1] hover:text-[#e0a861] flex items-center gap-1"
                             >
                               <span>{rev.product.name}</span>
                               <ExternalLink className="h-3 w-3 opacity-60" />
@@ -182,7 +182,7 @@ export function AdminReviewsList({ initialReviews }: AdminReviewsListProps) {
                         <div className="font-semibold text-xs text-[#2c3324] dark:text-[#fefcf1]">
                           {rev.user.firstName} {rev.user.lastName}
                         </div>
-                        <div className="text-[10px] text-[#8a9180]">
+                        <div className="text-xs text-[#8a9180]">
                           {rev.user.designation} &bull; {rev.user.ecclesia || 'Independent'}
                         </div>
                       </td>
@@ -196,19 +196,19 @@ export function AdminReviewsList({ initialReviews }: AdminReviewsListProps) {
                               className={`h-3 w-3 ${
                                 star <= rev.rating
                                   ? 'fill-[#e0a861] text-[#e0a861]'
-                                  : 'text-[#d6ceb8] dark:text-[#3d4632]'
+                                  : 'text-[#ddd6c5] dark:text-[#3a4432]'
                               }`}
                             />
                           ))}
-                          <span className="font-bold text-xs ml-1">{rev.rating} / 5</span>
+                          <span className="font-semibold text-xs ml-1">{rev.rating} / 5</span>
                         </div>
-                        <p className="text-xs text-[#505748] dark:text-[#c4cbb8] line-clamp-2 italic">
+                        <p className="text-xs text-[#4a5143] dark:text-[#c4cbb8] line-clamp-2">
                           &ldquo;{rev.comment}&rdquo;
                         </p>
                       </td>
 
                       {/* Date */}
-                      <td className="py-3.5 px-4 text-xs text-[#707666] dark:text-[#a3ab98] whitespace-nowrap">
+                      <td className="py-3.5 px-4 text-xs text-[#555b4e] dark:text-[#a3ab98] whitespace-nowrap">
                         {new Date(rev.createdAt).toLocaleDateString()}
                       </td>
 
@@ -283,7 +283,7 @@ export function AdminReviewsList({ initialReviews }: AdminReviewsListProps) {
                   {deleteTarget.user.firstName} {deleteTarget.user.lastName}
                 </strong>?
               </p>
-              <p className="mt-1 italic text-[11px]">&ldquo;{deleteTarget.comment}&rdquo;</p>
+              <p className="mt-1 text-xs">&ldquo;{deleteTarget.comment}&rdquo;</p>
             </div>
 
             {actionError && (

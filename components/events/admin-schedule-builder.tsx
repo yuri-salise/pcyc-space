@@ -245,18 +245,18 @@ export function AdminScheduleBuilder({ initialSchedule, startDate, endDate }: Ad
       <input type="hidden" name="schedule" value={JSON.stringify(schedule)} />
 
       {/* Header & Action Toolbar */}
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-3 border-b border-[#e6dfcb] dark:border-[#323d2b]">
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-3 border-b border-[#e6e1d4] dark:border-[#2c3428]">
         <div className="space-y-0.5">
           <div className="flex items-center gap-2">
             <CalendarDays className="h-4 w-4 text-[#e0a861]" />
-            <h4 className="text-sm font-bold text-[#2c3324] dark:text-[#fefcf1]">
+            <h4 className="text-sm font-semibold text-[#2c3324] dark:text-[#fefcf1]">
               Gathering Schedule & Itinerary
             </h4>
-            <span className="text-[11px] px-2 py-0.5 rounded-full font-semibold bg-[#e0a861]/15 text-[#9a6423] dark:text-[#f0be7c]">
+            <span className="text-xs px-2 py-0.5 rounded-full font-semibold bg-[#e0a861]/15 text-[#775a26] dark:text-[#e2c08d]">
               {schedule.length} session{schedule.length !== 1 ? 's' : ''}
             </span>
           </div>
-          <p className="text-xs text-[#707666] dark:text-[#a3ab98]">
+          <p className="text-xs text-[#555b4e] dark:text-[#a3ab98]">
             Define the timeline of sessions, study classes, fellowship meals, and services.
           </p>
         </div>
@@ -270,7 +270,7 @@ export function AdminScheduleBuilder({ initialSchedule, startDate, endDate }: Ad
               size="sm"
               onClick={sortByTime}
               title="Sort sessions chronologically by time"
-              className="h-8 text-xs font-semibold gap-1.5 rounded-xl border-[#e6dfcb] dark:border-[#323d2b] text-[#505748] dark:text-[#a3ab98] hover:bg-[#e0a861]/10"
+              className="h-8 text-xs font-semibold gap-1.5 rounded-xl border-[#e6e1d4] dark:border-[#2c3428] text-[#4a5143] dark:text-[#a3ab98] hover:bg-[#e0a861]/10"
             >
               <ArrowUpDown className="h-3.5 w-3.5" />
               <span>Sort by Time</span>
@@ -283,7 +283,7 @@ export function AdminScheduleBuilder({ initialSchedule, startDate, endDate }: Ad
               variant="outline"
               size="sm"
               onClick={loadTemplate}
-              className="h-8 text-xs font-semibold gap-1.5 rounded-xl border-[#e0a861]/50 text-[#9a6423] dark:text-[#f0be7c] hover:bg-[#e0a861]/10"
+              className="h-8 text-xs font-semibold gap-1.5 rounded-xl border-[#e0a861]/50 text-[#775a26] dark:text-[#e2c08d] hover:bg-[#e0a861]/10"
             >
               <Sparkles className="h-3.5 w-3.5" />
               <span>Load Suggested Camp Itinerary</span>
@@ -306,7 +306,7 @@ export function AdminScheduleBuilder({ initialSchedule, startDate, endDate }: Ad
             variant="primary"
             size="sm"
             onClick={addItem}
-            className="h-8 text-xs font-bold gap-1.5 rounded-xl shadow-xs"
+            className="h-8 text-xs font-semibold gap-1.5 rounded-xl shadow-xs"
           >
             <Plus className="h-3.5 w-3.5" />
             <span>Add Session</span>
@@ -319,11 +319,11 @@ export function AdminScheduleBuilder({ initialSchedule, startDate, endDate }: Ad
         {schedule.map((item, index) => (
           <div
             key={index}
-            className="p-4 rounded-2xl border border-[#e6dfcb] dark:border-[#323d2b] bg-white dark:bg-[#1b2117] shadow-xs space-y-3 transition-all hover:border-[#e0a861]/60"
+            className="p-4 rounded-2xl border border-[#e6e1d4] dark:border-[#2c3428] bg-white dark:bg-[#161b15] shadow-xs space-y-3 transition-all hover:border-[#e0a861]/60"
           >
             {/* Slot Header with Reordering and Delete */}
-            <div className="flex items-center justify-between pb-2 border-b border-[#e6dfcb]/50 dark:border-[#323d2b]/50">
-              <span className="text-[11px] font-bold uppercase tracking-wider text-[#9a6423] dark:text-[#f0be7c] px-2.5 py-0.5 rounded-lg bg-[#e0a861]/10">
+            <div className="flex items-center justify-between pb-2 border-b border-[#e6e1d4]/50 dark:border-[#2c3428]/50">
+              <span className="text-xs font-semibold text-[#775a26] dark:text-[#e2c08d] px-2.5 py-0.5 rounded-lg bg-[#e0a861]/10">
                 {item.day ? `${item.day} • Slot #${index + 1}` : `Slot #${index + 1}`}
               </span>
 
@@ -333,7 +333,7 @@ export function AdminScheduleBuilder({ initialSchedule, startDate, endDate }: Ad
                   disabled={index === 0}
                   onClick={() => moveUp(index)}
                   title="Move Up"
-                  className="p-1 rounded-lg text-[#707666] hover:text-[#2c3324] dark:hover:text-[#fefcf1] hover:bg-black/5 dark:hover:bg-white/5 disabled:opacity-30 disabled:pointer-events-none transition-colors"
+                  className="p-1 rounded-lg text-[#555b4e] hover:text-[#2c3324] dark:hover:text-[#fefcf1] hover:bg-black/5 dark:hover:bg-white/5 disabled:opacity-30 disabled:pointer-events-none transition-colors"
                 >
                   <ArrowUp className="h-3.5 w-3.5" />
                 </button>
@@ -342,7 +342,7 @@ export function AdminScheduleBuilder({ initialSchedule, startDate, endDate }: Ad
                   disabled={index === schedule.length - 1}
                   onClick={() => moveDown(index)}
                   title="Move Down"
-                  className="p-1 rounded-lg text-[#707666] hover:text-[#2c3324] dark:hover:text-[#fefcf1] hover:bg-black/5 dark:hover:bg-white/5 disabled:opacity-30 disabled:pointer-events-none transition-colors"
+                  className="p-1 rounded-lg text-[#555b4e] hover:text-[#2c3324] dark:hover:text-[#fefcf1] hover:bg-black/5 dark:hover:bg-white/5 disabled:opacity-30 disabled:pointer-events-none transition-colors"
                 >
                   <ArrowDown className="h-3.5 w-3.5" />
                 </button>
@@ -360,7 +360,7 @@ export function AdminScheduleBuilder({ initialSchedule, startDate, endDate }: Ad
             {/* Field Inputs */}
             <div className="grid grid-cols-1 sm:grid-cols-12 gap-3">
               <div className="sm:col-span-4 space-y-1.5">
-                <label className="block text-[11px] font-semibold text-[#505748] dark:text-[#a3ab98]">
+                <label className="block text-xs font-semibold text-[#4a5143] dark:text-[#a3ab98]">
                   Day / Tab
                 </label>
                 <Input
@@ -376,10 +376,10 @@ export function AdminScheduleBuilder({ initialSchedule, startDate, endDate }: Ad
                         key={opt.id}
                         type="button"
                         onClick={() => updateItem(index, 'day', opt.id)}
-                        className={`text-[10px] px-2 py-0.5 rounded-md font-semibold transition-colors ${
+                        className={`text-xs px-2 py-0.5 rounded-md font-semibold transition-colors ${
                           (item.day || 'Day 01') === opt.id
-                            ? 'bg-[#2c3324] dark:bg-[#e0a861] text-[#fefcf1] dark:text-[#131710]'
-                            : 'bg-[#e0a861]/15 text-[#9a6423] dark:text-[#f0be7c] hover:bg-[#e0a861]/30'
+                            ? 'bg-[#2c3324] dark:bg-[#e0a861] text-[#fefcf1] dark:text-[#0f130e]'
+                            : 'bg-[#e0a861]/15 text-[#775a26] dark:text-[#e2c08d] hover:bg-[#e0a861]/30'
                         }`}
                       >
                         {opt.label}
@@ -390,7 +390,7 @@ export function AdminScheduleBuilder({ initialSchedule, startDate, endDate }: Ad
               </div>
 
               <div className="sm:col-span-3">
-                <label className="block text-[11px] font-semibold text-[#505748] dark:text-[#a3ab98] mb-1">
+                <label className="block text-xs font-semibold text-[#4a5143] dark:text-[#a3ab98] mb-1">
                   Time / Hours <span className="text-[#c0392b]">*</span>
                 </label>
                 <Input
@@ -403,7 +403,7 @@ export function AdminScheduleBuilder({ initialSchedule, startDate, endDate }: Ad
               </div>
 
               <div className="sm:col-span-5">
-                <label className="block text-[11px] font-semibold text-[#505748] dark:text-[#a3ab98] mb-1">
+                <label className="block text-xs font-semibold text-[#4a5143] dark:text-[#a3ab98] mb-1">
                   Session Title / Activity <span className="text-[#c0392b]">*</span>
                 </label>
                 <Input
@@ -416,7 +416,7 @@ export function AdminScheduleBuilder({ initialSchedule, startDate, endDate }: Ad
               </div>
 
               <div className="sm:col-span-12">
-                <label className="block text-[11px] font-semibold text-[#505748] dark:text-[#a3ab98] mb-1">
+                <label className="block text-xs font-semibold text-[#4a5143] dark:text-[#a3ab98] mb-1">
                   Short Description & Details (Optional)
                 </label>
                 <Input
@@ -431,15 +431,15 @@ export function AdminScheduleBuilder({ initialSchedule, startDate, endDate }: Ad
         ))}
 
         {schedule.length === 0 && (
-          <div className="text-center py-8 px-4 rounded-2xl border-2 border-dashed border-[#e6dfcb] dark:border-[#323d2b] bg-[#f8f4e3]/30 dark:bg-[#1b2117]/30 space-y-3">
-            <div className="h-10 w-10 rounded-full bg-[#f8f4e3] dark:bg-[#252e1f] text-[#9a6423] dark:text-[#f0be7c] mx-auto flex items-center justify-center">
+          <div className="text-center py-8 px-4 rounded-2xl border-2 border-dashed border-[#e6e1d4] dark:border-[#2c3428] bg-[#f5f2e9]/30 dark:bg-[#161b15]/30 space-y-3">
+            <div className="h-10 w-10 rounded-full bg-[#f5f2e9] dark:bg-[#1f261c] text-[#775a26] dark:text-[#e2c08d] mx-auto flex items-center justify-center">
               <Clock className="h-5 w-5" />
             </div>
             <div className="space-y-1 max-w-sm mx-auto">
-              <p className="text-xs font-bold text-[#2c3324] dark:text-[#fefcf1]">
+              <p className="text-xs font-semibold text-[#2c3324] dark:text-[#fefcf1]">
                 No Custom Schedule Items
               </p>
-              <p className="text-[11px] text-[#707666] dark:text-[#a3ab98] leading-relaxed">
+              <p className="text-xs text-[#555b4e] dark:text-[#a3ab98] leading-relaxed">
                 You have not added any itinerary slots. You can load a suggested template or add custom sessions above.
               </p>
             </div>
@@ -449,7 +449,7 @@ export function AdminScheduleBuilder({ initialSchedule, startDate, endDate }: Ad
                 variant="outline"
                 size="sm"
                 onClick={loadTemplate}
-                className="h-8 text-xs font-semibold gap-1.5 rounded-xl border-[#e0a861]/60 text-[#9a6423] dark:text-[#f0be7c] hover:bg-[#e0a861]/10"
+                className="h-8 text-xs font-semibold gap-1.5 rounded-xl border-[#e0a861]/60 text-[#775a26] dark:text-[#e2c08d] hover:bg-[#e0a861]/10"
               >
                 <Sparkles className="h-3.5 w-3.5" />
                 <span>Load Suggested Template</span>
@@ -459,7 +459,7 @@ export function AdminScheduleBuilder({ initialSchedule, startDate, endDate }: Ad
                 variant="primary"
                 size="sm"
                 onClick={addItem}
-                className="h-8 text-xs font-bold gap-1.5 rounded-xl"
+                className="h-8 text-xs font-semibold gap-1.5 rounded-xl"
               >
                 <Plus className="h-3.5 w-3.5" />
                 <span>Add Empty Slot</span>

@@ -3,7 +3,7 @@ import { createClient } from '@supabase/supabase-js';
 const REQUIRED_BUCKETS = [
   { id: 'merch', public: true, fileSizeLimit: 5242880, allowedMimeTypes: ['image/png', 'image/jpeg', 'image/jpg'] },
   { id: 'events', public: true, fileSizeLimit: 5242880, allowedMimeTypes: ['image/png', 'image/jpeg', 'image/jpg'] },
-  { id: 'receipts', public: true, fileSizeLimit: 5242880, allowedMimeTypes: ['image/png', 'image/jpeg', 'image/jpg', 'application/pdf'] },
+  { id: 'receipts', public: false, fileSizeLimit: 5242880, allowedMimeTypes: ['image/png', 'image/jpeg', 'image/jpg', 'image/webp'] },
 ];
 
 async function setupBuckets() {
@@ -32,13 +32,13 @@ async function setupBuckets() {
   for (const bucket of REQUIRED_BUCKETS) {
     if (existingBucketIds.has(bucket.id)) {
       console.log(`ℹ️ Bucket "${bucket.id}" already exists.`);
-      // Ensure it is public
+      // Keep its visibility as listed above
       await supabase.storage.updateBucket(bucket.id, {
         public: bucket.public,
         fileSizeLimit: bucket.fileSizeLimit,
         allowedMimeTypes: bucket.allowedMimeTypes,
       });
-      console.log(`✅ Bucket "${bucket.id}" updated as PUBLIC.`);
+      console.log(`✅ Bucket "${bucket.id}" updated (public: ${bucket.public}).`);
     } else {
       const { error } = await supabase.storage.createBucket(bucket.id, {
         public: bucket.public,
@@ -49,7 +49,7 @@ async function setupBuckets() {
       if (error) {
         console.error(`❌ Failed to create bucket "${bucket.id}":`, error.message);
       } else {
-        console.log(`🎉 Successfully created public bucket "${bucket.id}"!`);
+        console.log(`🎉 Successfully created bucket "${bucket.id}"!`);
       }
     }
   }
