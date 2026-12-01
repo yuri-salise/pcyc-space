@@ -83,3 +83,6 @@ ehthumbs_vista.db
 *.code-workspace
 
 commit-docs/
+
+# Promo video project (local only: footage, audio, renders)
+promo-video/
