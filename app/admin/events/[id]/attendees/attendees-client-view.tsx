@@ -1,5 +1,6 @@
 'use client';
 
+import { receiptHref } from '@/lib/receipts';
 import React, { useState } from 'react';
 import { useRouter } from 'next/navigation';
 import Image from 'next/image';
@@ -304,7 +305,7 @@ export function AttendeesClientView({ attendees, paymentPlatform }: AttendeesCli
 
                         {reg.receiptImageUrl && (
                           <a
-                            href={reg.receiptImageUrl}
+                            href={receiptHref(reg.id)}
                             target="_blank"
                             rel="noopener noreferrer"
                             className="flex items-center gap-2 p-2 rounded-xl bg-white dark:bg-[#161b15] border border-[#e6e1d4] dark:border-[#2c3428] hover:border-[#e0a861] dark:hover:border-[#e0a861] transition-all shadow-xs group"
@@ -312,7 +313,8 @@ export function AttendeesClientView({ attendees, paymentPlatform }: AttendeesCli
                           >
                             <div className="relative h-12 w-12 rounded-lg overflow-hidden border border-[#e6e1d4] dark:border-[#2c3428] bg-[#f5f2e9] dark:bg-[#1f261c]">
                               <Image
-                                src={reg.receiptImageUrl}
+                                src={receiptHref(reg.id)}
+                                unoptimized
                                 alt={`${paymentPlatform} Proof`}
                                 fill
                                 className="object-cover group-hover:scale-105 transition-transform"

@@ -1,5 +1,6 @@
 'use client';
 
+import { receiptHref } from '@/lib/receipts';
 import React, { useState, useMemo } from 'react';
 import { useFormStatus } from 'react-dom';
 import Image from 'next/image';
@@ -534,7 +535,7 @@ export function AdminOrdersList({ orders, paymentSettings }: AdminOrdersListProp
                                 title="Click to inspect receipt proof"
                               >
                                 <img
-                                  src={receipt.receiptImageUrl}
+                                  src={receiptHref(receipt.id)}
                                   alt="Receipt thumbnail"
                                   className="h-full w-full object-cover group-hover:scale-105 transition-transform"
                                 />
@@ -682,14 +683,14 @@ export function AdminOrdersList({ orders, paymentSettings }: AdminOrdersListProp
                   <div className="space-y-3 w-full flex flex-col items-center">
                     <div className="relative max-h-[460px] overflow-auto rounded-xl border border-white/10 shadow-inner bg-black/40">
                       <img
-                        src={selectedReceiptOrder.receipt.receiptImageUrl}
+                        src={receiptHref(selectedReceiptOrder.receipt.id)}
                         alt={`${paymentSettings.platform} Payment Proof Full Resolution`}
                         className="w-full object-contain max-h-[460px] mx-auto rounded-lg"
                       />
                     </div>
                     <div className="flex items-center justify-center gap-3 pt-1">
                       <a
-                        href={selectedReceiptOrder.receipt.receiptImageUrl}
+                        href={receiptHref(selectedReceiptOrder.receipt.id)}
                         target="_blank"
                         rel="noreferrer noopener"
                         className="inline-flex items-center gap-1.5 text-xs text-[#e2c08d] hover:underline font-semibold"

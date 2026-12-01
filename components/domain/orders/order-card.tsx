@@ -1,5 +1,6 @@
 'use client';
 
+import { receiptHref } from '@/lib/receipts';
 import React, { useState } from 'react';
 import Image from 'next/image';
 import Link from 'next/link';
@@ -472,7 +473,8 @@ export function OrderCard({ order, userReviews = {}, paymentSettings }: OrderCar
           <div className="space-y-4 text-xs">
             <div className="relative aspect-[3/4] w-full max-w-sm mx-auto rounded-2xl bg-[#f5f2e9] dark:bg-[#0f130e] overflow-hidden border border-[#e6e1d4] dark:border-[#2c3428]">
               <Image
-                src={order.receipt.receiptImageUrl}
+                src={receiptHref(order.receipt.id)}
+                unoptimized
                 alt="Payment Receipt"
                 fill
                 className="object-contain"

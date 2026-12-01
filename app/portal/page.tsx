@@ -1,4 +1,5 @@
 import React from 'react';
+import { receiptHref } from '@/lib/receipts';
 import Link from 'next/link';
 import { redirect } from 'next/navigation';
 import { PageHeader } from '@/components/layout/page-header';
@@ -226,7 +227,7 @@ export default async function PortalPage() {
                           status={ord.status}
                           paymentMethod={ord.receipt?.paymentMethod || paymentSettings.platform}
                           referenceNumber={ord.receipt?.referenceNumber || undefined}
-                          receiptUrl={ord.receipt?.receiptImageUrl || undefined}
+                          receiptUrl={ord.receipt ? receiptHref(ord.receipt.id) : undefined}
                           verificationNotes={ord.receipt?.verificationNotes || undefined}
                           createdAt={ord.createdAt}
                           itemsSummary={summary}

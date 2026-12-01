@@ -153,6 +153,7 @@ export function ReceiptCard({
             <div className="relative aspect-[3/4] max-h-[70vh] w-full rounded-xl overflow-hidden bg-black/5 dark:bg-white/5">
               <Image
                 src={receiptUrl}
+                unoptimized
                 alt={`Receipt screenshot for order ${orderNumber}`}
                 fill
                 className="object-contain"
