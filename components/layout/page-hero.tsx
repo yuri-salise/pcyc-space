@@ -34,7 +34,7 @@ export function PageHero({ eyebrow, title, accent, description, actions, aside, 
           >
             {title}
             {accent && (
-              <span className={cn('block italic', forest ? 'text-[#e0a861]' : 'text-gold-ink')}>{accent}</span>
+              <span className="gold-sweep block italic">{accent}</span>
             )}
           </h1>
           <p

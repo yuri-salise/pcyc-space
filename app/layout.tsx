@@ -1,6 +1,6 @@
 import { Suspense } from 'react';
 import type { Metadata, Viewport } from 'next';
-import { Outfit, EB_Garamond } from 'next/font/google';
+import { Inter, Newsreader } from 'next/font/google';
 import './globals.css';
 import { Navbar } from '@/components/layout/navbar';
 import { Footer } from '@/components/layout/footer';
@@ -9,14 +9,17 @@ import { ToastProvider } from '@/components/ui/toast';
 import { SiteChrome } from '@/components/layout/site-chrome';
 
 
-const sansFont = Outfit({
+const sansFont = Inter({
   subsets: ['latin'],
+  axes: ['opsz'],
   variable: '--font-sans',
   display: 'swap',
 });
 
-const serifFont = EB_Garamond({
+const serifFont = Newsreader({
   subsets: ['latin'],
+  style: ['normal', 'italic'],
+  axes: ['opsz'],
   variable: '--font-serif',
   display: 'swap',
 });

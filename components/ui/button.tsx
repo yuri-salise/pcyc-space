@@ -8,7 +8,7 @@ export interface ButtonProps extends React.ButtonHTMLAttributes<HTMLButtonElemen
 }
 
 const baseStyles =
-  'inline-flex items-center justify-center font-medium rounded-2xl transition-[transform,background-color,border-color] duration-150 disabled:opacity-50 disabled:pointer-events-none cursor-pointer active:scale-[0.97] select-none';
+  'inline-flex items-center justify-center font-medium rounded-2xl transition-[transform,background-color,border-color] duration-200 ease-out hover:-translate-y-0.5 active:translate-y-0 disabled:opacity-50 disabled:pointer-events-none cursor-pointer active:scale-[0.97] select-none';
 
 const variants = {
   primary:

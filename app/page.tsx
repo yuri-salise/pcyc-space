@@ -20,6 +20,7 @@ import { ProductGrid } from '@/components/domain/merch/product-grid';
 import { ScrollReveal, StaggerContainer, StaggerItem } from '@/components/ui/scroll-reveal';
 import { InteractiveCard } from '@/components/ui/interactive-card';
 import { HeroEmblemShowcase } from '@/components/home/hero-emblem-showcase';
+import { VerseRibbon } from '@/components/home/verse-ribbon';
 import {
   getCachedPublishedEvents,
   getCachedAvailableProducts,
@@ -68,6 +69,8 @@ export default async function HomePage() {
         }
         aside={<HeroEmblemShowcase />}
       />
+
+      <VerseRibbon />
 
             {/* STATS SECTION (Glassmorphic Animated Counter Numbers) */}
       <section className="bg-[#2c3324] text-[#fefcf1] py-14 border-b border-[#3d4632] relative overflow-hidden">

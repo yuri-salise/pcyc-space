@@ -5,6 +5,8 @@ import Link from 'next/link';
 import Image from 'next/image';
 import { usePathname } from 'next/navigation';
 import { Menu, User, LogIn, ShoppingBag } from 'lucide-react';
+import { motion } from 'motion/react';
+import { springs } from '@/lib/motion';
 import { Button } from '@/components/ui/button';
 import { MobileNav } from '@/components/layout/mobile-nav';
 import { NavUserMenu } from '@/components/layout/nav-user-menu';
@@ -91,12 +93,19 @@ export function NavbarClient({
                     key={link.href}
                     href={link.href}
                     aria-current={isActive ? 'page' : undefined}
-                    className={`px-4 py-1.5 rounded-xl text-sm font-medium transition-all ${
+                    className={`relative isolate px-4 py-1.5 rounded-xl text-sm font-medium transition-colors ${
                       isActive
-                        ? 'bg-white dark:bg-[#252e1f] text-[#2c3324] dark:text-[#fefcf1] shadow-xs font-semibold'
+                        ? 'text-[#2c3324] dark:text-[#fefcf1] font-semibold'
                         : 'text-[#5f6654] dark:text-[#a3ab98] hover:text-[#2c3324] dark:hover:text-[#fefcf1] hover:bg-white/50 dark:hover:bg-[#20271c]'
                     }`}
                   >
+                    {isActive && (
+                      <motion.span
+                        layoutId="nav-pill"
+                        transition={springs.default}
+                        className="absolute inset-0 -z-10 rounded-xl bg-white dark:bg-[#2b3524] shadow-sm"
+                      />
+                    )}
                     {link.label}
                   </Link>
                 );

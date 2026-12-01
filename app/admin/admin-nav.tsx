@@ -1,6 +1,6 @@
 'use client';
 
-import { useState } from 'react';
+import { useId, useState } from 'react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import {
@@ -15,6 +15,8 @@ import {
   UsersThree,
   type Icon,
 } from '@phosphor-icons/react';
+import { motion } from 'motion/react';
+import { springs } from '@/lib/motion';
 import { Sheet } from '@/components/ui/sheet';
 import { cn } from '@/lib/utils';
 
@@ -64,6 +66,7 @@ function activeHref(pathname: string): string {
 
 function NavLinks({ pendingOrders, onNavigate }: { pendingOrders: number; onNavigate?: () => void }) {
   const active = activeHref(usePathname() ?? '/admin');
+  const layoutId = useId();
   return (
     <nav aria-label="Admin" className="space-y-6">
       {GROUPS.map((group) => (
@@ -79,10 +82,17 @@ function NavLinks({ pendingOrders, onNavigate }: { pendingOrders: number; onNavi
                     onClick={onNavigate}
                     aria-current={isActive ? 'page' : undefined}
                     className={cn(
-                      'flex items-center gap-3 rounded-2xl border border-transparent px-3 py-2.5 text-[#2c3324] dark:text-[#fefcf1]',
-                      isActive ? 'neu-inset' : 'hover:bg-black/5 dark:hover:bg-white/5'
+                      'relative isolate flex items-center gap-3 rounded-2xl border border-transparent px-3 py-2.5 text-[#2c3324] dark:text-[#fefcf1] active:scale-[0.98] transition-transform',
+                      !isActive && 'hover:bg-black/5 dark:hover:bg-white/5'
                     )}
                   >
+                    {isActive && (
+                      <motion.span
+                        layoutId={layoutId}
+                        transition={springs.default}
+                        className="neu-inset absolute inset-0 -z-10 rounded-2xl"
+                      />
+                    )}
                     <ItemIcon
                       weight={isActive ? 'fill' : 'regular'}
                       className="h-5 w-5 shrink-0 text-gold-ink"
