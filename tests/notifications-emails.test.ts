@@ -254,9 +254,9 @@ describe('Custom Email Templates & Design System Tests', () => {
 
   describe('Supabase Auth Custom HTML Email Templates', () => {
     it('should contain the {{ .ConfirmationURL }} placeholder for Supabase Dashboard', () => {
-      assert.ok(SUPABASE_CONFIRM_SIGNUP_HTML.includes('{{ .ConfirmationURL }}'), 'Confirm signup template must have placeholder');
+      assert.ok(SUPABASE_CONFIRM_SIGNUP_HTML.includes('/api/auth/callback?token_hash={{ .TokenHash }}&amp;type=email'), 'Confirm signup must link to this site with a one-time token');
       assert.ok(SUPABASE_CONFIRM_SIGNUP_HTML.includes('PCYC Space'), 'Confirm signup template must have branding');
-      assert.ok(SUPABASE_RESET_PASSWORD_HTML.includes('{{ .ConfirmationURL }}'), 'Reset password template must have placeholder');
+      assert.ok(SUPABASE_RESET_PASSWORD_HTML.includes('/api/auth/callback?token_hash={{ .TokenHash }}&amp;type=recovery'), 'Reset password must link to this site with a one-time token');
     });
   });
 });
