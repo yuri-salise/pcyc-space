@@ -1,5 +1,6 @@
 import { db } from '@/lib/db';
 import { productReviews, type ProductReview } from '@/lib/db/schema/reviews';
+import { markReadFailed } from '@/lib/db/read-failure';
 import { profiles, type UserDesignation } from '@/lib/db/schema/users';
 import { products, type Product } from '@/lib/db/schema/products';
 import { eq, and, desc, sql } from 'drizzle-orm';
@@ -62,6 +63,7 @@ export async function getProductReviews(
       user,
     }));
   } catch (error: any) {
+    markReadFailed();
     logger.error({ error: error?.message, productId }, 'Failed to fetch product reviews');
     return [];
   }
@@ -105,6 +107,7 @@ export async function getProductRatingSummary(productId: string): Promise<Produc
       },
     };
   } catch (error: any) {
+    markReadFailed();
     logger.error({ error: error?.message, productId }, 'Failed to calculate product rating summary');
     return {
       averageRating: 0,
@@ -137,6 +140,7 @@ export async function getUserProductReview(
 
     return review || null;
   } catch (error: any) {
+    markReadFailed();
     logger.error({ error: error?.message, userId, productId, orderId }, 'Failed to check user product review');
     return null;
   }
@@ -153,6 +157,7 @@ export async function getUserReviews(userId: string): Promise<ProductReview[]> {
       .where(eq(productReviews.userId, userId))
       .orderBy(desc(productReviews.createdAt));
   } catch (error: any) {
+    markReadFailed();
     logger.error({ error: error?.message, userId }, 'Failed to fetch user reviews');
     return [];
   }
@@ -194,6 +199,7 @@ export async function getAdminAllReviews(): Promise<
       product,
     }));
   } catch (error: any) {
+    markReadFailed();
     logger.error({ error: error?.message }, 'Failed to fetch admin all reviews');
     return [];
   }

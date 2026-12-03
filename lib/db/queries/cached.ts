@@ -1,4 +1,5 @@
 import { unstable_cache, updateTag, revalidateTag } from 'next/cache';
+import { readFailedThisRequest } from '@/lib/db/read-failure';
 import { getPublishedEvents, getEventBySlug } from './events';
 import { getAvailableProducts, getProductBySlug } from './products';
 import { getDisplayedEcclesias, getEcclesiaCount } from './ecclesias';
@@ -32,6 +33,11 @@ export const CACHE_TAGS = {
   productReviews: (productId: string) => `reviews:product:${productId}`,
 } as const;
 
+/** Carries a fallback value out of the cache function without storing it. */
+class UncachedFallback {
+  constructor(readonly value: unknown) {}
+}
+
 /**
  * Safe caching wrapper that utilizes Next.js Data Cache in HTTP/SSR context
  * while cleanly falling back to direct query execution in standalone worker/test scripts.
@@ -41,11 +47,22 @@ function safeCache<T extends (...args: any[]) => Promise<any>>(
   keyParts?: string[],
   options?: { revalidate?: number | false; tags?: string[] }
 ): T {
-  const cachedFn = unstable_cache(cb, keyParts, options);
+  // A read that failed and fell back (an empty list, a default) must not be stored:
+  // it would keep the page empty until the cache expires, long after the database is back.
+  const cachedFn = unstable_cache(
+    async (...args: Parameters<T>) => {
+      const value = await cb(...args);
+      if (readFailedThisRequest()) throw new UncachedFallback(value);
+      return value;
+    },
+    keyParts,
+    options
+  );
   return (async (...args: Parameters<T>) => {
     try {
       return await cachedFn(...args);
     } catch (err: any) {
+      if (err instanceof UncachedFallback) return err.value;
       if (
         err?.message?.includes('incrementalCache missing') ||
         err?.message?.includes('Invariant: static generation') ||

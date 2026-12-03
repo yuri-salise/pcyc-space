@@ -1,5 +1,6 @@
 import { cache } from 'react';
 import { db } from '@/lib/db';
+import { markReadFailed } from '@/lib/db/read-failure';
 import { ecclesias, type Ecclesia } from '@/lib/db/schema/ecclesias';
 import { eq, asc, count } from 'drizzle-orm';
 import { logger } from '@/lib/logger';
@@ -23,6 +24,7 @@ export const getDisplayedEcclesias = cache(async function getDisplayedEcclesias(
     ) {
       throw error;
     }
+    markReadFailed();
     logger.error({ error: error?.message || error }, 'Failed to fetch displayed ecclesias');
     return [];
   }
@@ -46,6 +48,7 @@ export const getAllEcclesias = cache(async function getAllEcclesias(): Promise<E
     ) {
       throw error;
     }
+    markReadFailed();
     logger.error({ error: error?.message || error }, 'Failed to fetch all ecclesias for admin');
     return [];
   }
@@ -70,6 +73,7 @@ export const getEcclesiaCount = cache(async function getEcclesiaCount(): Promise
     ) {
       throw error;
     }
+    markReadFailed();
     logger.error({ error: error?.message || error }, 'Failed to count ecclesias');
     return 0;
   }
@@ -96,6 +100,7 @@ export const getEcclesiaById = cache(async function getEcclesiaById(id: string):
     ) {
       throw error;
     }
+    markReadFailed();
     logger.error({ error: error?.message || error, id }, 'Failed to fetch ecclesia by id');
     return null;
   }
