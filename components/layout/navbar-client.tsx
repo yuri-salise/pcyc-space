@@ -2,7 +2,7 @@
 
 import React, { useState, useEffect } from 'react';
 import Link from 'next/link';
-import { PcycLogo } from '@/components/brand/pcyc-logo';
+import { BrandLockup } from '@/components/brand/brand-lockup';
 import { usePathname } from 'next/navigation';
 import { Menu, User, LogIn, ShoppingBag } from 'lucide-react';
 import { motion } from 'motion/react';
@@ -57,22 +57,7 @@ export function NavbarClient({
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="flex items-center justify-between">
             {/* Brand Logo */}
-            <Link
-              href="/"
-              className="flex items-center gap-3 group focus:outline-none"
-            >
-              <div className="relative h-10 w-10 sm:h-11 sm:w-11 rounded-2xl overflow-hidden bg-[#2c3324] dark:bg-[#1f271a] p-1.5 flex items-center justify-center shadow-sm border border-transparent dark:border-[#38452f] group-hover:scale-105 transition-transform duration-200">
-                <PcycLogo className="h-full w-full" />
-              </div>
-              <div className="flex flex-col">
-                <span className="font-semibold text-lg sm:text-xl text-[#2c3324] dark:text-[#fefcf1] leading-tight tracking-tight">
-                  PCYC Space
-                </span>
-                <span className="text-xs sm:text-xs font-medium text-[#555b4e] dark:text-[#a3ab98]">
-                  Philippine Christadelphians
-                </span>
-              </div>
-            </Link>
+            <BrandLockup />
 
             {/* Desktop Navigation Links */}
             <nav className="hidden md:flex items-center gap-1 neu-inset px-1.5 py-1.5 rounded-2xl">

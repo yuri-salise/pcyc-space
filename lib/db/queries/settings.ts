@@ -1,5 +1,6 @@
 import { cache } from 'react';
 import { db } from '@/lib/db';
+import { markReadFailed } from '@/lib/db/read-failure';
 import { siteSettings } from '@/lib/db/schema/settings';
 import { eq } from 'drizzle-orm';
 import { logger } from '@/lib/logger';
@@ -25,6 +26,7 @@ export const getSiteSetting = cache(async function getSiteSetting(key: string, d
     ) {
       throw error;
     }
+    markReadFailed();
     logger.error({ error: error?.message || error, key }, 'Failed to fetch site setting');
     return defaultValue;
   }
@@ -47,6 +49,7 @@ export const getYouthAndFriendsCount = cache(async function getYouthAndFriendsCo
     ) {
       throw error;
     }
+    markReadFailed();
     logger.error({ error: error?.message || error }, 'Failed to fetch youth and friends count');
     return 150;
   }

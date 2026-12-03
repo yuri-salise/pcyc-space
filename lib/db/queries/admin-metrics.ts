@@ -1,5 +1,6 @@
 import { cache } from 'react';
 import { db } from '@/lib/db';
+import { markReadFailed } from '@/lib/db/read-failure';
 import { ecclesias } from '@/lib/db/schema/ecclesias';
 import { events } from '@/lib/db/schema/events';
 import { products } from '@/lib/db/schema/products';
@@ -69,6 +70,7 @@ export const getAdminOverviewMetrics = cache(async function getAdminOverviewMetr
     ) {
       throw error;
     }
+    markReadFailed();
     logger.error({ error: error?.message || error }, 'Failed to compute admin overview metrics');
     return {
       totalEcclesias: 0,

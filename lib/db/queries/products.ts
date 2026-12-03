@@ -1,5 +1,6 @@
 import { cache } from 'react';
 import { db } from '@/lib/db';
+import { markReadFailed } from '@/lib/db/read-failure';
 import { products, type Product } from '@/lib/db/schema/products';
 import { eq, desc, and } from 'drizzle-orm';
 import { logger } from '@/lib/logger';
@@ -34,6 +35,7 @@ export const getAvailableProducts = cache(async function getAvailableProducts(ca
     ) {
       throw error;
     }
+    markReadFailed();
     logger.error({ error: error?.message || error, category }, 'Failed to fetch available products');
     return [];
   }
@@ -54,6 +56,7 @@ export const getAllProducts = cache(async function getAllProducts(): Promise<Pro
     ) {
       throw error;
     }
+    markReadFailed();
     logger.error({ error: error?.message || error }, 'Failed to fetch all products for admin');
     return [];
   }
@@ -80,6 +83,7 @@ export const getProductBySlug = cache(async function getProductBySlug(slug: stri
     ) {
       throw error;
     }
+    markReadFailed();
     logger.error({ error: error?.message || error, slug }, 'Failed to fetch product by slug');
     return null;
   }
@@ -106,6 +110,7 @@ export const getProductById = cache(async function getProductById(id: string): P
     ) {
       throw error;
     }
+    markReadFailed();
     logger.error({ error: error?.message || error, id }, 'Failed to fetch product by id');
     return null;
   }

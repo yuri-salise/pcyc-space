@@ -1,6 +1,10 @@
 /**
  * Ready-to-copy HTML Templates for Supabase Auth Custom SMTP
  *
+ * The links open this site's /api/auth/callback with a one-time token, which it verifies on
+ * the server. Unlike {{ .ConfirmationURL }}, this works when the email is opened on another
+ * device or browser than the one used to sign up. Site URL must be https://www.pcyc-space.app.
+ *
  * Instructions for Supabase Dashboard:
  * 1. Navigate to: Authentication -> Email Templates
  * 2. In "Confirm signup", paste `SUPABASE_CONFIRM_SIGNUP_HTML`
@@ -38,7 +42,7 @@ export const SUPABASE_CONFIRM_SIGNUP_HTML = `<!DOCTYPE html>
                     <table border="0" cellpadding="0" cellspacing="0">
                       <tr>
                         <td align="center" style="background-color: #e0a861; border-radius: 12px; box-shadow: 0 4px 12px rgba(224, 168, 97, 0.35);">
-                          <a href="{{ .ConfirmationURL }}" target="_blank" style="display: inline-block; padding: 14px 32px; font-size: 14px; font-weight: bold; color: #2c3324; text-decoration: none; border-radius: 12px;">
+                          <a href="{{ .SiteURL }}/api/auth/callback?token_hash={{ .TokenHash }}&amp;type=email" target="_blank" style="display: inline-block; padding: 14px 32px; font-size: 14px; font-weight: bold; color: #2c3324; text-decoration: none; border-radius: 12px;">
                             Confirm My Account &rarr;
                           </a>
                         </td>
@@ -50,7 +54,7 @@ export const SUPABASE_CONFIRM_SIGNUP_HTML = `<!DOCTYPE html>
 
               <p style="margin: 0; font-size: 13px; color: #707666;">
                 Or copy and paste this confirmation link into your browser:<br />
-                <a href="{{ .ConfirmationURL }}" style="color: #ca914a; word-break: break-all;">{{ .ConfirmationURL }}</a>
+                <a href="{{ .SiteURL }}/api/auth/callback?token_hash={{ .TokenHash }}&amp;type=email" style="color: #ca914a; word-break: break-all;">{{ .SiteURL }}/api/auth/callback?token_hash={{ .TokenHash }}&amp;type=email</a>
               </p>
             </td>
           </tr>
@@ -95,7 +99,7 @@ export const SUPABASE_RESET_PASSWORD_HTML = `<!DOCTYPE html>
                     <table border="0" cellpadding="0" cellspacing="0">
                       <tr>
                         <td align="center" style="background-color: #e0a861; border-radius: 12px; box-shadow: 0 4px 12px rgba(224, 168, 97, 0.35);">
-                          <a href="{{ .ConfirmationURL }}" target="_blank" style="display: inline-block; padding: 14px 32px; font-size: 14px; font-weight: bold; color: #2c3324; text-decoration: none; border-radius: 12px;">
+                          <a href="{{ .SiteURL }}/api/auth/callback?token_hash={{ .TokenHash }}&amp;type=recovery" target="_blank" style="display: inline-block; padding: 14px 32px; font-size: 14px; font-weight: bold; color: #2c3324; text-decoration: none; border-radius: 12px;">
                             Reset Password &rarr;
                           </a>
                         </td>

@@ -1,6 +1,5 @@
 import React from 'react';
-import Link from 'next/link';
-import Image from 'next/image';
+import { BrandLockup } from '@/components/brand/brand-lockup';
 import { RegisterForm } from '@/components/domain/auth/register-form';
 import { getCachedDisplayedEcclesias } from '@/lib/db/queries/cached';
 
@@ -19,17 +18,7 @@ export default async function RegisterPage() {
       <div className="w-full max-w-lg space-y-6">
         {/* Brand Header */}
         <div className="text-center space-y-2">
-          <Link href="/" className="inline-flex items-center justify-center">
-            <div className="h-14 w-14 rounded-2xl bg-[#2c3324] p-2 flex items-center justify-center shadow-md">
-              <Image
-                src="/images/logo/pcyc-transparent-logo.png"
-                alt="PCYC Logo"
-                width={44}
-                height={44}
-                className="object-contain"
-              />
-            </div>
-          </Link>
+          <BrandLockup className="text-[1.375rem]" logoClassName="h-16 sm:h-20" />
           <h1 className="text-2xl sm:text-3xl font-semibold text-[#2c3324] dark:text-[#fefcf1]">
             Join PCYC Fellowship
           </h1>
