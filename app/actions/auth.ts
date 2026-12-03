@@ -2,7 +2,7 @@
 
 import { redirect } from 'next/navigation';
 import { revalidatePath } from 'next/cache';
-import { createServerSupabaseClient } from '@/lib/supabase/server';
+import { createOtpAuthClient, createServerSupabaseClient } from '@/lib/supabase/server';
 import { db } from '@/lib/db';
 import { profiles } from '@/lib/db/schema/users';
 import { notifications } from '@/lib/db/schema/notifications';
@@ -147,7 +147,7 @@ export async function loginAction(
     error = result.error;
 
     if (error && (error.code === 'email_not_confirmed' || /email not confirmed/i.test(error.message))) {
-      await supabase.auth.resend({ type: 'signup', email: parsed.data.email }).catch(() => {});
+      await createOtpAuthClient().auth.resend({ type: 'signup', email: parsed.data.email }).catch(() => {});
       return {
         success: false,
         pendingEmail: parsed.data.email,
@@ -206,8 +206,8 @@ export async function registerAction(
 
   let authData, authError;
   try {
-    const supabase = await createServerSupabaseClient();
-    const result = await supabase.auth.signUp({
+    const otpClient = createOtpAuthClient();
+    const result = await otpClient.auth.signUp({
       email: parsed.data.email,
       password: parsed.data.password,
       options: {
@@ -279,6 +279,11 @@ export async function registerAction(
     }
 
     if (authData.session) {
+      const supabase = await createServerSupabaseClient();
+      await supabase.auth.setSession({
+        access_token: authData.session.access_token,
+        refresh_token: authData.session.refresh_token,
+      });
       await sendWelcomeOnce(authData.user.id);
       revalidatePath('/', 'layout');
       redirect('/portal');
@@ -374,8 +379,8 @@ export async function resetPasswordAction(
 
   let error;
   try {
-    const supabase = await createServerSupabaseClient();
-    const result = await supabase.auth.resetPasswordForEmail(parsed.data.email);
+    const otpClient = createOtpAuthClient();
+    const result = await otpClient.auth.resetPasswordForEmail(parsed.data.email);
     error = result.error;
   } catch (err: unknown) {
     logger.error({ email: parsed.data.email, error: errMsg(err) }, 'Network error during password reset');
@@ -470,8 +475,8 @@ export async function requestSignupOtpAction(
   }
 
   try {
-    const supabase = await createServerSupabaseClient();
-    const { error } = await supabase.auth.resend({
+    const otpClient = createOtpAuthClient();
+    const { error } = await otpClient.auth.resend({
       type: 'signup',
       email: parsed.data.email,
     });
@@ -511,11 +516,11 @@ export async function resendOtpAction(
   }
 
   try {
-    const supabase = await createServerSupabaseClient();
+    const otpClient = createOtpAuthClient();
     const { error } =
       purpose === 'signup'
-        ? await supabase.auth.resend({ type: 'signup', email: parsed.data.email })
-        : await supabase.auth.resetPasswordForEmail(parsed.data.email);
+        ? await otpClient.auth.resend({ type: 'signup', email: parsed.data.email })
+        : await otpClient.auth.resetPasswordForEmail(parsed.data.email);
 
     if (error) {
       logger.warn({ email: parsed.data.email, purpose, error: error.message }, 'Failed to resend OTP');

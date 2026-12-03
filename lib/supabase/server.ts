@@ -1,4 +1,5 @@
 import { createServerClient } from '@supabase/ssr';
+import { createClient as createSupabaseClient } from '@supabase/supabase-js';
 import { cookies } from 'next/headers';
 
 /**
@@ -38,3 +39,28 @@ export async function createClient() {
 }
 
 export const createServerSupabaseClient = createClient;
+
+/**
+ * Creates a stateless implicit-flow Supabase client for dispatching 6-digit email OTPs.
+ *
+ * `@supabase/ssr`'s `createServerClient` hardcodes `flowType: 'pkce'`, which attaches a
+ * `code_challenge` to `signUp`, `resend`, and `resetPasswordForEmail` and causes GoTrue to
+ * store `pkce_`-prefixed tokens that cannot be verified by 6-digit `verifyOtp({ email, token })`.
+ */
+export function createOtpAuthClient() {
+  const supabaseUrl = process.env.NEXT_PUBLIC_SUPABASE_URL;
+  const supabaseAnonKey = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY;
+
+  if (!supabaseUrl || !supabaseAnonKey) {
+    throw new Error('Missing Supabase environment variables. Please check your .env file.');
+  }
+
+  return createSupabaseClient(supabaseUrl, supabaseAnonKey, {
+    auth: {
+      flowType: 'implicit',
+      persistSession: false,
+      autoRefreshToken: false,
+      detectSessionInUrl: false,
+    },
+  });
+}
