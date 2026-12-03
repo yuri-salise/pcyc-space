@@ -63,8 +63,8 @@ function VerifyEmailContent() {
           </h1>
           <p className="text-xs sm:text-sm text-[#555b4e] dark:text-[#a3ab98]">
             {showOtpStep
-              ? 'Enter the 6-digit verification code sent to your inbox.'
-              : 'Request a fresh 6-digit code or enter one you already received to confirm your account.'}
+              ? 'Enter the verification code sent to your inbox.'
+              : 'Request a fresh verification code or enter one you already received to confirm your account.'}
           </p>
         </div>
       </div>
@@ -76,7 +76,7 @@ function VerifyEmailContent() {
           action={verifyEmailOtpAction}
           initialMessage={
             manualEmail
-              ? 'Enter the 6-digit verification code from your inbox.'
+              ? 'Enter the verification code from your inbox.'
               : state?.message
           }
           initialCooldown={manualEmail ? 0 : 30}
@@ -101,7 +101,7 @@ function VerifyEmailContent() {
                 Confirm Your Email
               </CardTitle>
               <CardDescription className="text-xs text-[#555b4e] dark:text-[#a3ab98]">
-                Registered earlier and couldn&apos;t confirm? Enter your email to get a new 6-digit code—works on any device or browser.
+                Registered earlier and couldn&apos;t confirm? Enter your email to get a new verification code—works on any device or browser.
               </CardDescription>
             </CardHeader>
 
@@ -137,7 +137,7 @@ function VerifyEmailContent() {
                 isLoading={isPending}
               >
                 <Key weight="bold" className="h-4 w-4" />
-                <span>Send New 6-Digit Code</span>
+                <span>Send New Verification Code</span>
               </Button>
 
               <Button
@@ -149,7 +149,7 @@ function VerifyEmailContent() {
                 onClick={handleEnterExistingCode}
               >
                 <ShieldCheck weight="bold" className="h-4 w-4" />
-                <span>I already have a 6-digit code</span>
+                <span>I already have a verification code</span>
               </Button>
 
               <div className="flex items-center justify-between w-full pt-2 text-xs">

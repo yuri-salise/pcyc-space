@@ -18,7 +18,7 @@ export const verifyOtpSchema = z.object({
   token: z
     .string()
     .trim()
-    .regex(/^\d{6}$/, 'Please enter the 6-digit code from your email'),
+    .regex(/^\d{6,10}$/, 'Please enter the verification code from your email'),
 });
 
 export const registerSchema = z

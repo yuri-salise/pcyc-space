@@ -151,7 +151,7 @@ export async function loginAction(
       return {
         success: false,
         pendingEmail: parsed.data.email,
-        message: `Your email isn't confirmed yet. We sent a 6-digit code to ${parsed.data.email}—enter it below to finish signing in.`,
+        message: `Your email isn't confirmed yet. We sent a verification code to ${parsed.data.email}—enter it below to finish signing in.`,
       };
     }
   } catch (err: unknown) {
@@ -293,7 +293,7 @@ export async function registerAction(
   return {
     success: true,
     pendingEmail: parsed.data.email,
-    message: `We sent a 6-digit verification code to ${parsed.data.email}.`,
+    message: `We sent a verification code to ${parsed.data.email}.`,
   };
 }
 
@@ -314,7 +314,7 @@ export async function verifyEmailOtpAction(
     return {
       success: false,
       pendingEmail: email,
-      error: parsed.error.flatten().fieldErrors.token?.[0] || 'Please enter the 6-digit code from your email.',
+      error: parsed.error.flatten().fieldErrors.token?.[0] || 'Please enter the verification code from your email.',
       fieldErrors: parsed.error.flatten().fieldErrors,
     };
   }
@@ -350,7 +350,7 @@ export async function verifyEmailOtpAction(
     return {
       success: false,
       pendingEmail: parsed.data.email,
-      error: 'Invalid or expired 6-digit code. Please check your inbox or request a new code.',
+      error: 'Invalid or expired verification code. Please check your inbox or request a new code.',
     };
   }
 
@@ -401,7 +401,7 @@ export async function resetPasswordAction(
   return {
     success: true,
     pendingEmail: parsed.data.email,
-    message: `We sent a 6-digit recovery code to ${parsed.data.email}.`,
+    message: `We sent a recovery code to ${parsed.data.email}.`,
   };
 }
 
@@ -421,7 +421,7 @@ export async function verifyRecoveryOtpAction(
     return {
       success: false,
       pendingEmail: email,
-      error: parsed.error.flatten().fieldErrors.token?.[0] || 'Please enter the 6-digit recovery code.',
+      error: parsed.error.flatten().fieldErrors.token?.[0] || 'Please enter the recovery code from your email.',
       fieldErrors: parsed.error.flatten().fieldErrors,
     };
   }
@@ -449,7 +449,7 @@ export async function verifyRecoveryOtpAction(
     return {
       success: false,
       pendingEmail: parsed.data.email,
-      error: 'Invalid or expired 6-digit code. Please check your inbox or request a new code.',
+      error: 'Invalid or expired verification code. Please check your inbox or request a new code.',
     };
   }
 
@@ -492,7 +492,7 @@ export async function requestSignupOtpAction(
     return {
       success: true,
       pendingEmail: parsed.data.email,
-      message: `We sent a new 6-digit verification code to ${parsed.data.email}.`,
+      message: `We sent a new verification code to ${parsed.data.email}.`,
     };
   } catch (err: unknown) {
     logger.error({ email: parsed.data.email, error: errMsg(err) }, 'Network error requesting signup OTP');
@@ -529,7 +529,7 @@ export async function resendOtpAction(
 
     return {
       success: true,
-      message: `A new 6-digit code was sent to ${parsed.data.email}.`,
+      message: `A new verification code was sent to ${parsed.data.email}.`,
     };
   } catch (err: unknown) {
     logger.error({ email: parsed.data.email, purpose, error: errMsg(err) }, 'Network error resending OTP');

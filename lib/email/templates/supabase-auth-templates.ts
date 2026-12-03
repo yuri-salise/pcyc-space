@@ -1,12 +1,13 @@
 /**
  * Ready-to-copy HTML Templates for Supabase Auth Custom SMTP
  *
- * Sign-up confirmation and password recovery send a 6-digit one-time code ({{ .Token }})
- * with no confirmation buttons or links, so SMTP click-tracking and inbox link scanners
- * never rewrite or pre-consume tokens, and codes work across any device or browser.
+ * Sign-up confirmation and password recovery send a one-time code ({{ .Token }}, 6-10 digits
+ * depending on Supabase's Email OTP Length setting) with no confirmation buttons or links, so
+ * SMTP click-tracking and inbox link scanners never rewrite or pre-consume tokens, and codes
+ * work across any device or browser.
  *
  * Instructions for Supabase Dashboard:
- * 1. Navigate to: Authentication -> Providers -> Email and verify "Email OTP Length" is 6 digits.
+ * 1. Navigate to: Authentication -> Providers -> Email and check "Email OTP Length" (6-10 digits).
  * 2. Navigate to: Authentication -> Email Templates
  * 3. In "Confirm signup", paste `SUPABASE_CONFIRM_SIGNUP_HTML`
  * 4. In "Reset Password", paste `SUPABASE_RESET_PASSWORD_HTML`
@@ -34,7 +35,7 @@ export const SUPABASE_CONFIRM_SIGNUP_HTML = `<!DOCTYPE html>
           <tr>
             <td style="padding: 32px; font-size: 15px; line-height: 1.6; color: #2c3324;">
               <p style="margin: 0 0 16px 0;">Grace and peace to you!</p>
-              <p style="margin: 0 0 20px 0;">Thank you for registering with <strong>PCYC Space</strong>. Enter this 6-digit verification code on the confirmation screen to activate your account:</p>
+              <p style="margin: 0 0 20px 0;">Thank you for registering with <strong>PCYC Space</strong>. Enter this verification code on the confirmation screen to activate your account:</p>
 
               <table border="0" cellpadding="0" cellspacing="0" width="100%" style="margin: 24px 0;">
                 <tr>
@@ -82,7 +83,7 @@ export const SUPABASE_RESET_PASSWORD_HTML = `<!DOCTYPE html>
           <tr>
             <td style="padding: 32px; font-size: 15px; line-height: 1.6; color: #2c3324;">
               <p style="margin: 0 0 16px 0;">Hello,</p>
-              <p style="margin: 0 0 20px 0;">We received a request to reset the password for your <strong>PCYC Space</strong> account. Enter this 6-digit recovery code on the password reset screen to choose a new password:</p>
+              <p style="margin: 0 0 20px 0;">We received a request to reset the password for your <strong>PCYC Space</strong> account. Enter this recovery code on the password reset screen to choose a new password:</p>
 
               <table border="0" cellpadding="0" cellspacing="0" width="100%" style="margin: 24px 0;">
                 <tr>

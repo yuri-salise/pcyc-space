@@ -29,7 +29,7 @@ function LoginForm() {
   useEffect(() => {
     // 1. Check query parameter error
     if (errorParam === 'auth_callback_failed') {
-      setUrlError('That verification session is invalid or has expired. Sign in or request a new 6-digit code.');
+      setUrlError('That verification session is invalid or has expired. Sign in or request a new verification code.');
     } else if (errorParam === 'auth_network_failure') {
       setUrlError('Unable to connect to the authentication server. Please try again.');
     }
@@ -45,7 +45,7 @@ function LoginForm() {
         const errorDesc = params.get('error_description');
 
         if (errorCode === 'otp_expired') {
-          setUrlError('That verification code has expired. Please request a new 6-digit code.');
+          setUrlError('That verification code has expired. Please request a new code.');
         } else if (errorDesc) {
           setUrlError(decodeURIComponent(errorDesc.replace(/\+/g, ' ')));
         }
@@ -98,7 +98,7 @@ function LoginForm() {
                     className="inline-flex items-center gap-1.5 font-semibold text-[#c0392b] dark:text-[#ef5350] hover:underline"
                   >
                     <ArrowClockwise weight="bold" className="h-3.5 w-3.5" />
-                    <span>Request New 6-Digit Code &rarr;</span>
+                    <span>Request New Code &rarr;</span>
                   </Link>
                 </div>
               )}
@@ -172,7 +172,7 @@ function LoginForm() {
                 href="/verify-email"
                 className="text-[#775a26] dark:text-[#e2c08d] font-semibold hover:underline"
               >
-                Verify with a 6-digit code
+                Verify with a code
               </Link>
             </div>
           </div>

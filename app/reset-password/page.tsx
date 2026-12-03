@@ -37,8 +37,8 @@ export default function ResetPasswordPage() {
             </h1>
             <p className="text-xs sm:text-sm text-[#555b4e] dark:text-[#a3ab98]">
               {showOtpStep
-                ? 'Enter the 6-digit recovery code from your email to continue.'
-                : 'Enter your registered email address to receive a 6-digit recovery code.'}
+                ? 'Enter the recovery code from your email to continue.'
+                : 'Enter your registered email address to receive a recovery code.'}
             </p>
           </div>
         </div>
@@ -59,7 +59,7 @@ export default function ResetPasswordPage() {
                   Send Recovery Code
                 </CardTitle>
                 <CardDescription className="text-xs text-[#555b4e] dark:text-[#a3ab98]">
-                  We&apos;ll send a one-time 6-digit code to your inbox—works on any device or browser.
+                  We&apos;ll send a one-time recovery code to your inbox—works on any device or browser.
                 </CardDescription>
               </CardHeader>
 
@@ -90,7 +90,7 @@ export default function ResetPasswordPage() {
                   isLoading={isPending}
                 >
                   <Key weight="bold" className="h-4 w-4" />
-                  <span>Send 6-Digit Code</span>
+                  <span>Send Recovery Code</span>
                 </Button>
 
                 <div className="text-center pt-1">

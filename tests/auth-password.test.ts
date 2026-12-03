@@ -61,19 +61,25 @@ describe('Auth Password & Registration Validation Tests', () => {
     assert.equal(result.success, true, 'Valid login credentials should pass');
   });
 
-  it('should accept a valid 6-digit OTP code and trim surrounding whitespace', () => {
-    const parsed = verifyOtpSchema.safeParse({
-      email: 'member@pcyc.ph',
-      token: ' 482910 ',
-    });
-    assert.equal(parsed.success, true);
-    if (parsed.success) {
-      assert.equal(parsed.data.token, '482910');
+  it('should accept valid 6 to 10 digit OTP codes and trim surrounding whitespace', () => {
+    for (const [raw, expected] of [
+      [' 482910 ', '482910'],
+      ['49157819', '49157819'],
+      ['1234567890', '1234567890'],
+    ]) {
+      const parsed = verifyOtpSchema.safeParse({
+        email: 'member@pcyc.ph',
+        token: raw,
+      });
+      assert.equal(parsed.success, true, `Expected "${raw}" to pass`);
+      if (parsed.success) {
+        assert.equal(parsed.data.token, expected);
+      }
     }
   });
 
-  it('should reject non-6-digit OTP codes', () => {
-    for (const badToken of ['12345', '1234567', '12ab56', '']) {
+  it('should reject OTP codes shorter than 6 digits, longer than 10 digits, or non-numeric', () => {
+    for (const badToken of ['12345', '12345678901', '12ab5678', '']) {
       const parsed = verifyOtpSchema.safeParse({
         email: 'member@pcyc.ph',
         token: badToken,

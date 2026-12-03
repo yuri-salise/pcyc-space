@@ -242,7 +242,7 @@ export function RegisterForm({ ecclesias }: RegisterFormProps) {
               className={buttonClass({ variant: 'gold-subtle', size: 'sm', className: 'w-full rounded-xl' })}
             >
               <ShieldCheck weight="bold" className="h-4 w-4" />
-              <span>Verify Account with 6-Digit Code</span>
+              <span>Verify Account with Verification Code</span>
             </Link>
           </div>
 

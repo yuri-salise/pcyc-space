@@ -62,7 +62,7 @@ export function OtpVerificationCard({
         setCode('');
         setResendFeedback({
           type: 'ok',
-          text: res.message || `Sent a fresh 6-digit code to ${email}.`,
+          text: res.message || `Sent a fresh verification code to ${email}.`,
         });
       } else {
         setResendFeedback({
@@ -100,12 +100,12 @@ export function OtpVerificationCard({
               <EnvelopeSimpleOpen weight="duotone" className="h-6 w-6" />
             </div>
             <CardTitle className="text-2xl tracking-tight text-[#2c3324] dark:text-[#fefcf1]">
-              Enter your 6-digit code
+              Enter your verification code
             </CardTitle>
             <CardDescription className="text-xs sm:text-sm text-[#555b4e] dark:text-[#a3ab98] leading-relaxed">
               {purpose === 'signup'
-                ? 'Type the 6-digit verification code sent to '
-                : 'Type the 6-digit recovery code sent to '}
+                ? 'Type the verification code sent to '
+                : 'Type the recovery code sent to '}
               <span className="font-semibold text-[#2c3324] dark:text-[#fefcf1] break-all">{email}</span>
             </CardDescription>
           </CardHeader>
@@ -130,7 +130,7 @@ export function OtpVerificationCard({
                 htmlFor="otp-token"
                 className="block text-xs font-semibold uppercase tracking-wider text-center text-[#555b4e] dark:text-[#a3ab98]"
               >
-                6-Digit Verification Code
+                Verification Code
               </label>
               <input
                 id="otp-token"
@@ -138,14 +138,14 @@ export function OtpVerificationCard({
                 type="text"
                 inputMode="numeric"
                 autoComplete="one-time-code"
-                pattern="[0-9]{6}"
-                maxLength={6}
-                placeholder="000000"
+                pattern="[0-9]{6,10}"
+                maxLength={10}
+                placeholder="••••••••"
                 required
                 autoFocus
                 value={code}
-                onChange={(e) => setCode(e.target.value.replace(/\D/g, '').slice(0, 6))}
-                className="flex h-14 w-full rounded-2xl border border-[#e6e1d4] dark:border-[#2c3428] bg-[#fefcf1]/80 dark:bg-[#0f130e] px-4 text-center font-mono text-2xl sm:text-3xl font-semibold tabular-nums tracking-[0.5em] indent-[0.5em] text-[#2c3324] dark:text-[#fefcf1] placeholder:text-[#c5ccc0] dark:placeholder:text-[#333c2e] transition-colors focus:border-[#e0a861] dark:focus:border-[#e0a861] focus:bg-white dark:focus:bg-[#191f17] focus:outline-none focus:ring-2 focus:ring-[#e0a861]/25"
+                onChange={(e) => setCode(e.target.value.replace(/\D/g, '').slice(0, 10))}
+                className="flex h-14 w-full rounded-2xl border border-[#e6e1d4] dark:border-[#2c3428] bg-[#fefcf1]/80 dark:bg-[#0f130e] px-4 text-center font-mono text-2xl sm:text-3xl font-semibold tabular-nums tracking-[0.3em] indent-[0.3em] text-[#2c3324] dark:text-[#fefcf1] placeholder:text-[#c5ccc0] dark:placeholder:text-[#333c2e] transition-colors focus:border-[#e0a861] dark:focus:border-[#e0a861] focus:bg-white dark:focus:bg-[#191f17] focus:outline-none focus:ring-2 focus:ring-[#e0a861]/25"
               />
               <p className="text-[11px] text-center text-[#6b7261] dark:text-[#8c9481]">
                 Check your spam or promotions folder if it hasn&apos;t arrived within a minute.
@@ -159,7 +159,7 @@ export function OtpVerificationCard({
               variant="primary"
               size="lg"
               isLoading={isPending}
-              disabled={code.length !== 6 || isPending}
+              disabled={code.length < 6 || isPending}
               className="w-full"
             >
               <ShieldCheck weight="bold" className="h-4 w-4" />
