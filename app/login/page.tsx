@@ -8,7 +8,8 @@ import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { PasswordInput } from '@/components/ui/password-input';
 import { Card, CardContent, CardFooter, CardHeader, CardTitle, CardDescription } from '@/components/ui/card';
-import { loginAction, ActionState } from '@/app/actions/auth';
+import { loginAction, verifyEmailOtpAction, ActionState } from '@/app/actions/auth';
+import { OtpVerificationCard } from '@/components/domain/auth/otp-verification-card';
 import { SignIn, WarningCircle, CircleNotch, ArrowClockwise } from '@phosphor-icons/react/dist/ssr';
 import { motion } from 'motion/react';
 
@@ -18,6 +19,7 @@ const initialState: ActionState = {
 
 function LoginForm() {
   const [state, formAction, isPending] = useActionState(loginAction, initialState);
+  const [stepDismissed, setStepDismissed] = useState(false);
   const searchParams = useSearchParams();
   const redirectTo = searchParams.get('redirectTo') || searchParams.get('redirect') || '';
   const errorParam = searchParams.get('error');
@@ -27,7 +29,7 @@ function LoginForm() {
   useEffect(() => {
     // 1. Check query parameter error
     if (errorParam === 'auth_callback_failed') {
-      setUrlError('The recovery or confirmation link is invalid or has expired.');
+      setUrlError('That verification session is invalid or has expired. Sign in or request a new 6-digit code.');
     } else if (errorParam === 'auth_network_failure') {
       setUrlError('Unable to connect to the authentication server. Please try again.');
     }
@@ -43,7 +45,7 @@ function LoginForm() {
         const errorDesc = params.get('error_description');
 
         if (errorCode === 'otp_expired') {
-          setUrlError('This password recovery link is invalid or has already expired. Please request a new one.');
+          setUrlError('That verification code has expired. Please request a new 6-digit code.');
         } else if (errorDesc) {
           setUrlError(decodeURIComponent(errorDesc.replace(/\+/g, ' ')));
         }
@@ -53,11 +55,24 @@ function LoginForm() {
     }
   }, [errorParam]);
 
+  if (!stepDismissed && state?.pendingEmail) {
+    return (
+      <OtpVerificationCard
+        email={state.pendingEmail}
+        purpose="signup"
+        action={verifyEmailOtpAction}
+        initialMessage={state.message}
+        redirectTo={redirectTo}
+        onBack={() => setStepDismissed(true)}
+      />
+    );
+  }
+
   const activeError = state?.error || urlError;
 
   return (
     <Card className="border-[#e6e1d4] dark:border-[#2c3428] shadow-xl rounded-3xl bg-white dark:bg-[#161b15]">
-      <form action={formAction}>
+      <form onSubmit={() => setStepDismissed(false)} action={formAction}>
         {redirectTo && <input type="hidden" name="redirectTo" value={redirectTo} />}
 
         <CardHeader className="space-y-1.5 pb-4">
@@ -83,7 +98,7 @@ function LoginForm() {
                     className="inline-flex items-center gap-1.5 font-semibold text-[#c0392b] dark:text-[#ef5350] hover:underline"
                   >
                     <ArrowClockwise weight="bold" className="h-3.5 w-3.5" />
-                    <span>Request New Reset Link &rarr;</span>
+                    <span>Request New 6-Digit Code &rarr;</span>
                   </Link>
                 </div>
               )}
@@ -141,14 +156,25 @@ function LoginForm() {
             )}
           </Button>
 
-          <div className="text-center text-xs text-[#555b4e] dark:text-[#a3ab98] pt-1">
-            Don&apos;t have an account yet?{' '}
-            <Link
-              href="/register"
-              className="text-[#775a26] dark:text-[#e2c08d] font-semibold hover:underline"
-            >
-              Join PCYC here
-            </Link>
+          <div className="text-center text-xs text-[#555b4e] dark:text-[#a3ab98] pt-1 space-y-1.5">
+            <div>
+              Don&apos;t have an account yet?{' '}
+              <Link
+                href="/register"
+                className="text-[#775a26] dark:text-[#e2c08d] font-semibold hover:underline"
+              >
+                Join PCYC here
+              </Link>
+            </div>
+            <div>
+              Need to confirm your email?{' '}
+              <Link
+                href="/verify-email"
+                className="text-[#775a26] dark:text-[#e2c08d] font-semibold hover:underline"
+              >
+                Verify with a 6-digit code
+              </Link>
+            </div>
           </div>
         </CardFooter>
       </form>

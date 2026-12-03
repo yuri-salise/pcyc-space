@@ -23,8 +23,9 @@ export interface RateLimitResult {
  */
 const ROUTE_POLICIES: Record<string, RateLimitConfig> = {
   '/login': { maxRequests: 10, windowMs: 60 * 1000 }, // 10 attempts per minute to prevent brute-force
-  '/register': { maxRequests: 6, windowMs: 60 * 1000 }, // 6 attempts per minute
-  '/reset-password': { maxRequests: 4, windowMs: 60 * 1000 }, // 4 attempts per minute
+  '/register': { maxRequests: 10, windowMs: 60 * 1000 }, // 10 attempts per minute (sign-up + 6-digit code step)
+  '/verify-email': { maxRequests: 10, windowMs: 60 * 1000 }, // 10 attempts per minute (request + 6-digit code step)
+  '/reset-password': { maxRequests: 10, windowMs: 60 * 1000 }, // 10 attempts per minute (request + 6-digit code step)
   '/admin/users': { maxRequests: 40, windowMs: 60 * 1000 }, // 40 requests per minute
   '/api/': { maxRequests: 60, windowMs: 60 * 1000 }, // 60 API calls per minute
   default: { maxRequests: 120, windowMs: 60 * 1000 }, // 120 page views per minute

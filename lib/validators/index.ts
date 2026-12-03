@@ -13,6 +13,14 @@ export const resetPasswordSchema = z.object({
   email: z.string().email('Please enter a valid email address'),
 });
 
+export const verifyOtpSchema = z.object({
+  email: z.string().email('Please enter a valid email address'),
+  token: z
+    .string()
+    .trim()
+    .regex(/^\d{6}$/, 'Please enter the 6-digit code from your email'),
+});
+
 export const registerSchema = z
   .object({
     email: z.string().email('Please enter a valid email address'),

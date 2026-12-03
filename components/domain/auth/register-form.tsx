@@ -2,18 +2,19 @@
 
 import React, { useState, useActionState } from 'react';
 import Link from 'next/link';
-import { Button } from '@/components/ui/button';
+import { Button, buttonClass } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { PasswordInput } from '@/components/ui/password-input';
 import { Select } from '@/components/ui/select';
 import { Card, CardContent, CardFooter, CardHeader, CardTitle, CardDescription } from '@/components/ui/card';
-import { registerAction, ActionState } from '@/app/actions/auth';
+import { registerAction, verifyEmailOtpAction, ActionState } from '@/app/actions/auth';
+import { OtpVerificationCard } from '@/components/domain/auth/otp-verification-card';
 import { type Ecclesia } from '@/lib/db/schema/ecclesias';
 import {
-  CheckCircle,
   WarningCircle,
   Calendar,
   CircleNotch,
+  ShieldCheck,
   UserPlus,
 } from '@phosphor-icons/react/dist/ssr';
 import { motion, AnimatePresence } from 'motion/react';
@@ -29,8 +30,21 @@ interface RegisterFormProps {
 export function RegisterForm({ ecclesias }: RegisterFormProps) {
   const [state, formAction, isPending] = useActionState(registerAction, initialState);
   const [designation, setDesignation] = useState<'BROTHER' | 'SISTER' | 'FRIEND'>('BROTHER');
+  const [stepDismissed, setStepDismissed] = useState(false);
 
   const isBaptized = designation === 'BROTHER' || designation === 'SISTER';
+
+  if (!stepDismissed && state?.pendingEmail) {
+    return (
+      <OtpVerificationCard
+        email={state.pendingEmail}
+        purpose="signup"
+        action={verifyEmailOtpAction}
+        initialMessage={state.message}
+        onBack={() => setStepDismissed(true)}
+      />
+    );
+  }
 
   return (
     <Card className="border-[#e6e1d4] dark:border-[#2c3428] shadow-xl rounded-3xl bg-white dark:bg-[#161b15]">
@@ -43,20 +57,13 @@ export function RegisterForm({ ecclesias }: RegisterFormProps) {
         </CardDescription>
       </CardHeader>
 
-      <form action={formAction}>
+      <form onSubmit={() => setStepDismissed(false)} action={formAction}>
         <CardContent className="space-y-5">
           {/* Status Notifications */}
           {state?.error && (
             <div className="p-3.5 rounded-2xl bg-[#fdf2f2] dark:bg-[#2d1815] border border-[#f5c6cb] dark:border-[#4d201b] text-[#c0392b] dark:text-[#ef5350] text-xs flex items-center gap-2.5 shadow-xs">
               <WarningCircle weight="fill" className="h-4 w-4 shrink-0" />
               <span>{state.error}</span>
-            </div>
-          )}
-
-          {state?.success && (
-            <div className="p-3.5 rounded-2xl bg-green-50 dark:bg-green-950/40 border border-green-200 dark:border-green-800 text-green-800 dark:text-green-300 text-xs flex items-center gap-2.5 shadow-xs">
-              <CheckCircle weight="fill" className="h-4 w-4 shrink-0" />
-              <span>{state.message}</span>
             </div>
           )}
 
@@ -225,6 +232,19 @@ export function RegisterForm({ ecclesias }: RegisterFormProps) {
               </>
             )}
           </Button>
+
+          <div className="w-full rounded-2xl border border-[#e6e1d4] dark:border-[#2c3428] bg-[#faf7ec]/70 dark:bg-[#0f130e]/70 p-3.5 text-center space-y-2.5">
+            <p className="text-xs text-[#555b4e] dark:text-[#a3ab98]">
+              Already signed up before and need to verify your email?
+            </p>
+            <Link
+              href="/verify-email"
+              className={buttonClass({ variant: 'gold-subtle', size: 'sm', className: 'w-full rounded-xl' })}
+            >
+              <ShieldCheck weight="bold" className="h-4 w-4" />
+              <span>Verify Account with 6-Digit Code</span>
+            </Link>
+          </div>
 
           <p className="text-center text-xs text-[#555b4e] dark:text-[#a3ab98]">
             Already registered?{' '}

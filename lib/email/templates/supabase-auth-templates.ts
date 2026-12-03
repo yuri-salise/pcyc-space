@@ -1,15 +1,15 @@
 /**
  * Ready-to-copy HTML Templates for Supabase Auth Custom SMTP
  *
- * The links open this site's /api/auth/callback with a one-time token, which it verifies on
- * the server. Unlike {{ .ConfirmationURL }}, this works when the email is opened on another
- * device or browser than the one used to sign up. Site URL must be https://www.pcyc-space.app.
+ * Sign-up confirmation and password recovery send a 6-digit one-time code ({{ .Token }})
+ * with no confirmation buttons or links, so SMTP click-tracking and inbox link scanners
+ * never rewrite or pre-consume tokens, and codes work across any device or browser.
  *
  * Instructions for Supabase Dashboard:
- * 1. Navigate to: Authentication -> Email Templates
- * 2. In "Confirm signup", paste `SUPABASE_CONFIRM_SIGNUP_HTML`
- * 3. In "Reset Password", paste `SUPABASE_RESET_PASSWORD_HTML`
- * 4. In "Magic Link", paste `SUPABASE_MAGIC_LINK_HTML`
+ * 1. Navigate to: Authentication -> Providers -> Email and verify "Email OTP Length" is 6 digits.
+ * 2. Navigate to: Authentication -> Email Templates
+ * 3. In "Confirm signup", paste `SUPABASE_CONFIRM_SIGNUP_HTML`
+ * 4. In "Reset Password", paste `SUPABASE_RESET_PASSWORD_HTML`
  */
 
 export const SUPABASE_CONFIRM_SIGNUP_HTML = `<!DOCTYPE html>
@@ -34,27 +34,18 @@ export const SUPABASE_CONFIRM_SIGNUP_HTML = `<!DOCTYPE html>
           <tr>
             <td style="padding: 32px; font-size: 15px; line-height: 1.6; color: #2c3324;">
               <p style="margin: 0 0 16px 0;">Grace and peace to you!</p>
-              <p style="margin: 0 0 20px 0;">Thank you for registering with <strong>PCYC Space</strong>. Please confirm your email address by clicking the button below:</p>
-              
+              <p style="margin: 0 0 20px 0;">Thank you for registering with <strong>PCYC Space</strong>. Enter this 6-digit verification code on the confirmation screen to activate your account:</p>
+
               <table border="0" cellpadding="0" cellspacing="0" width="100%" style="margin: 24px 0;">
                 <tr>
-                  <td align="center">
-                    <table border="0" cellpadding="0" cellspacing="0">
-                      <tr>
-                        <td align="center" style="background-color: #e0a861; border-radius: 12px; box-shadow: 0 4px 12px rgba(224, 168, 97, 0.35);">
-                          <a href="{{ .SiteURL }}/api/auth/callback?token_hash={{ .TokenHash }}&amp;type=email" target="_blank" style="display: inline-block; padding: 14px 32px; font-size: 14px; font-weight: bold; color: #2c3324; text-decoration: none; border-radius: 12px;">
-                            Confirm My Account &rarr;
-                          </a>
-                        </td>
-                      </tr>
-                    </table>
+                  <td align="center" style="background-color: #faf7ec; border: 1px solid #e6dfcb; border-radius: 14px; padding: 22px 24px;">
+                    <span style="display: inline-block; font-family: 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace; font-size: 32px; font-weight: bold; letter-spacing: 8px; color: #2c3324;">{{ .Token }}</span>
                   </td>
                 </tr>
               </table>
 
               <p style="margin: 0; font-size: 13px; color: #707666;">
-                Or copy and paste this confirmation link into your browser:<br />
-                <a href="{{ .SiteURL }}/api/auth/callback?token_hash={{ .TokenHash }}&amp;type=email" style="color: #ca914a; word-break: break-all;">{{ .SiteURL }}/api/auth/callback?token_hash={{ .TokenHash }}&amp;type=email</a>
+                This one-time code expires shortly and works on any device or browser. If you did not create a PCYC Space account, you can safely ignore this email.
               </p>
             </td>
           </tr>
@@ -91,26 +82,18 @@ export const SUPABASE_RESET_PASSWORD_HTML = `<!DOCTYPE html>
           <tr>
             <td style="padding: 32px; font-size: 15px; line-height: 1.6; color: #2c3324;">
               <p style="margin: 0 0 16px 0;">Hello,</p>
-              <p style="margin: 0 0 20px 0;">We received a request to reset your password for your <strong>PCYC Space</strong> account. Click the button below to choose a new password:</p>
-              
+              <p style="margin: 0 0 20px 0;">We received a request to reset the password for your <strong>PCYC Space</strong> account. Enter this 6-digit recovery code on the password reset screen to choose a new password:</p>
+
               <table border="0" cellpadding="0" cellspacing="0" width="100%" style="margin: 24px 0;">
                 <tr>
-                  <td align="center">
-                    <table border="0" cellpadding="0" cellspacing="0">
-                      <tr>
-                        <td align="center" style="background-color: #e0a861; border-radius: 12px; box-shadow: 0 4px 12px rgba(224, 168, 97, 0.35);">
-                          <a href="{{ .SiteURL }}/api/auth/callback?token_hash={{ .TokenHash }}&amp;type=recovery" target="_blank" style="display: inline-block; padding: 14px 32px; font-size: 14px; font-weight: bold; color: #2c3324; text-decoration: none; border-radius: 12px;">
-                            Reset Password &rarr;
-                          </a>
-                        </td>
-                      </tr>
-                    </table>
+                  <td align="center" style="background-color: #faf7ec; border: 1px solid #e6dfcb; border-radius: 14px; padding: 22px 24px;">
+                    <span style="display: inline-block; font-family: 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace; font-size: 32px; font-weight: bold; letter-spacing: 8px; color: #2c3324;">{{ .Token }}</span>
                   </td>
                 </tr>
               </table>
 
               <p style="margin: 0; font-size: 13px; color: #707666;">
-                If you did not request a password reset, you can safely ignore this email.
+                This one-time code expires shortly. If you did not request a password reset, you can safely ignore this email.
               </p>
             </td>
           </tr>
@@ -124,7 +107,9 @@ export const SUPABASE_RESET_PASSWORD_HTML = `<!DOCTYPE html>
     </tr>
   </table>
 </body>
-</html>`;export const SUPABASE_PASSWORD_CHANGED_HTML = `<!DOCTYPE html>
+</html>`;
+
+export const SUPABASE_PASSWORD_CHANGED_HTML = `<!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="utf-8" />

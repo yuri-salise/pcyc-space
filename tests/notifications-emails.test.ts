@@ -253,10 +253,18 @@ describe('Custom Email Templates & Design System Tests', () => {
   });
 
   describe('Supabase Auth Custom HTML Email Templates', () => {
-    it('should contain the {{ .ConfirmationURL }} placeholder for Supabase Dashboard', () => {
-      assert.ok(SUPABASE_CONFIRM_SIGNUP_HTML.includes('/api/auth/callback?token_hash={{ .TokenHash }}&amp;type=email'), 'Confirm signup must link to this site with a one-time token');
+    it('should render 6-digit {{ .Token }} code with no confirmation links or buttons', () => {
+      assert.ok(SUPABASE_CONFIRM_SIGNUP_HTML.includes('{{ .Token }}'), 'Confirm signup template must include 6-digit {{ .Token }}');
       assert.ok(SUPABASE_CONFIRM_SIGNUP_HTML.includes('PCYC Space'), 'Confirm signup template must have branding');
-      assert.ok(SUPABASE_RESET_PASSWORD_HTML.includes('/api/auth/callback?token_hash={{ .TokenHash }}&amp;type=recovery'), 'Reset password must link to this site with a one-time token');
+      assert.ok(!SUPABASE_CONFIRM_SIGNUP_HTML.includes('<a '), 'Confirm signup template must not contain links/buttons');
+      assert.ok(!SUPABASE_CONFIRM_SIGNUP_HTML.includes('ConfirmationURL'), 'Confirm signup template must not use ConfirmationURL');
+      assert.ok(!SUPABASE_CONFIRM_SIGNUP_HTML.includes('TokenHash'), 'Confirm signup template must not use TokenHash links');
+
+      assert.ok(SUPABASE_RESET_PASSWORD_HTML.includes('{{ .Token }}'), 'Reset password template must include 6-digit {{ .Token }}');
+      assert.ok(SUPABASE_RESET_PASSWORD_HTML.includes('PCYC Space'), 'Reset password template must have branding');
+      assert.ok(!SUPABASE_RESET_PASSWORD_HTML.includes('<a '), 'Reset password template must not contain links/buttons');
+      assert.ok(!SUPABASE_RESET_PASSWORD_HTML.includes('ConfirmationURL'), 'Reset password template must not use ConfirmationURL');
+      assert.ok(!SUPABASE_RESET_PASSWORD_HTML.includes('TokenHash'), 'Reset password template must not use TokenHash links');
     });
   });
 });

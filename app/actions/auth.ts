@@ -5,8 +5,14 @@ import { revalidatePath } from 'next/cache';
 import { createServerSupabaseClient } from '@/lib/supabase/server';
 import { db } from '@/lib/db';
 import { profiles } from '@/lib/db/schema/users';
-import { eq } from 'drizzle-orm';
-import { loginSchema, registerSchema, resetPasswordSchema } from '@/lib/validators';
+import { notifications } from '@/lib/db/schema/notifications';
+import { and, eq } from 'drizzle-orm';
+import {
+  loginSchema,
+  registerSchema,
+  resetPasswordSchema,
+  verifyOtpSchema,
+} from '@/lib/validators';
 import { logger } from '@/lib/logger';
 import { dispatchNotification } from '@/lib/notifications/dispatcher';
 import { renderWelcomeEmail } from '@/lib/email/templates/welcome';
@@ -23,18 +29,95 @@ export interface ActionState {
   fieldErrors?: Record<string, string[]>;
   /** A success message or general information. */
   message?: string;
+  /** Email address awaiting 6-digit OTP verification. */
+  pendingEmail?: string;
+}
+
+function errMsg(err: unknown): unknown {
+  return err instanceof Error ? err.message : err;
+}
+
+function sanitizeRedirectPath(raw: FormDataEntryValue | null): string | null {
+  if (typeof raw !== 'string') return null;
+  const trimmed = raw.trim();
+  if (!trimmed.startsWith('/') || trimmed.startsWith('//')) return null;
+  return trimmed;
+}
+
+async function resolveDestinationForUser(userId?: string, redirectTo?: string | null): Promise<string> {
+  if (userId) {
+    try {
+      const userProfile = await db
+        .select({ role: profiles.role })
+        .from(profiles)
+        .where(eq(profiles.id, userId))
+        .limit(1);
+
+      if (userProfile[0]?.role === 'ADMIN' || userProfile[0]?.role === 'SUPERADMIN') {
+        return redirectTo && redirectTo.startsWith('/admin') ? redirectTo : '/admin';
+      }
+    } catch (e) {
+      logger.error({ error: e }, 'Error checking role during auth routing');
+    }
+  }
+
+  if (redirectTo && !redirectTo.startsWith('/admin')) {
+    return redirectTo;
+  }
+  return '/portal';
+}
+
+async function sendWelcomeOnce(userId: string): Promise<void> {
+  try {
+    const existingWelcome = await db
+      .select({ id: notifications.id })
+      .from(notifications)
+      .where(and(eq(notifications.userId, userId), eq(notifications.type, 'ACCOUNT')))
+      .limit(1);
+
+    if (existingWelcome.length > 0) return;
+
+    const profileRows = await db
+      .select({
+        firstName: profiles.firstName,
+        lastName: profiles.lastName,
+        designation: profiles.designation,
+        ecclesia: profiles.ecclesia,
+        email: profiles.email,
+      })
+      .from(profiles)
+      .where(eq(profiles.id, userId))
+      .limit(1);
+
+    const profile = profileRows[0];
+    if (!profile) return;
+
+    await dispatchNotification({
+      userId,
+      type: 'ACCOUNT',
+      title: 'Welcome to PCYC Space! 🎉',
+      message: 'Your account is ready. Explore upcoming gatherings, camps, and merchandise.',
+      linkUrl: '/portal',
+      email: {
+        to: profile.email,
+        subject: 'Welcome to PCYC Space!',
+        html: renderWelcomeEmail({
+          name: `${profile.firstName} ${profile.lastName}`,
+          designation: profile.designation,
+          ecclesia: profile.ecclesia || undefined,
+          email: profile.email,
+        }),
+      },
+    });
+  } catch (err) {
+    logger.error({ error: err, userId }, 'Failed to dispatch welcome notification after confirmation');
+  }
 }
 
 /**
  * Authenticates a user using Supabase email and password credentials.
- * Upon successful authentication, it verifies the user's role from the PostgreSQL
- * database and redirects them to the appropriate portal (Admin or Member).
- * 
- * @param {ActionState} prevState - The previous state of the action.
- * @param {FormData} formData - The submitted form data containing `email` and `password`.
- * @returns {Promise<ActionState>} A promise resolving to an `ActionState` object if validation or network errors occur. Otherwise, redirects the user.
- * 
- * @throws Will redirect to `/admin` or `/portal` on success.
+ * If the user registered previously and has not yet confirmed their email,
+ * dispatches a fresh 6-digit code and prompts them to verify right away.
  */
 export async function loginAction(
   prevState: ActionState,
@@ -42,6 +125,7 @@ export async function loginAction(
 ): Promise<ActionState> {
   const email = formData.get('email');
   const password = formData.get('password');
+  const redirectTo = sanitizeRedirectPath(formData.get('redirectTo'));
 
   const parsed = loginSchema.safeParse({ email, password });
   if (!parsed.success) {
@@ -61,8 +145,17 @@ export async function loginAction(
     });
     authData = result.data;
     error = result.error;
-  } catch (err: any) {
-    logger.error({ email: parsed.data.email, error: err?.message || err }, 'Network error during login');
+
+    if (error && (error.code === 'email_not_confirmed' || /email not confirmed/i.test(error.message))) {
+      await supabase.auth.resend({ type: 'signup', email: parsed.data.email }).catch(() => {});
+      return {
+        success: false,
+        pendingEmail: parsed.data.email,
+        message: `Your email isn't confirmed yet. We sent a 6-digit code to ${parsed.data.email}—enter it below to finish signing in.`,
+      };
+    }
+  } catch (err: unknown) {
+    logger.error({ email: parsed.data.email, error: errMsg(err) }, 'Network error during login');
     return {
       success: false,
       error: 'Unable to connect to authentication service. Please try again.',
@@ -77,41 +170,13 @@ export async function loginAction(
     };
   }
 
-  // Resolve role from DB for clean routing
-  let destination = '/portal';
-  if (authData?.user) {
-    try {
-      const userProfile = await db
-        .select({ role: profiles.role })
-        .from(profiles)
-        .where(eq(profiles.id, authData.user.id))
-        .limit(1);
-
-      if (userProfile[0]?.role === 'ADMIN' || userProfile[0]?.role === 'SUPERADMIN') {
-        destination = '/admin';
-      }
-    } catch (e) {
-      logger.error({ error: e }, 'Error checking role during login routing');
-    }
-  }
-
+  const destination = await resolveDestinationForUser(authData?.user?.id, redirectTo);
   revalidatePath('/', 'layout');
   redirect(destination);
 }
 
 /**
- * Registers a new PCYC Member account.
- * 
- * This action performs a two-step registration:
- * 1. Creates an identity in Supabase Auth to handle secure credential management.
- * 2. Mirrors the identity into the internal `profiles` table to maintain rich domain data 
- *    (e.g., designation, baptism date, ecclesia).
- * 
- * After successful creation, it dispatches an asynchronous welcome email and an in-app notification.
- * 
- * @param {ActionState} prevState - The previous state of the action.
- * @param {FormData} formData - The submitted form data containing user profile details and credentials.
- * @returns {Promise<ActionState>} A promise resolving to an `ActionState` object indicating success or failure.
+ * Registers a new PCYC Member account and triggers a 6-digit confirmation code email.
  */
 export async function registerAction(
   prevState: ActionState,
@@ -142,17 +207,10 @@ export async function registerAction(
   let authData, authError;
   try {
     const supabase = await createServerSupabaseClient();
-    const appUrl =
-      process.env.NEXT_PUBLIC_APP_URL ||
-      (process.env.NODE_ENV === 'production'
-        ? 'https://pcyc-space.vercel.app'
-        : 'http://localhost:3000');
-
     const result = await supabase.auth.signUp({
       email: parsed.data.email,
       password: parsed.data.password,
       options: {
-        emailRedirectTo: `${appUrl}/api/auth/callback?type=signup`,
         data: {
           first_name: parsed.data.firstName,
           last_name: parsed.data.lastName,
@@ -163,8 +221,8 @@ export async function registerAction(
     });
     authData = result.data;
     authError = result.error;
-  } catch (err: any) {
-    logger.error({ email: parsed.data.email, error: err?.message || err }, 'Network error during signup');
+  } catch (err: unknown) {
+    logger.error({ email: parsed.data.email, error: errMsg(err) }, 'Network error during signup');
     return {
       success: false,
       error: 'Unable to connect to authentication service. Please try again.',
@@ -179,60 +237,126 @@ export async function registerAction(
     };
   }
 
+  if (authData.user?.identities && authData.user.identities.length === 0) {
+    return {
+      success: false,
+      error: 'An account with this email already exists. Please sign in or reset your password.',
+    };
+  }
+
   if (authData.user) {
     try {
-      await db.insert(profiles).values({
-        id: authData.user.id,
-        email: parsed.data.email,
-        firstName: parsed.data.firstName,
-        middleName: parsed.data.middleName || null,
-        lastName: parsed.data.lastName,
-        designation: parsed.data.designation,
-        baptismDate: parsed.data.baptismDate || null,
-        ecclesia: parsed.data.ecclesia || null,
-        phoneNumber: parsed.data.phoneNumber || null,
-        role: 'MEMBER',
-      });
-      logger.info({ userId: authData.user.id }, 'Profile record created successfully');
-
-      // Dispatch Welcome In-App Notification & Welcome Email
-      const fullName = `${parsed.data.firstName} ${parsed.data.lastName}`;
-      await dispatchNotification({
-        userId: authData.user.id,
-        type: 'ACCOUNT',
-        title: 'Welcome to PCYC Space! 🎉',
-        message: 'Your account is ready. Explore upcoming gatherings, camps, and merchandise.',
-        linkUrl: '/portal',
-        email: {
-          to: parsed.data.email,
-          subject: 'Welcome to PCYC Space!',
-          html: renderWelcomeEmail({
-            name: fullName,
+      await db
+        .insert(profiles)
+        .values({
+          id: authData.user.id,
+          email: parsed.data.email,
+          firstName: parsed.data.firstName,
+          middleName: parsed.data.middleName || null,
+          lastName: parsed.data.lastName,
+          designation: parsed.data.designation,
+          baptismDate: parsed.data.baptismDate || null,
+          ecclesia: parsed.data.ecclesia || null,
+          phoneNumber: parsed.data.phoneNumber || null,
+          role: 'MEMBER',
+        })
+        .onConflictDoUpdate({
+          target: profiles.id,
+          set: {
+            firstName: parsed.data.firstName,
+            middleName: parsed.data.middleName || null,
+            lastName: parsed.data.lastName,
             designation: parsed.data.designation,
-            ecclesia: parsed.data.ecclesia,
-            email: parsed.data.email,
-          }),
-        },
-      });
+            baptismDate: parsed.data.baptismDate || null,
+            ecclesia: parsed.data.ecclesia || null,
+            phoneNumber: parsed.data.phoneNumber || null,
+            updatedAt: new Date(),
+          },
+        });
+      logger.info({ userId: authData.user.id }, 'Profile record upserted during signup');
     } catch (dbErr) {
-      logger.error({ error: dbErr }, 'Failed to insert profile record after auth signup');
+      logger.error({ error: dbErr }, 'Failed to upsert profile record after auth signup');
+    }
+
+    if (authData.session) {
+      await sendWelcomeOnce(authData.user.id);
+      revalidatePath('/', 'layout');
+      redirect('/portal');
     }
   }
 
   return {
     success: true,
-    message: 'Registration successful! Please check your email to confirm your account.',
+    pendingEmail: parsed.data.email,
+    message: `We sent a 6-digit verification code to ${parsed.data.email}.`,
   };
 }
 
 /**
- * Initiates the password recovery flow via Supabase Auth.
- * Dispatches a secure recovery link to the provided email address, which redirects 
- * the user back to the application to enter a new password.
- * 
- * @param {ActionState} prevState - The previous state of the action.
- * @param {FormData} formData - The submitted form data containing the `email` address.
- * @returns {Promise<ActionState>} A promise resolving to an `ActionState` object indicating success or failure.
+ * Verifies the 6-digit email OTP after sign-up (or unconfirmed sign-in),
+ * activates the session, dispatches the welcome notification, and redirects.
+ */
+export async function verifyEmailOtpAction(
+  prevState: ActionState,
+  formData: FormData
+): Promise<ActionState> {
+  const email = typeof formData.get('email') === 'string' ? (formData.get('email') as string).trim() : '';
+  const token = typeof formData.get('token') === 'string' ? (formData.get('token') as string).trim() : '';
+  const redirectTo = sanitizeRedirectPath(formData.get('redirectTo'));
+
+  const parsed = verifyOtpSchema.safeParse({ email, token });
+  if (!parsed.success) {
+    return {
+      success: false,
+      pendingEmail: email,
+      error: parsed.error.flatten().fieldErrors.token?.[0] || 'Please enter the 6-digit code from your email.',
+      fieldErrors: parsed.error.flatten().fieldErrors,
+    };
+  }
+
+  let authData, error;
+  try {
+    const supabase = await createServerSupabaseClient();
+    let result = await supabase.auth.verifyOtp({
+      email: parsed.data.email,
+      token: parsed.data.token,
+      type: 'signup',
+    });
+    if (result.error) {
+      result = await supabase.auth.verifyOtp({
+        email: parsed.data.email,
+        token: parsed.data.token,
+        type: 'email',
+      });
+    }
+    authData = result.data;
+    error = result.error;
+  } catch (err: unknown) {
+    logger.error({ email: parsed.data.email, error: errMsg(err) }, 'Network error during signup OTP verification');
+    return {
+      success: false,
+      pendingEmail: parsed.data.email,
+      error: 'Unable to connect to authentication service. Please try again.',
+    };
+  }
+
+  if (error || !authData?.user) {
+    logger.warn({ email: parsed.data.email, error: error?.message }, 'Signup OTP verification failed');
+    return {
+      success: false,
+      pendingEmail: parsed.data.email,
+      error: 'Invalid or expired 6-digit code. Please check your inbox or request a new code.',
+    };
+  }
+
+  await sendWelcomeOnce(authData.user.id);
+  const destination = await resolveDestinationForUser(authData.user.id, redirectTo);
+  revalidatePath('/', 'layout');
+  redirect(destination);
+}
+
+/**
+ * Initiates the password recovery flow via Supabase Auth by sending a 6-digit recovery code.
  */
 export async function resetPasswordAction(
   prevState: ActionState,
@@ -251,18 +375,10 @@ export async function resetPasswordAction(
   let error;
   try {
     const supabase = await createServerSupabaseClient();
-    const appUrl =
-      process.env.NEXT_PUBLIC_APP_URL ||
-      (process.env.NODE_ENV === 'production'
-        ? 'https://pcyc-space.vercel.app'
-        : 'http://localhost:3000');
-
-    const result = await supabase.auth.resetPasswordForEmail(parsed.data.email, {
-      redirectTo: `${appUrl}/api/auth/callback?type=recovery`,
-    });
+    const result = await supabase.auth.resetPasswordForEmail(parsed.data.email);
     error = result.error;
-  } catch (err: any) {
-    logger.error({ email: parsed.data.email, error: err?.message || err }, 'Network error during password reset');
+  } catch (err: unknown) {
+    logger.error({ email: parsed.data.email, error: errMsg(err) }, 'Network error during password reset');
     return {
       success: false,
       error: 'Unable to connect to authentication service. Please try again.',
@@ -279,26 +395,155 @@ export async function resetPasswordAction(
 
   return {
     success: true,
-    message: 'Password reset link has been dispatched to your email address.',
+    pendingEmail: parsed.data.email,
+    message: `We sent a 6-digit recovery code to ${parsed.data.email}.`,
   };
 }
 
 /**
+ * Verifies the 6-digit password recovery code, establishes a recovery session,
+ * and redirects the member to `/reset-password/update` to choose a new password.
+ */
+export async function verifyRecoveryOtpAction(
+  prevState: ActionState,
+  formData: FormData
+): Promise<ActionState> {
+  const email = typeof formData.get('email') === 'string' ? (formData.get('email') as string).trim() : '';
+  const token = typeof formData.get('token') === 'string' ? (formData.get('token') as string).trim() : '';
+
+  const parsed = verifyOtpSchema.safeParse({ email, token });
+  if (!parsed.success) {
+    return {
+      success: false,
+      pendingEmail: email,
+      error: parsed.error.flatten().fieldErrors.token?.[0] || 'Please enter the 6-digit recovery code.',
+      fieldErrors: parsed.error.flatten().fieldErrors,
+    };
+  }
+
+  let error;
+  try {
+    const supabase = await createServerSupabaseClient();
+    const result = await supabase.auth.verifyOtp({
+      email: parsed.data.email,
+      token: parsed.data.token,
+      type: 'recovery',
+    });
+    error = result.error;
+  } catch (err: unknown) {
+    logger.error({ email: parsed.data.email, error: errMsg(err) }, 'Network error during recovery OTP verification');
+    return {
+      success: false,
+      pendingEmail: parsed.data.email,
+      error: 'Unable to connect to authentication service. Please try again.',
+    };
+  }
+
+  if (error) {
+    logger.warn({ email: parsed.data.email, error: error.message }, 'Recovery OTP verification failed');
+    return {
+      success: false,
+      pendingEmail: parsed.data.email,
+      error: 'Invalid or expired 6-digit code. Please check your inbox or request a new code.',
+    };
+  }
+
+  revalidatePath('/', 'layout');
+  redirect('/reset-password/update');
+}
+
+/**
+ * Sends a fresh 6-digit signup verification code to an existing unconfirmed account.
+ */
+export async function requestSignupOtpAction(
+  prevState: ActionState,
+  formData: FormData
+): Promise<ActionState> {
+  const email = typeof formData.get('email') === 'string' ? (formData.get('email') as string).trim() : '';
+  const parsed = resetPasswordSchema.safeParse({ email });
+
+  if (!parsed.success) {
+    return {
+      success: false,
+      error: 'Please provide a valid email address.',
+    };
+  }
+
+  try {
+    const supabase = await createServerSupabaseClient();
+    const { error } = await supabase.auth.resend({
+      type: 'signup',
+      email: parsed.data.email,
+    });
+
+    if (error) {
+      logger.warn({ email: parsed.data.email, error: error.message }, 'Signup OTP request failed');
+      return {
+        success: false,
+        error: error.message,
+      };
+    }
+
+    return {
+      success: true,
+      pendingEmail: parsed.data.email,
+      message: `We sent a new 6-digit verification code to ${parsed.data.email}.`,
+    };
+  } catch (err: unknown) {
+    logger.error({ email: parsed.data.email, error: errMsg(err) }, 'Network error requesting signup OTP');
+    return {
+      success: false,
+      error: 'Unable to connect to authentication service. Please try again.',
+    };
+  }
+}
+
+/**
+ * Resends a 6-digit verification or password-recovery code to the member's email.
+ */
+export async function resendOtpAction(
+  email: string,
+  purpose: 'signup' | 'recovery'
+): Promise<{ success: boolean; message?: string; error?: string }> {
+  const parsed = resetPasswordSchema.safeParse({ email });
+  if (!parsed.success) {
+    return { success: false, error: 'Please provide a valid email address.' };
+  }
+
+  try {
+    const supabase = await createServerSupabaseClient();
+    const { error } =
+      purpose === 'signup'
+        ? await supabase.auth.resend({ type: 'signup', email: parsed.data.email })
+        : await supabase.auth.resetPasswordForEmail(parsed.data.email);
+
+    if (error) {
+      logger.warn({ email: parsed.data.email, purpose, error: error.message }, 'Failed to resend OTP');
+      return { success: false, error: error.message };
+    }
+
+    return {
+      success: true,
+      message: `A new 6-digit code was sent to ${parsed.data.email}.`,
+    };
+  } catch (err: unknown) {
+    logger.error({ email: parsed.data.email, purpose, error: errMsg(err) }, 'Network error resending OTP');
+    return {
+      success: false,
+      error: 'Unable to send a new code right now. Please try again.',
+    };
+  }
+}
+
+/**
  * Terminates the current user's active session.
- * Safely handles network failures by ensuring local session state is cleared regardless,
- * followed by a strict cache revalidation to prevent stale data exposure.
- * 
- * @returns {Promise<void>} A promise that resolves when the user has been signed out and redirected to `/login`.
- * 
- * @throws Will redirect to `/login` unconditionally.
  */
 export async function signOutAction(): Promise<void> {
   try {
     const supabase = await createServerSupabaseClient();
     await supabase.auth.signOut();
-  } catch (err: any) {
-    logger.error({ error: err?.message || err }, 'Network error during sign out');
-    // Continue with clearing local state even if server fails
+  } catch (err: unknown) {
+    logger.error({ error: errMsg(err) }, 'Network error during sign out');
   }
   revalidatePath('/', 'layout');
   redirect('/login');

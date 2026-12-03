@@ -23,7 +23,7 @@ export const ROUTE_ZONES = {
    * Accessible ONLY by unauthenticated guests.
    * If an authenticated user visits, they are immediately redirected to /portal or /admin.
    */
-  RESTRICTED_PUBLIC: ['/login', '/register', '/reset-password'],
+  RESTRICTED_PUBLIC: ['/login', '/register', '/reset-password', '/verify-email'],
 
   /**
    * Private Member Zone:

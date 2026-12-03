@@ -4,7 +4,7 @@
  */
 import { describe, it } from 'node:test';
 import assert from 'node:assert/strict';
-import { registerSchema, loginSchema } from '../lib/validators';
+import { registerSchema, loginSchema, verifyOtpSchema } from '../lib/validators';
 
 describe('Auth Password & Registration Validation Tests', () => {
   it('should validate strong password during user registration', () => {
@@ -59,5 +59,26 @@ describe('Auth Password & Registration Validation Tests', () => {
 
     const result = loginSchema.safeParse(validLogin);
     assert.equal(result.success, true, 'Valid login credentials should pass');
+  });
+
+  it('should accept a valid 6-digit OTP code and trim surrounding whitespace', () => {
+    const parsed = verifyOtpSchema.safeParse({
+      email: 'member@pcyc.ph',
+      token: ' 482910 ',
+    });
+    assert.equal(parsed.success, true);
+    if (parsed.success) {
+      assert.equal(parsed.data.token, '482910');
+    }
+  });
+
+  it('should reject non-6-digit OTP codes', () => {
+    for (const badToken of ['12345', '1234567', '12ab56', '']) {
+      const parsed = verifyOtpSchema.safeParse({
+        email: 'member@pcyc.ph',
+        token: badToken,
+      });
+      assert.equal(parsed.success, false, `Expected "${badToken}" to be rejected`);
+    }
   });
 });
