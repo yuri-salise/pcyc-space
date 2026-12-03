@@ -15,26 +15,28 @@ interface PcycLogoProps {
   alive?: boolean;
   /** Leave out when the name is written next to the logo. */
   label?: string;
+  /** Trims the empty square around the mark, for a wide lockup with a word under it. */
+  cropped?: boolean;
 }
 
 /** The letters set down, the figure rises between them, and the head lands last. */
-export function PcycLogo({ className, alive = false, label }: PcycLogoProps) {
+export function PcycLogo({ className, alive = false, label, cropped = false }: PcycLogoProps) {
   return (
     <svg
-      viewBox="0 0 1967 1983"
-      className={cn('pcyc-logo', alive && 'pcyc-logo-alive', className)}
+      viewBox={cropped ? '160 410 1680 1010' : '0 0 1967 1983'}
+      className={cn('pcyc-logo text-[#fefcf1]', alive && 'pcyc-logo-alive', className)}
       role={label ? 'img' : undefined}
       aria-label={label}
       aria-hidden={label ? undefined : true}
     >
       <g className="logo-spread logo-spread-p">
-        <path className="logo-letter logo-letter-1" fill="#fefcf1" fillRule="evenodd" d={PARTS.p} />
+        <path className="logo-letter logo-letter-1" fill="currentColor" fillRule="evenodd" d={PARTS.p} />
       </g>
       <g className="logo-spread logo-spread-left">
-        <path className="logo-letter logo-letter-2" fill="#fefcf1" fillRule="evenodd" d={PARTS.left} />
+        <path className="logo-letter logo-letter-2" fill="currentColor" fillRule="evenodd" d={PARTS.left} />
       </g>
       <g className="logo-spread logo-spread-right">
-        <path className="logo-letter logo-letter-3" fill="#fefcf1" fillRule="evenodd" d={PARTS.right} />
+        <path className="logo-letter logo-letter-3" fill="currentColor" fillRule="evenodd" d={PARTS.right} />
       </g>
       <g className="logo-leap">
         <g className="logo-sway">

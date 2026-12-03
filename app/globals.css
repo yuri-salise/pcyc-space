@@ -747,3 +747,23 @@ a:hover > * > .pcyc-logo .logo-leap, .film-logo:hover .logo-leap { animation: lo
   .film-logo .logo-spread-left { transform: translateX(calc(var(--fly, 0) * -34%)); }
   .film-logo .logo-spread-right { transform: translateX(calc(var(--fly, 0) * 60%)); }
 }
+
+/* Navbar brand: the mark, with SPACE spread to its width underneath. Opens after the head lands. */
+.brand-word {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 0.3rem;
+  padding-inline: 4%;
+  font-size: 0.5625em;
+  font-weight: 600;
+  line-height: 1;
+  color: #775a26;
+  animation: brand-word-open 0.5s cubic-bezier(0.22, 1, 0.36, 1) 1.2s backwards;
+}
+.dark .brand-word { color: #e0a861; }
+@keyframes brand-word-open {
+  from { opacity: 0; transform: scaleX(0.4); letter-spacing: -0.2em; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .brand-word { animation: none; }
+}

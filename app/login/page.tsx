@@ -2,7 +2,7 @@
 
 import React, { useActionState, Suspense, useState, useEffect } from 'react';
 import Link from 'next/link';
-import Image from 'next/image';
+import { BrandLockup } from '@/components/brand/brand-lockup';
 import { useSearchParams } from 'next/navigation';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
@@ -167,17 +167,7 @@ export default function LoginPage() {
       >
         {/* Brand Header */}
         <div className="text-center space-y-3">
-          <Link href="/" className="inline-flex items-center justify-center">
-            <div className="h-16 w-16 rounded-2xl bg-[#2c3324] p-2 flex items-center justify-center shadow-lg border border-[#3a4432]">
-              <Image
-                src="/images/logo/pcyc-transparent-logo.png"
-                alt="PCYC Logo"
-                width={48}
-                height={48}
-                className="object-contain"
-              />
-            </div>
-          </Link>
+          <BrandLockup className="text-[1.375rem]" logoClassName="h-16 sm:h-20" />
           <div className="space-y-1">
             <h1 className="text-3xl font-semibold text-[#2c3324] dark:text-[#fefcf1]">
               Welcome to PCYC Space
